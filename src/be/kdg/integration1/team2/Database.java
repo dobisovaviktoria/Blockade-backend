@@ -8,7 +8,7 @@ import java.sql.ResultSet;
 
 
 
-public class Database {
+public class Database extends Score {
 
     public static void main(String[] args) {
         Connection cx;
@@ -19,7 +19,7 @@ public class Database {
                         "postgres","Student_1234" );
                 Statement statement = cx.createStatement();
                 statement.executeUpdate(
-                        "CREATE TABLE IF NOT EXISTS Leaderboard (player_name VARCHAR(15), moves NUMERIC(2), score NUMERIC(3))");
+                        "CREATE TABLE IF NOT EXISTS Leaderboard (player_name VARCHAR(15) not null, moves NUMERIC(2) not null, score NUMERIC(3) not null)");
                 statement.executeUpdate("DELETE FROM Leaderboard");
 
                 statement.executeUpdate("INSERT INTO Leaderboard (player_name, moves, score) VALUES ('Jack', 19, 30)");
@@ -32,6 +32,8 @@ public class Database {
                 statement.executeUpdate("INSERT INTO Leaderboard (player_name, moves, score) VALUES ('Maxim', 10, 39)");
                 statement.executeUpdate("INSERT INTO Leaderboard (player_name, moves, score) VALUES ('!HACKER!', 0, 999)");
 
+
+
                 System.out.println("+----------------------------+");
                 System.out.println("| Name       Score     Moves |");
 
@@ -41,10 +43,6 @@ public class Database {
                     String player_name = resultSet.getString(1);
                     int score = resultSet.getInt(2);
                     int moves = resultSet.getInt(3);
-
-
-
-
 
                     System.out.printf("""
                             | %-10s %5d %9d |
