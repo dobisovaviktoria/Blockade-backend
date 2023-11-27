@@ -29,18 +29,22 @@ public class Database {
                 statement.executeUpdate("INSERT INTO Leaderboard (player_name, moves, score) VALUES ('Sass', 12, 37)");
                 statement.executeUpdate("INSERT INTO Leaderboard (player_name, moves, score) VALUES ('Maxim', 16, 33)");
                 statement.executeUpdate("INSERT INTO Leaderboard (player_name, moves, score) VALUES ('Tsaik', 26, 23)");
-                statement.executeUpdate("INSERT INTO Leaderboard (player_name, moves, score) VALUES ('Maxim', 16, 33)");
+                statement.executeUpdate("INSERT INTO Leaderboard (player_name, moves, score) VALUES ('Maxim', 10, 39)");
                 statement.executeUpdate("INSERT INTO Leaderboard (player_name, moves, score) VALUES ('!HACKER!', 0, 999)");
 
                 System.out.println("+----------------------------+");
                 System.out.println("| Name       Score     Moves |");
 
                 ResultSet resultSet = statement.executeQuery(
-                    "SELECT * FROM Leaderboard ORDER BY score DESC FETCH FIRST 5 ROWS ONLY ");
+                    "SELECT * FROM Leaderboard where lower(player_name)='maxim' ORDER BY score DESC FETCH FIRST 5 ROWS ONLY ");
                 while (resultSet.next()){
                     String player_name = resultSet.getString(1);
                     int score = resultSet.getInt(2);
                     int moves = resultSet.getInt(3);
+
+
+
+
 
                     System.out.printf("""
                             | %-10s %5d %9d |
