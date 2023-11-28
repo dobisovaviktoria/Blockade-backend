@@ -4,7 +4,23 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eb6503ea-3b21-4428-8081-880f737675c3" name="Changes" comment="changes added" />
+    <list default="true" id="687a6c53-88e3-4250-a871-1e0641df0272" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/be/kdg/integration1/team2/DatabaseConn.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/T2-Group-2-game.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/1ed5ab8d-35ae-40df-84d1-ac3708054e50.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/1ed5ab8d-35ae-40df-84d1-ac3708054e50/storage_v2/_src_/database/integration.1HXsRA.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/1ed5ab8d-35ae-40df-84d1-ac3708054e50/storage_v2/_src_/database/integration.1HXsRA/schema/information_schema.FNRwLQ.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/1ed5ab8d-35ae-40df-84d1-ac3708054e50/storage_v2/_src_/database/integration.1HXsRA/schema/pg_catalog.0S1ZNQ.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/1ed5ab8d-35ae-40df-84d1-ac3708054e50/storage_v2/_src_/database/integration.1HXsRA/schema/public.abK9xQ.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TicTacToe.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/resources/database/java-db.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration1/team2/Database.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration1/team2/Database.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration1/team2/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration1/team2/Main.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -23,10 +39,10 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 6
-}</component>
-  <component name="ProjectId" id="2Ykuhfei6Hqb405s6rCeddtuejy" />
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 6
+}]]></component>
+  <component name="ProjectId" id="2YoVoMsJPYST3do6xj3uQ2SzPbK" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -36,44 +52,80 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "WebServerToolWindowFactoryState": "false",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/khale/Desktop/game/T2-Group-2-game",
+    "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Libraries",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "reference.settings.ide.settings.new.ui",
     "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
+    ]
   }
 }]]></component>
+  <component name="RunManager" selected="Application.be.kdg.integration1.team2.Main">
+    <configuration name="Database" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="be.kdg.integration1.team2.Database" />
+      <module name="T2-Group-2-game" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="be.kdg.integration1.team2.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="be.kdg.integration1.team2.be.kdg.integration1.team2.Main" />
+      <module name="T2-Group-2-game" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="be.kdg.integration1.team2.be.kdg.integration1.team2.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="be.kdg.integration1.team2.Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="be.kdg.integration1.team2.Main" />
+      <module name="T2-Group-2-game" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="be.kdg.integration1.team2.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.be.kdg.integration1.team2.Main" />
+        <item itemvalue="Application.Database" />
+        <item itemvalue="Application.Main" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="eb6503ea-3b21-4428-8081-880f737675c3" name="Changes" comment="" />
-      <created>1701082021561</created>
+      <changelist id="687a6c53-88e3-4250-a871-1e0641df0272" name="Changes" comment="" />
+      <created>1701192092115</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1701082021561</updated>
-      <workItem from="1701082026029" duration="1431000" />
-      <workItem from="1701085791650" duration="710000" />
-      <workItem from="1701086623761" duration="48000" />
-      <workItem from="1701086906396" duration="14000" />
-      <workItem from="1701087551163" duration="2246000" />
-      <workItem from="1701090265820" duration="11000" />
-      <workItem from="1701091040348" duration="22000" />
-      <workItem from="1701091081195" duration="17000" />
-      <workItem from="1701091113800" duration="10000" />
-      <workItem from="1701091149148" duration="26000" />
-      <workItem from="1701091186895" duration="16000" />
-      <workItem from="1701091213898" duration="7000" />
-      <workItem from="1701091230066" duration="7000" />
-      <workItem from="1701091245488" duration="11000" />
-      <workItem from="1701091265732" duration="22000" />
-      <workItem from="1701091297118" duration="16000" />
-      <workItem from="1701161611148" duration="246000" />
+      <updated>1701192092115</updated>
+      <workItem from="1701192093532" duration="5632000" />
     </task>
     <servers />
   </component>
