@@ -4,23 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="687a6c53-88e3-4250-a871-1e0641df0272" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/be/kdg/integration1/team2/DatabaseConn.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/T2-Group-2-game.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/1ed5ab8d-35ae-40df-84d1-ac3708054e50.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/1ed5ab8d-35ae-40df-84d1-ac3708054e50/storage_v2/_src_/database/integration.1HXsRA.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/1ed5ab8d-35ae-40df-84d1-ac3708054e50/storage_v2/_src_/database/integration.1HXsRA/schema/information_schema.FNRwLQ.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/1ed5ab8d-35ae-40df-84d1-ac3708054e50/storage_v2/_src_/database/integration.1HXsRA/schema/pg_catalog.0S1ZNQ.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/1ed5ab8d-35ae-40df-84d1-ac3708054e50/storage_v2/_src_/database/integration.1HXsRA/schema/public.abK9xQ.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TicTacToe.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/resources/database/java-db.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration1/team2/Database.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration1/team2/Database.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/be/kdg/integration1/team2/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/be/kdg/integration1/team2/Main.java" afterDir="false" />
-    </list>
+    <list default="true" id="687a6c53-88e3-4250-a871-1e0641df0272" name="Changes" comment="inproved datbase" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -125,11 +109,24 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1701192092115</updated>
-      <workItem from="1701192093532" duration="5632000" />
+      <workItem from="1701192093532" duration="6189000" />
     </task>
+    <task id="LOCAL-00001" summary="inproved datbase">
+      <option name="closed" value="true" />
+      <created>1701197994737</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1701197994737</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="inproved datbase" />
+    <option name="LAST_COMMIT_MESSAGE" value="inproved datbase" />
   </component>
 </project>

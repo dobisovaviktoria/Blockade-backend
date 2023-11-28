@@ -1,7 +1,7 @@
 
 ### Mac OS
 ###
-.DS_Store
 .gradle/
-.idea/**/
-build/**/out/
+.idea/
+**/build/
+**/out/
