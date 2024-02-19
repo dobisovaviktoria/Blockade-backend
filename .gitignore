@@ -1,0 +1,7 @@
+
+### Mac OS
+###
+.gradle/
+.idea/
+**/build/
+**/out/
