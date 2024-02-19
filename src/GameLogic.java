@@ -1,13 +1,13 @@
 import java.util.Scanner;
-java.util.Random;
+import java.util.Random;
 public class GameLogic {
 
     Scanner keyboard = new Scanner(System.in);
-    private player player;
+    private Player player;
 
     public void createTable(){
     }
-    public viewLeaderBobard(){
+    public void viewLeaderBoard(){
 
     }
 
