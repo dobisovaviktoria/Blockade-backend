@@ -1,16 +1,18 @@
 import java.util.ArrayList;
 
 public class Board {
-
-
-    private ArrayList<Barrier> barriers;
+    int [][] cells = {};
+    private int activePawn;
+    private int gridSize;
+    private int duration;
+    private ArrayList<Blockade> blockades;
 
     public Board() {
-        barriers = new ArrayList<>();
+        blockades = new ArrayList<>();
     }
 
-    public void placeBarrier(Barrier barrier) {
-        barriers.add(barrier);
+    public void placeBarrier(Blockade blockade) {
+        blockades.add(blockade);
         // Add barrier/white pieces to the collection
     }
 
@@ -19,11 +21,4 @@ public class Board {
     public void placeOnBoard(){
 
     }
-
-
-
-    int [][] cells = {};
-    private int activePawn;
-    private int gridSize;
-    private int duration;
 }

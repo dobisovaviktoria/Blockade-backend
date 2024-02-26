@@ -1,11 +1,11 @@
 public class Leaderboard {
     private int ranking;
 
-    public void getTimesWon(){
-
+    public int getTimesWon(Player player){
+        return player.getWins();
     }
-    public void getTimesLost(){
-
+    public int getTimesLost(Player player){
+        return player.getLosses();
     }
     public void getID(){
 

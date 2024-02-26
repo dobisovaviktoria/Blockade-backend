@@ -4,7 +4,7 @@ public class Piece {
     private boolean selected;
 
     //methods
-    public void futurePositon(){
+    public void futurePosition(){
 
     }
 
