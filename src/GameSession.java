@@ -1,6 +1,6 @@
 import java.util.Scanner;
-import java.util.Random;
-public class GameLogic {
+
+public class GameSession {
 
     Scanner keyboard = new Scanner(System.in);
     private Player player;
