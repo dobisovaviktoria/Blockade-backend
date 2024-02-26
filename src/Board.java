@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 
 public class Board {
+
+
     private ArrayList<Barrier> barriers;
 
     public Board() {
@@ -13,6 +15,11 @@ public class Board {
     }
 
     // Other methods for managing barriers
+
+    public void placeOnBoard(){
+
+    }
+
 
 
     int [][] cells = {};

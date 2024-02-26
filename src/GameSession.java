@@ -10,5 +10,30 @@ public class GameSession {
     public void viewLeaderBoard(){
 
     }
+    public void rollDice(){
+
+    }
+    public void checkValidMove(){
+
+    }
+    public void capture(){
+
+    }
+    public void end(){
+
+    }
+
+    public void load(){
+
+    }
+    public void updateBoard(){
+
+    }
+    public void updateLeaderboard(){
+
+    }
+    public void nextPlayer(){
+
+    }
 
 }

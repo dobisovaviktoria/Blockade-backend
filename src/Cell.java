@@ -4,4 +4,9 @@ public class Cell {
     private Pawn pawn;
     private boolean isCell;
 
+    //methods
+    public void isOccupied(){
+
+    }
+
 }
