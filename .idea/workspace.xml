@@ -4,14 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="687a6c53-88e3-4250-a871-1e0641df0272" name="Changes" comment="updated">
-      <change afterPath="$PROJECT_DIR$/src/Dice.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Board.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Board.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/GameSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/GameSession.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Pawn.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Pawn.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Screens.java" beforeDir="false" />
-    </list>
+    <list default="true" id="687a6c53-88e3-4250-a871-1e0641df0272" name="Changes" comment="2pm push" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -153,7 +146,7 @@
       <updated>1701192092115</updated>
       <workItem from="1701192093532" duration="11481000" />
       <workItem from="1708944386982" duration="350000" />
-      <workItem from="1708944747309" duration="1310000" />
+      <workItem from="1708944747309" duration="4145000" />
     </task>
     <task id="LOCAL-00001" summary="inproved datbase">
       <option name="closed" value="true" />
@@ -179,7 +172,23 @@
       <option name="project" value="LOCAL" />
       <updated>1708944692238</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="dice class (Freddy)">
+      <option name="closed" value="true" />
+      <created>1708946285332</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1708946285332</updated>
+    </task>
+    <task id="LOCAL-00005" summary="2pm push">
+      <option name="closed" value="true" />
+      <created>1708952317783</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1708952317783</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -226,6 +235,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="inproved datbase" />
     <MESSAGE value="updated" />
-    <option name="LAST_COMMIT_MESSAGE" value="updated" />
+    <MESSAGE value="dice class (Freddy)" />
+    <MESSAGE value="2pm push" />
+    <option name="LAST_COMMIT_MESSAGE" value="2pm push" />
   </component>
 </project>
