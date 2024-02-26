@@ -1,5 +1,5 @@
 import java.util.LinkedList;
-public class Pawn {
+public class Pawn extends Piece{
     private String color;
     //given from Player
 

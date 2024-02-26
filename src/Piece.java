@@ -1,4 +1,4 @@
-public class Piece {
+public abstract class Piece {
     private int x;
     private int y;
     private boolean selected;
