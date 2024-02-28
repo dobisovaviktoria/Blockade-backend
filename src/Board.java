@@ -14,7 +14,6 @@ public class Board { //17*14
                 cells[i][j] = new Cell();
             }
         }
-
         // Goal
         cells[0][8].setCell(true);
         // 1st row

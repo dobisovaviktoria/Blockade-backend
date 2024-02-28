@@ -3,9 +3,14 @@ public class Cell {
     private boolean blockade;
     private Pawn pawn;*/
     private boolean isCell = false;
-
+    private boolean position = false;
+    private boolean start = false;
     public boolean isCell() {
         return isCell;
+    }
+
+    public void setStart(boolean start) {
+        this.start = start;
     }
 
     public void setCell(boolean cell) {
@@ -17,8 +22,23 @@ public class Cell {
 
     }
 
+    public void setPosition(boolean position) {
+        this.position = position;
+    }
+
     @Override
-    public String toString() {
-        return isCell ? "0" : " ";
+    public String toString(){
+        if (start){
+            return "X";
+        }
+        if (position){
+            return "[]";
+        }else {
+            if (isCell){
+                return "0";
+            }else {
+                return " ";
+            }
+        }
     }
 }
