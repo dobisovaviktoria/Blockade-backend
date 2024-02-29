@@ -1,25 +1,40 @@
 public class Cell {
-    /*public int [][] position = {};
-    private boolean blockade;
-    private Pawn pawn;*/
+    private Piece isOccupiedBy;
     private boolean isCell = false;
     private boolean position = false;
     private boolean start = false;
-    public boolean isCell() {
-        return isCell;
+
+    public Piece getIsOccupiedBy() {
+        return isOccupiedBy;
     }
 
-    public void setStart(boolean start) {
-        this.start = start;
+    public void setIsOccupiedBy(Piece isOccupiedBy) {
+        this.isOccupiedBy = isOccupiedBy;
+    }
+
+    public boolean isCell() {
+        return isCell;
     }
 
     public void setCell(boolean cell) {
         isCell = cell;
     }
 
-    //methods
-    public void isOccupied(){
+    public boolean isPosition() {
+        return position;
+    }
 
+    public boolean isStart() {
+        return start;
+    }
+
+    public void setStart(boolean start) {
+        this.start = start;
+    }
+
+    //methods
+    public boolean isOccupied(){
+        return getIsOccupiedBy() == null;
     }
 
     public void setPosition(boolean position) {
@@ -27,16 +42,16 @@ public class Cell {
     }
 
     @Override
-    public String toString(){
-        if (start){
+    public String toString() {
+        if (start) {
             return "X";
         }
-        if (position){
+        if (position) {
             return "[]";
-        }else {
-            if (isCell){
+        } else {
+            if (isCell) {
                 return "0";
-            }else {
+            } else {
                 return " ";
             }
         }

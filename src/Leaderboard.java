@@ -2,7 +2,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Leaderboard {
-    private Map<String, Player> players;
+    private Map<Integer, Player> players;
 
     public Leaderboard() {
         players = new HashMap<>();
