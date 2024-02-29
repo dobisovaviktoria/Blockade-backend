@@ -2,6 +2,8 @@ public class Cell {
     /*public int [][] position = {};
     private boolean blockade;
     private Pawn pawn;*/
+
+    private Piece piece;
     private boolean isCell = false;
     private boolean position = false;
     private boolean start = false;
@@ -24,6 +26,14 @@ public class Cell {
 
     public void setPosition(boolean position) {
         this.position = position;
+    }
+
+    public Piece getPiece() {
+        return piece;
+    }
+
+    public void setPiece(Piece piece) {
+        this.piece = piece;
     }
 
     @Override
