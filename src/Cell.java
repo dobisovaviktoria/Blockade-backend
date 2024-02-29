@@ -3,6 +3,7 @@ public class Cell {
     private boolean blockade;
     private Pawn pawn;*/
 
+
     private Piece piece;
     private boolean isCell = false;
     private boolean position = false;
