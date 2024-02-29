@@ -2,7 +2,8 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class GameSession {
-    public Board board = new Board();
+    private boolean gameOver = false;
+    private Board board = new Board();
     private Dice dice = new Dice();
     private ArrayList<Participant> players;
 
@@ -48,8 +49,39 @@ public class GameSession {
         }
     }
 
+    public void startGameLoop() {
+        while (!gameOver) {
+            for (Participant player : getPlayers()) {
+                rollDice();
+                if (player instanceof AIOpponent) {
+                    // let rule based system handle deciding what pawn to move where
+                } else {
+                    /* the idea here is that the player will click on one of his pawns
+                    checkValidMove() will trigger for that pawn
+                     */
+                    // TODO: create functions to handle player inputs and make it more readable lol
+                    checkValidMove(dice.getValue(), player.getPawns().get(1).getX(), player.getPawns().get(1).getY(), "up");
+                    //movePawn(player.getPawns().get(1), );
+                }
+            }
+        }
+    }
+
+
     public void capture() {
 
+    }
+
+    public void movePawn(Pawn pawn, Cell futurePosition) {
+        // TODO
+        if (futurePosition.getIsOccupiedBy() == null) {
+            //pawn.setX(futurePosition.getX());
+            //pawn.setY();
+        } else {
+            if (futurePosition.getIsOccupiedBy() instanceof Pawn)   {
+                capture();
+            }
+        }
     }
 
     public void end() {
@@ -64,7 +96,4 @@ public class GameSession {
 
     }
 
-    public void nextPlayer() {
-
-    }
 }

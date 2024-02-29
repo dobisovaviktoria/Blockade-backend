@@ -1,10 +1,6 @@
-public class Blockade {
-    //attributes
-    private boolean capturedBlockade;
+public class Blockade extends Piece {
 
-    //methods
-    public void placeOnBoard(){
-
+    public Blockade(Color color, int positionX, int positionY) {
+        super(color, positionX, positionY);
     }
-
 }

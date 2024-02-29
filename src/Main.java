@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args){
-        Scanner scanner = new Scanner(System.in);
+        //Scanner scanner = new Scanner(System.in);
 
         Player freddy = new Player("Freddy", Color.RED);
         AIOpponent cpu1 = new AIOpponent(Color.GREEN);
@@ -21,5 +21,6 @@ public class Main {
         GameSession session = new GameSession(participants);
 
         session.getPlayers().forEach(System.out::println);
+        session.startGameLoop();
     }
 }

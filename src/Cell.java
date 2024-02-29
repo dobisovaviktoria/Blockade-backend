@@ -1,15 +1,15 @@
 public class Cell {
-    private Piece piece;
+    private Piece isOccupiedBy;
     private boolean isCell = false;
     private boolean position = false;
     private boolean start = false;
 
-    public Piece getPiece() {
-        return piece;
+    public Piece getIsOccupiedBy() {
+        return isOccupiedBy;
     }
 
-    public void setPiece(Piece piece) {
-        this.piece = piece;
+    public void setIsOccupiedBy(Piece isOccupiedBy) {
+        this.isOccupiedBy = isOccupiedBy;
     }
 
     public boolean isCell() {
@@ -34,7 +34,7 @@ public class Cell {
 
     //methods
     public boolean isOccupied(){
-        return getPiece() == null;
+        return getIsOccupiedBy() == null;
     }
 
     public void setPosition(boolean position) {

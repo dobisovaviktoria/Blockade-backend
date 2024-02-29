@@ -7,7 +7,7 @@ public class Board { //17*14
     private int duration;
     private ArrayList<Blockade> blockades;
 
-    private void initialize() {
+    private void initialize() { // hardcoded until JavaFX
         for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 17; j++) {
                 cells[i][j] = new Cell();
