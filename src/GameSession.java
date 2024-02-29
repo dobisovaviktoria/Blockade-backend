@@ -12,7 +12,7 @@ public class GameSession {
 
     }
     public void rollDice(){
-        board.cells[13][2].setPosition(true);
+
     }
     public void checkValidMove(int steps, int row, int column, String direction) {
         if (steps == 0) {

@@ -1,11 +1,17 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args){
+        Scanner scanner = new Scanner(System.in);
         GameSession session = new GameSession();
-        session.board.cells[12][4].setStart(true); // set the starting position , will be labeled X
-        session.checkValidMove(6, 12, 4, null);  // all the potential cell will be [], don't mess with direction parameter >_<
         System.out.println(session.board);
-
-        Player freddy = new Player("Freddy", Color.RED);
-        System.out.println(freddy);
+        while (true){
+            String command = scanner.nextLine();
+            if (command.equals("exit")){
+                break;
+            }
+            char x = command.charAt(0);
+            char y = command.charAt(2);
+        }
     }
 }

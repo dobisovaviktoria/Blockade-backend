@@ -16,7 +16,7 @@ public abstract class Participant {
     private void initializePawns() {
         for (int i = 0; i < 5; i++) {
             // TODO: implement the correct instantiation of pawns
-            //pawns.add(new Pawn(color));
+            pawns.add(new Pawn(getColor(), getColor().getX(), getColor().getY()));
         }
     }
 

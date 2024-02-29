@@ -19,15 +19,6 @@ public class Pawn extends Piece {
         this.y = newY;
     }
 
-    public boolean isValidMove(int newX, int newY) {
-        // Implement logic to check if the move to newX, newY is valid
-        // For example, check if the new position is within the bounds of the board
-        // Check if the move follows the rules for pawn movement
-        // Check for blockades or collisions with other pieces
-        // Return true if the move is valid, false otherwise
-        return true; // Placeholder, implement actual logic
-    }
-
     public LinkedList<Piece> getBlockades() {
         // Implement logic to check for blockades around the pawn's position
         // Return a list of pieces that form blockades with the pawn
