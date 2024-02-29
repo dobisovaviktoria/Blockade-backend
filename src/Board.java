@@ -119,10 +119,6 @@ public class Board { //17*14
 
     // Other methods for managing barriers
 
-    public void placeOnBoard() {
-
-    }
-
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();

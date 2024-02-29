@@ -1,4 +1,3 @@
-import java.util.LinkedList;
 
 public class Pawn extends Piece {
     private Color color;
