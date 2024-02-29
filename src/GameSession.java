@@ -10,9 +10,6 @@ public class GameSession {
     public void viewLeaderBoard(){
 
     }
-    public void rollDice(){
-
-    }
     public void checkValidMove(){
 
     }
@@ -29,8 +26,15 @@ public class GameSession {
     public void updateBoard(){
 
     }
-    public void updateLeaderboard(){
-
+    public void updateLeaderboard(String playerId, boolean isWin) {
+        Player player = players.get(playerId);
+        if (player != null) {
+            if (isWin) {
+                player.incrementWins();
+            } else {
+                player.incrementLosses();
+            }
+        }
     }
     public void nextPlayer(){
 
