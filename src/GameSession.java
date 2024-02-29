@@ -1,20 +1,20 @@
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class GameSession {
     public Board board = new Board();
     private Dice dice = new Dice();
-    private LinkedList<Participant> players;
+    private ArrayList<Participant> players;
 
-    public GameSession(LinkedList<Participant> players) {
+    public GameSession(ArrayList<Participant> players) {
         this.players = players;
     }
 
-    public LinkedList<Participant> getPlayers() {
+    public ArrayList<Participant> getPlayers() {
         return players;
     }
 
-    public void setPlayers(LinkedList<Participant> players) {
+    public void setPlayers(ArrayList<Participant> players) {
         this.players = players;
     }
 

@@ -1,10 +1,10 @@
-import java.util.LinkedList;
+import java.util.ArrayList;
 
 public abstract class Participant {
     private int id;
     private String name;
     private Color color;
-    private final LinkedList<Pawn> pawns = new LinkedList<>();
+    private final ArrayList<Pawn> pawns = new ArrayList<>();
 
     // Constructor
     public Participant(String name, Color color) {
@@ -44,7 +44,7 @@ public abstract class Participant {
         this.color = color;
     }
 
-    public LinkedList<Pawn> getPawns() {
+    public ArrayList<Pawn> getPawns() {
         return pawns;
     }
 

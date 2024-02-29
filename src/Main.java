@@ -1,4 +1,4 @@
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
@@ -11,7 +11,7 @@ public class Main {
         AIOpponent cpu2 = new AIOpponent(Color.BLUE);
 
         // Create a list and add the participants
-        LinkedList<Participant> participants = new LinkedList<>();
+        ArrayList<Participant> participants = new ArrayList<>();
         participants.add(freddy);
         participants.add(cpu1);
         participants.add(wael);
