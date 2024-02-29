@@ -1,7 +1,12 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class Board { //17*14
+public class Board {
+    /*
+    made static attributes because of checkValidMove (blockade), can remove if causes issues
+    */
+    public static int rows; //17*14
+    public static int columns;
     Cell[][] cells = new Cell[14][17];
     private int activePawn;
     private int gridSize;
