@@ -45,17 +45,7 @@ public class GameSession {
     public void updateBoard(){
 
     }
-    public void updateLeaderboard(String playerId, boolean isWin) {
-        // TODO: fix
-        //Player player = players.get(playerId);
-        if (player != null) {
-            if (isWin) {
-                player.incrementWins();
-            } else {
-                player.incrementLosses();
-            }
-        }
-    }
+
     public void nextPlayer(){
 
     }
