@@ -1,3 +1,4 @@
+import java.util.Objects;
 import java.util.Scanner;
 
 public class GameSession {
@@ -45,7 +46,8 @@ public class GameSession {
 
     }
     public void updateLeaderboard(String playerId, boolean isWin) {
-        Player player = players.get(playerId);
+        // TODO: fix
+        //Player player = players.get(playerId);
         if (player != null) {
             if (isWin) {
                 player.incrementWins();
