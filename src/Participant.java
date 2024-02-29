@@ -1,6 +1,7 @@
 import java.util.LinkedList;
 
 public abstract class Participant {
+    private int id;
     private String name;
     private Color color; // Make sure you have an enum Color defined
     private final LinkedList<Pawn> pawns = new LinkedList<>();
@@ -15,11 +16,19 @@ public abstract class Participant {
     private void initializePawns() {
         for (int i = 0; i < 5; i++) {
             // TODO: implement the correct instantiation of pawns
-            //pawns.add(new Pawn(color));
+            pawns.add(new Pawn(color));
         }
     }
 
     // Getters and setters
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
     }
