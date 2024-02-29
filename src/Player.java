@@ -85,6 +85,16 @@ public class Player {
         this.pawn = pawn;
     }
 
+    // Increment wins
+    public void incrementWins() {
+        wins++;
+    }
+
+    // Increment losses
+    public void incrementLosses() {
+        losses++;
+    }
+
 
     //methods
 
