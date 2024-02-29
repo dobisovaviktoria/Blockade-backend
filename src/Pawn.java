@@ -1,16 +1,11 @@
 import java.util.LinkedList;
 
-// Enum to represent player colors
-enum PlayerColor {
-    RED, GREEN, BLUE, YELLOW
-}
-
 public class Pawn extends Piece {
-    private PlayerColor color;
+    private Color color;
     private int x;
     private int y;
 
-    public Pawn(PlayerColor color, int positionX, int positionY) {
+    public Pawn(Color color, int positionX, int positionY) {
         this.color = color;
         this.x = positionX;
         this.y = positionY;
