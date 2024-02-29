@@ -3,7 +3,7 @@ import java.util.LinkedList;
 public abstract class Participant {
     private int id;
     private String name;
-    private Color color; // Make sure you have an enum Color defined
+    private Color color;
     private final LinkedList<Pawn> pawns = new LinkedList<>();
 
     // Constructor
@@ -15,7 +15,6 @@ public abstract class Participant {
 
     private void initializePawns() {
         for (int i = 0; i < 5; i++) {
-            // TODO: implement the correct instantiation of pawns
             pawns.add(new Pawn(getColor(), getColor().getX(), getColor().getY()));
         }
     }

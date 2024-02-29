@@ -1,19 +1,31 @@
+import java.util.LinkedList;
 import java.util.Objects;
 import java.util.Scanner;
 
 public class GameSession {
-    Board board =  new Board();
+    public Board board = new Board();
     Scanner keyboard = new Scanner(System.in);
-    private Player player;
+    private LinkedList<Participant> players = new LinkedList<>();
 
-    public void createTable(){
+    public LinkedList<Participant> getPlayers() {
+        return players;
     }
-    public void viewLeaderBoard(){
+
+    public void setPlayers(LinkedList<Participant> players) {
+        this.players = players;
+    }
+
+    public void createTable() {
+    }
+
+    public void viewLeaderBoard() {
 
     }
-    public void rollDice(){
+
+    public void rollDice() {
 
     }
+
     public void checkValidMove(int steps, int row, int column, String direction) {
         if (steps == 0) {
             board.cells[row][column].setPosition(true);
@@ -32,22 +44,24 @@ public class GameSession {
             }
         }
     }
-    public void capture(){
 
-    }
-    public void end(){
-
-    }
-
-    public void load(){
-
-    }
-    public void updateBoard(){
+    public void capture() {
 
     }
 
-    public void nextPlayer(){
+    public void end() {
 
     }
 
+    public void load() {
+
+    }
+
+    public void updateBoard() {
+
+    }
+
+    public void nextPlayer() {
+
+    }
 }

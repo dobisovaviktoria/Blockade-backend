@@ -1,5 +1,5 @@
 public enum Color {
-    RED(2, 14), GREEN(5, 14), YELLOW(8, 14), BLUE(11, 14), WHITE(0, 0);
+    RED(2, 15), GREEN(6, 15), YELLOW(10, 15), BLUE(14, 15), WHITE(0, 0);
 
     private final int x;
     private final int y;
