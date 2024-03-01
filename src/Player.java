@@ -1,7 +1,7 @@
 public class Player extends Participant {
 
     private int wins;
-    private int loses;
+    private int losses;
 
     public Player(String name, Color color) {
         super(name, color);
@@ -15,12 +15,12 @@ public class Player extends Participant {
         this.wins = wins;
     }
 
-    public int getLoses() {
-        return loses;
+    public int getLosses() {
+        return losses;
     }
 
-    public void setLoses(int loses) {
-        this.loses = loses;
+    public void setLosses(int losses) {
+        this.losses = losses;
     }
 }
 
