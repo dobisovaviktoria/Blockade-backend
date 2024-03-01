@@ -51,4 +51,10 @@ public abstract class Piece {
                 ", selected=" + selected +
                 '}';
     }
+
+    protected void setPosition(boolean b) {
+    }
+
+    protected void move(int newX, int newY) {
+    }
 }

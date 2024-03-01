@@ -1,27 +1,29 @@
 import java.util.ArrayList;
 
-public class Board { //17*14
-    Cell[][] cells = new Cell[15][17];
+public class Board {
+    static final int COLUMNS = 17;
+    static final int ROWS = 15; // TODO: refactor the rest of the code to use this
+
+    Cell[][] cells = new Cell[ROWS][COLUMNS];
     private int activePawn;
-    private int gridSize;
     private int duration;
     private ArrayList<Blockade> blockades;
 
     private void initialize() { // hardcoded until JavaFX
-        for (int i = 0; i < 15; i++) {
-            for (int j = 0; j < 17; j++) {
+        for (int i = 0; i < ROWS; i++) {
+            for (int j = 0; j < COLUMNS; j++) {
                 cells[i][j] = new Cell();
             }
         }
         // Goal
         cells[0][8].setCell(true);
         // 1st row
-        for (int i = 0; i < 17; i++) {
+        for (int i = 0; i < COLUMNS; i++) {
             cells[1][i].setCell(true);
         }
         cells[2][0].setCell(true);
         cells[2][16].setCell(true);
-        for (int i = 0; i < 17; i++) {
+        for (int i = 0; i < COLUMNS; i++) {
             cells[3][i].setCell(true);
         }
         cells[4][8].setCell(true);
@@ -48,7 +50,7 @@ public class Board { //17*14
         cells[10][10].setCell(true);
         cells[10][14].setCell(true);
         // row 11
-        for (int i = 0; i < 17; i++) {
+        for (int i = 0; i < COLUMNS; i++) {
             cells[11][i].setCell(true);
         }
         // row 12
@@ -58,7 +60,7 @@ public class Board { //17*14
         cells[12][12].setCell(true);
         cells[12][16].setCell(true);
         // row 13
-        for (int i = 0; i < 17; i++) {
+        for (int i = 0; i < COLUMNS; i++) {
             cells[13][i].setCell(true);
         }
         cells[14][2].setCell(true);
@@ -86,14 +88,6 @@ public class Board { //17*14
 
     public void setActivePawn(int activePawn) {
         this.activePawn = activePawn;
-    }
-
-    public int getGridSize() {
-        return gridSize;
-    }
-
-    public void setGridSize(int gridSize) {
-        this.gridSize = gridSize;
     }
 
     public int getDuration() {

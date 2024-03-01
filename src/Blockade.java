@@ -29,7 +29,7 @@ public class Blockade extends Piece {
                 // Move up if the direction is up and there's a cell above
                 checkValidMove(blockade, steps - 1, "up");
             }
-            if (direction.equals("down") && row < Board.rows - 1 && isCell(row + 1, column)) {
+            if (direction.equals("down") && row < Board.ROWS - 1 && isCell(row + 1, column)) {
                 // Move down if the direction is down and there's a cell below
                 checkValidMove(blockade, steps - 1, "down");
             }
@@ -37,7 +37,7 @@ public class Blockade extends Piece {
                 // Move left if the direction is left and there's a cell to the left
                 checkValidMove(blockade, steps - 1, "left");
             }
-            if (direction.equals("right") && column < Board.columns - 1 && isCell(row, column + 1)) {
+            if (direction.equals("right") && column < Board.COLUMNS - 1 && isCell(row, column + 1)) {
                 // Move right if the direction is right and there's a cell to the right
                 checkValidMove(blockade, steps - 1, "right");
             }
