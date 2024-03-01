@@ -4,8 +4,7 @@ public class Dice {
     private static final Random random = new Random();
     private int value;
 
-    public Dice(int value) {
-        this.value = value;
+    public Dice() {
     }
 
     public int getValue() {

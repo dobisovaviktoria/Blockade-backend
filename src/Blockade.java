@@ -1,14 +1,10 @@
 import java.util.LinkedList;
 import java.util.Scanner;
 
-public class Blockade {
-    private LinkedList<Piece> blockades;
+public class Blockade extends Piece {
 
-    public Blockade() {
-        blockades = new LinkedList<>();
-        // Initialize blockades on the board
-        // Ex:blockades.add(new Piece(...));
-
+    public Blockade(Color color, int positionX, int positionY) {
+        super(color, positionX, positionY);
     }
 
     // Method to check if a move for a blockade is valid
@@ -73,7 +69,7 @@ public class Blockade {
         int newX = scanner.nextInt();
         int newY = scanner.nextInt();
         // Choose a blockade to move (you may want to implement logic to select a specific blockade)
-        Piece blockade = blockades.getFirst(); // For example, choose the first blockade
-        moveBlockade(blockade, newX, newY);
+        //Piece blockade = blockades.getFirst(); // For example, choose the first blockade
+        //moveBlockade(blockade, newX, newY);
     }
 }

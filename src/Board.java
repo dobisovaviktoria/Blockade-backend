@@ -1,20 +1,16 @@
 import java.util.ArrayList;
-import java.util.Arrays;
 
-public class Board {
-    /*
-    made static attributes because of checkValidMove (blockade), can remove if causes issues
-    */
+public class Board { //17*14
+    Cell[][] cells = new Cell[15][17];
     public static int rows; //17*14
     public static int columns;
-    Cell[][] cells = new Cell[14][17];
     private int activePawn;
     private int gridSize;
     private int duration;
     private ArrayList<Blockade> blockades;
 
-    private void initialize() {
-        for (int i = 0; i < 14; i++) {
+    private void initialize() { // hardcoded until JavaFX
+        for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 17; j++) {
                 cells[i][j] = new Cell();
             }
@@ -63,10 +59,14 @@ public class Board {
         cells[12][8].setCell(true);
         cells[12][12].setCell(true);
         cells[12][16].setCell(true);
-        // last row
+        // row 13
         for (int i = 0; i < 17; i++) {
             cells[13][i].setCell(true);
         }
+        cells[14][2].setCell(true);
+        cells[14][6].setCell(true);
+        cells[14][10].setCell(true);
+        cells[14][14].setCell(true);
     }
 
     public Board() {
@@ -121,10 +121,6 @@ public class Board {
 
     // Other methods for managing barriers
 
-    public void placeOnBoard() {
-
-    }
-
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
@@ -139,7 +135,7 @@ public class Board {
         builder.append("\n");
 
         // Add grid rows with row numbers
-        for (int i = 0; i < 14; i++) {
+        for (int i = 0; i < 15; i++) {
             // Add row number (1, 2, 3, ...) with padding
             builder.append(String.format("%-" + cellPadding + "d", i + 1)); // Add 1 to row index for 1-based numbering
 
