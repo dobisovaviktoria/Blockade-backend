@@ -101,4 +101,8 @@ public class GameSession {
 
     }
 
+    public Board getBoard(){
+        return  this.board;
+    }
+
 }

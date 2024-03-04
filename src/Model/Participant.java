@@ -54,10 +54,9 @@ public abstract class Participant {
 
     @Override
     public String toString() {
-        return "Model.Participant{" +
+        return
                 "name='" + name + '\'' +
                 ", color=" + color +
-                ", pawns=" + pawns +
-                '}';
+                ", pawns=" + pawns ;
     }
 }

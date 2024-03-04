@@ -21,9 +21,6 @@ public enum Color {
 
     @Override
     public String toString() {
-        return "Model.Color{" +
-                "x=" + startX +
-                ", y=" + startY +
-                '}';
+        return name();
     }
 }

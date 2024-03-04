@@ -20,7 +20,8 @@ public class Main {
 
         // Create the Model.GameSession with the list of participants
         GameSession session = new GameSession(participants);
-
+        Board board = session.getBoard();
+        System.out.println(board);
         session.getPlayers().forEach(System.out::println);
         session.startGameLoop();
     }
