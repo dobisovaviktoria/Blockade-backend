@@ -1,3 +1,7 @@
+package Model;
+
+import Model.Participant;
+
 public class Player extends Participant {
 
     private int wins;

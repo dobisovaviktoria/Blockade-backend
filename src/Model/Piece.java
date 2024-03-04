@@ -1,3 +1,5 @@
+package Model;
+
 public abstract class Piece {
     private int x;
     private int y;
@@ -44,7 +46,7 @@ public abstract class Piece {
 
     @Override
     public String toString() {
-        return "Piece{" +
+        return "Model.Piece{" +
                 "x=" + x +
                 ", y=" + y +
                 ", color=" + color +

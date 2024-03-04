@@ -1,3 +1,5 @@
+package Model;
+
 public class Cell {
     private Piece isOccupiedBy;
     private boolean isCell = false;

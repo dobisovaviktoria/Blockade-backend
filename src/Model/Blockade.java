@@ -1,3 +1,7 @@
+package Model;
+
+import Model.Board;
+
 import java.util.LinkedList;
 import java.util.Scanner;
 
@@ -51,7 +55,7 @@ public class Blockade extends Piece {
             //idk why newX was converted and newY wasnt but im sure theres an issue someone in either this class or elsewhere
 
             blockade.move(newX, newY);
-            System.out.println("Blockade moved successfully to (" + newX + ", " + newY + ")");
+            System.out.println("Model.Blockade moved successfully to (" + newX + ", " + newY + ")");
         } else {
             System.out.println("Invalid move for the blockade");
         }

@@ -1,3 +1,8 @@
+package Model;
+
+import Model.Board;
+import Model.Cell;
+
 import java.util.ArrayList;
 import java.util.Objects;
 

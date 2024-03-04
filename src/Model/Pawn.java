@@ -1,3 +1,6 @@
+package Model;
+
+import Model.Piece;
 
 public class Pawn extends Piece {
     private Color color;

@@ -1,3 +1,7 @@
+package Model;
+
+import Model.Pawn;
+
 import java.util.ArrayList;
 
 public abstract class Participant {
@@ -50,7 +54,7 @@ public abstract class Participant {
 
     @Override
     public String toString() {
-        return "Participant{" +
+        return "Model.Participant{" +
                 "name='" + name + '\'' +
                 ", color=" + color +
                 ", pawns=" + pawns +

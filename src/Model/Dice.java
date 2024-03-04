@@ -1,11 +1,12 @@
+package Model;
+
 import java.util.Random;
 
 public class Dice {
     private static final Random random = new Random();
     private int value;
 
-    public Dice() {
-    }
+    public Dice() { }
 
     public int getValue() {
         return value;
@@ -21,7 +22,7 @@ public class Dice {
 
     @Override
     public String toString() {
-        return "Dice{" +
+        return "Model.Dice{" +
                 "value=" + value +
                 '}';
     }

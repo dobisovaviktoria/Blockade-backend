@@ -1,3 +1,5 @@
+import Model.Player;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -13,7 +15,7 @@ public class Leaderboard {
     }
 
     public int getTimesWon(String playerId) {
-        //Returns the number of wins associated with that player using the getWins() method of the Player class.
+        //Returns the number of wins associated with that player using the getWins() method of the Model.Player class.
         // If the player is not found (i.e., player == null), it returns 0.
         Player player = players.get(playerId);
         return (player != null) ? player.getWins() : 0;
@@ -21,7 +23,7 @@ public class Leaderboard {
 
     public int getTimesLost(String playerId) {
         Player player = players.get(playerId);
-        //Returns the number of losses associated with that player using the getLosses() method of the Player class.
+        //Returns the number of losses associated with that player using the getLosses() method of the Model.Player class.
         // If the player is not found (i.e., player == null), it returns 0.
         return (player != null) ? player.getLosses() : 0;
     }

@@ -1,3 +1,5 @@
+package Model;
+
 public enum Color {
     RED(2, 15), GREEN(6, 15), YELLOW(10, 15), BLUE(14, 15), WHITE(0, 0);
 
@@ -19,7 +21,7 @@ public enum Color {
 
     @Override
     public String toString() {
-        return "Color{" +
+        return "Model.Color{" +
                 "x=" + startX +
                 ", y=" + startY +
                 '}';

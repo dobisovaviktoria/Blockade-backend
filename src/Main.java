@@ -1,5 +1,6 @@
+import Model.*;
+
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args){
@@ -17,7 +18,7 @@ public class Main {
         participants.add(wael);
         participants.add(cpu2);
 
-        // Create the GameSession with the list of participants
+        // Create the Model.GameSession with the list of participants
         GameSession session = new GameSession(participants);
 
         session.getPlayers().forEach(System.out::println);
