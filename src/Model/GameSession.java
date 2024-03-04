@@ -5,6 +5,7 @@ import Model.Cell;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Scanner;
 
 public class GameSession {
     private boolean gameOver = false;
@@ -30,10 +31,6 @@ public class GameSession {
     public void viewLeaderBoard() {
     }
 
-    public int rollDice() {
-        dice.rollDice();
-        return dice.getValue();
-    }
 
     public void checkValidMove(int steps, int row, int column, String direction) {
         if (steps == 0) {
@@ -55,12 +52,19 @@ public class GameSession {
     }
 
     public void startGameLoop() {
+        Scanner scanner = new Scanner(System.in);
         while (!gameOver) {
             for (Participant player : getPlayers()) {
-                rollDice();
                 if (player instanceof AIOpponent) {
+                    dice.rollDice();
+                    System.out.println("dice rolled " + dice.getValue() + "for" + player.getName());
                     // let rule based system handle deciding what pawn to move where
                 } else {
+                    System.out.println(player.getName()+ " turn");
+                    System.out.println("enter roll ");
+                    String input = scanner.nextLine();
+                    dice.rollDice();
+                    System.out.println("dice rolled " + dice.getValue() + " for " + player.getName());
                     /* the idea here is that the player will click on one of his pawns
                     checkValidMove() will trigger for that pawn
                      */
