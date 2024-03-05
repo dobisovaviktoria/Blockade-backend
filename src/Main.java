@@ -14,9 +14,6 @@ public class Main {
         // Create a list and add the participants
         ArrayList<Participant> participants = new ArrayList<>();
         participants.add(freddy);
-        participants.add(cpu1);
-        participants.add(wael);
-        participants.add(cpu2);
 
         // Create the Model.GameSession with the list of participants
         GameSession session = new GameSession(participants);

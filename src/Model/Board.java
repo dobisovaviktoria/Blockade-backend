@@ -65,6 +65,7 @@ public class Board {
         for (int i = 0; i < COLUMNS; i++) {
             cells[13][i].setCell(true);
         }
+        // row 14
         cells[14][2].setCell(true);
         cells[14][6].setCell(true);
         cells[14][10].setCell(true);
@@ -131,7 +132,7 @@ public class Board {
         // Add grid rows with row numbers
         for (int i = 0; i < 15; i++) {
             // Add row number (1, 2, 3, ...) with padding
-            builder.append(String.format("%-" + cellPadding + "d", i + 1)); // Add 1 to row index for 1-based numbering
+            builder.append(String.format("%-" + cellPadding + "d", i )); // Add 1 to row index for 1-based numbering
 
             // Add grid cells with padding
             for (int j = 0; j < 17; j++) {

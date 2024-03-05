@@ -1,17 +1,16 @@
 package Model;
 
 public class Cell {
-    private Piece isOccupiedBy;
+    private boolean isOccupied = false;
     private boolean isCell = false;
-    private boolean position = false;
-    private boolean start = false;
+    private boolean possiblePosition = false;
 
-    public Piece getIsOccupiedBy() {
-        return isOccupiedBy;
+    public boolean isOccupied() {
+        return isOccupied;
     }
 
-    public void setIsOccupiedBy(Piece isOccupiedBy) {
-        this.isOccupiedBy = isOccupiedBy;
+    public void setOccupied(boolean occupied) {
+        isOccupied = occupied;
     }
 
     public boolean isCell() {
@@ -22,33 +21,22 @@ public class Cell {
         isCell = cell;
     }
 
-    public boolean isPosition() {
-        return position;
-    }
-
-    public boolean isStart() {
-        return start;
-    }
-
-    public void setStart(boolean start) {
-        this.start = start;
-    }
-
     //methods
-    public boolean isOccupied(){
-        return getIsOccupiedBy() == null;
+
+    public boolean isPossiblePosition() {
+        return possiblePosition;
     }
 
-    public void setPosition(boolean position) {
-        this.position = position;
+    public void setPossiblePosition(boolean possiblePosition) {
+        this.possiblePosition = possiblePosition;
     }
 
     @Override
     public String toString() {
-        if (start) {
+        if (isOccupied()) {
             return "X";
         }
-        if (position) {
+        if (possiblePosition) {
             return "[]";
         } else {
             if (isCell) {

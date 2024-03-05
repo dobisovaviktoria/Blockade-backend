@@ -1,7 +1,7 @@
 package Model;
 
 public enum Color {
-    RED(2, 15), GREEN(6, 15), YELLOW(10, 15), BLUE(14, 15), WHITE(0, 0);
+    RED(2, 14), GREEN(6, 14), YELLOW(10, 14), BLUE(14, 14), WHITE(0, 0);
 
     private final int startX;
     private final int startY;
