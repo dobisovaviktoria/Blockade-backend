@@ -21,17 +21,18 @@ CREATE TABLE IF NOT EXISTS game
     game_id       serial PRIMARY KEY,
     player_id int
         CONSTRAINT fk_player_id REFERENCES player (id),
-    duration numeric NOT NULL
+    duration numeric NOT NULL,
+    date_and_time timestamp
 );
 
-CREATE TABLE IF NOT EXISTS player_statistics(
+CREATE TABLE IF NOT EXISTS player_statistics_per_game(
     player_id int
             constraint fk_player_id references player(id),
     game_id int
             constraint fk_game_id references game(game_id),
     avg_duration_per_move numeric,
     number_of_moves numeric,
-    game_result varchar(1)
-                constraint ch_game_result check (lower(game_result) like 'w' || lower(game_result) like 'l')
+    game_result char(1)
+                constraint ch_game_result check (lower(game_result) like 'w' or lower(game_result) like 'l')
 
 );
