@@ -43,7 +43,5 @@ public class Main extends Application {
         primaryStage.setWidth(600);
 
         primaryStage.show();
-
-
     }
 }
