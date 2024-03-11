@@ -1,4 +1,4 @@
-package Model;
+package be.kdg.Model;
 
 public class Coordinate {
     private int x;

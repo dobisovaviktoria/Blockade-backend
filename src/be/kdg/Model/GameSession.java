@@ -1,4 +1,4 @@
-package Model;
+package be.kdg.Model;
 
 import java.util.*;
 
@@ -72,17 +72,24 @@ public class GameSession {
     }
 
 
-/*    public void movePawn(Pawn pawn, Cell futurePosition) {
+public void movePawn(Pawn pawn, Cell futurePosition) {
         // TODO
-        if (futurePosition.getIsOccupiedBy() == null) {
+        if (futurePosition.isOccupiedBy() == null) {
             //pawn.setX(futurePosition.getX());
             //pawn.setY();
         } else {
-            if (futurePosition.getIsOccupiedBy() instanceof Pawn)   {
-                capture();
+            if (futurePosition.isOccupiedBy() instanceof Pawn)   {
+                capture(pawn);
             }
         }
-    }*/
+    }
+
+    public void capture(Pawn pawn){
+        Color color = pawn.getColor();
+        Coordinate coordinate = new Coordinate(pawn.getX(), pawn.getY());
+        coordinate.setX(color.getStartX());
+        coordinate.setY(color.getStartY());
+    }
 
     public void updateBoard() {
 

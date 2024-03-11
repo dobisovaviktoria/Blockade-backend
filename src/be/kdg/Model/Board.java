@@ -1,4 +1,4 @@
-package Model;
+package be.kdg.Model;
 
 import java.util.ArrayList;
 

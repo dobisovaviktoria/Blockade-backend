@@ -1,6 +1,4 @@
-package Model;
-
-import Model.Pawn;
+package be.kdg.Model;
 
 import java.util.ArrayList;
 

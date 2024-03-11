@@ -1,4 +1,4 @@
-package Model;
+package be.kdg.Model;
 
 public abstract class Piece {
     private int x;
@@ -46,7 +46,7 @@ public abstract class Piece {
 
     @Override
     public String toString() {
-        return "Model.Piece{" +
+        return "be.kdg.Model.Piece{" +
                 "x=" + x +
                 ", y=" + y +
                 ", color=" + color +
