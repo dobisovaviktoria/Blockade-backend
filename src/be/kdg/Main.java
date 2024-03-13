@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import be.kdg.Model.*;
 import be.kdg.View.BoardView;
+import be.kdg.View.InstructionsView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -35,12 +36,13 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         // create and set your view here
         BoardView boardView = new BoardView();
+        //InstructionsView instructionsView = new InstructionsView();
         Scene scene = new Scene (boardView);
         primaryStage.setScene(scene);
 
         primaryStage.setTitle("Game Board");
-        primaryStage.setHeight(600);
-        primaryStage.setWidth(600);
+        primaryStage.setHeight(700);
+        primaryStage.setWidth(900);
 
         primaryStage.show();
     }
