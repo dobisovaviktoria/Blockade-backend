@@ -39,10 +39,11 @@ public class Main extends Application {
         //InstructionsView instructionsView = new InstructionsView();
         Scene scene = new Scene (boardView);
         primaryStage.setScene(scene);
+        primaryStage.setResizable(false);
 
         primaryStage.setTitle("Game Board");
-        primaryStage.setHeight(700);
-        primaryStage.setWidth(900);
+        primaryStage.setHeight(Constants.HEIGHT);
+        primaryStage.setWidth(Constants.WIDTH);
 
         primaryStage.show();
     }

@@ -62,7 +62,7 @@ public class InstructionsView extends BorderPane {
             setBackground(new Background(new BackgroundImage(
                     new Image("/img/background.jpg"),
                     BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
-                    BackgroundPosition.CENTER, new BackgroundSize(900, 700, false, false,
+                    BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT, false, false,
                     false, false))));
         }
 
