@@ -5,6 +5,10 @@ import java.util.ArrayList;
 import be.kdg.Model.*;
 import be.kdg.View.BoardView;
 import be.kdg.View.InstructionsView;
+import be.kdg.View.LoginScreen.LoginScreenPresenter;
+import be.kdg.View.LoginScreen.LoginScreenView;
+import be.kdg.View.StarterScreen.StartScreenPresenter;
+import be.kdg.View.StarterScreen.StartScreenView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -34,10 +38,13 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // create and set your view here
-        BoardView boardView = new BoardView();
+
+        StartScreenView startScreenView = new StartScreenView();
+
         //InstructionsView instructionsView = new InstructionsView();
-        Scene scene = new Scene (boardView);
+        Scene scene = new Scene (startScreenView);
+//        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
+//
         primaryStage.setScene(scene);
         primaryStage.setResizable(false);
 
