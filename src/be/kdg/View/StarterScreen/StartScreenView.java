@@ -11,7 +11,7 @@ import javafx.scene.text.Font;
 public class StartScreenView extends VBox {
 
     private Button loginGameButton;
-    private Button loadGameButton;
+    private Button gameButton;
 
     private Button instructionButton;
     private Button leaderboardButton;
@@ -20,24 +20,23 @@ public class StartScreenView extends VBox {
 
 
     public StartScreenView() {
-
         initialiseNodes();
         layoutNodes();
     }
 
-    public Button getloginbutton() {
+    Button getloginbutton() {
         return loginGameButton;
     }
 
-    public Button getLoadGameButton() {
-        return loadGameButton;
+    Button getGameButton() {
+        return gameButton;
     }
 
-    public Button getInstructionButton() {
+    Button getInstructionButton() {
         return instructionButton;
     }
 
-    public Button getLeaderboardButton() {
+    Button getLeaderboardButton() {
         return leaderboardButton;
     }
     private static final String buttonStyle = """
@@ -49,21 +48,10 @@ public class StartScreenView extends VBox {
                 -fx-background-radius: 20px;
             """;
     private void initialiseNodes() {
-        this.loginGameButton = new Button("Log in ");
-        this.loadGameButton = new Button("Load Previous Game");
-        this.instructionButton = new Button("Instructions");
-        this.leaderboardButton = new Button("Leaderboard");
-
-
-        loginGameButton.setStyle(buttonStyle);
-        loadGameButton.setStyle(buttonStyle);
-        instructionButton.setStyle(buttonStyle);
-        leaderboardButton.setStyle(buttonStyle);
-
-        loginGameButton.setFont(new Font(14));
-        loadGameButton.setFont(new Font(14));
-        instructionButton.setFont(new Font(14));
-        leaderboardButton.setFont(new Font(14));
+        loginGameButton = new Button("Log in ");
+        gameButton = new Button("Start Game");
+        instructionButton = new Button("Instructions");
+        leaderboardButton = new Button("Leaderboard");
 
 
 
@@ -72,9 +60,18 @@ public class StartScreenView extends VBox {
     }
 
     private void layoutNodes() {
+        loginGameButton.setStyle(buttonStyle);
+        gameButton.setStyle(buttonStyle);
+        instructionButton.setStyle(buttonStyle);
+        leaderboardButton.setStyle(buttonStyle);
+
+        loginGameButton.setFont(new Font(14));
+        gameButton.setFont(new Font(14));
+        instructionButton.setFont(new Font(14));
+        leaderboardButton.setFont(new Font(14));
 
 
-        getChildren().addAll(loginGameButton, instructionButton, loadGameButton, leaderboardButton);
+        getChildren().addAll(loginGameButton, instructionButton, gameButton, leaderboardButton);
         setAlignment(Pos.CENTER_RIGHT);
         setSpacing(20);
         setPadding(new Insets(10));

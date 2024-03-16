@@ -1,4 +1,4 @@
-package be.kdg.View;
+package be.kdg.View.GameScreen;
 
 import be.kdg.Model.Constants;
 import javafx.geometry.Insets;
@@ -16,6 +16,7 @@ import java.util.List;
 
 
 public class BoardView extends GridPane {
+    private Button goBackButton;
     private Button rollButton;
     private Button rules;
     private Button saveAndQuit;
@@ -49,7 +50,11 @@ public class BoardView extends GridPane {
     }
 
     private void layoutNodes() {
-        setPadding(new Insets(30, 50, 30, 100));
+        setPadding(new Insets(30, 50, 30, 50));
+
+        add(goBackButton, 0, 0);
+        setMargin(goBackButton, new Insets(10, 0, 20, 0));
+        setColumnSpan(goBackButton, 2);
 
         buttonBox.getChildren().addAll(rollButton);
         buttonBox.getChildren().addAll(rules);
@@ -91,6 +96,9 @@ public class BoardView extends GridPane {
     }
 
     public void initialiseNodes() {
+        goBackButton = new Button("Go Back");
+        goBackButton.setStyle(buttonStyle);
+
         die = new ImageView("/img/dice/die1.jpg");
 
         rollButton = new Button("Roll");
@@ -175,5 +183,9 @@ public class BoardView extends GridPane {
             }
         }
 
+    }
+
+    Button getGoBackButton() {
+        return goBackButton;
     }
 }
