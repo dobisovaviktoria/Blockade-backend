@@ -1,4 +1,6 @@
-import Model.*;
+package be.kdg;
+
+import be.kdg.Model.*;
 
 import java.util.ArrayList;
 
@@ -11,7 +13,7 @@ public class Main {
         ArrayList<Participant> participants = new ArrayList<>();
         participants.add(freddy);
 
-        // Create the Model.GameSession with the list of participants
+        // Create the be.kdg.Model.GameSession with the list of participants
         GameSession session = new GameSession(participants);
         Board board = session.getBoard();
         System.out.println(board);

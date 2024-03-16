@@ -1,4 +1,4 @@
-package Model;
+package be.kdg.Model;
 
 public enum Color {
     RED(2, 14), GREEN(6, 14), YELLOW(10, 14), BLUE(14, 14), WHITE(0, 0);

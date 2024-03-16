@@ -1,6 +1,4 @@
-package Model;
-
-import Model.Participant;
+package be.kdg.Model;
 
 public class Player extends Participant {
 

@@ -1,11 +1,11 @@
-package database;
+package be.kdg.database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /**
- * java connection to database.
+ * java connection to be.kdg.database.
  */
 public class DBConnection {
     // JDBC URL, username, and password of PostgreSQL server

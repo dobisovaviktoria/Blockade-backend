@@ -1,4 +1,4 @@
-package Model;
+package be.kdg.Model;
 
 public abstract class Piece {
     private int x;

@@ -1,6 +1,4 @@
-package Model;
-
-import Model.Piece;
+package be.kdg.Model;
 
 public class Pawn extends Piece {
     private Color color;

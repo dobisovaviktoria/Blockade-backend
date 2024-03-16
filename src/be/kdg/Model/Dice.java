@@ -1,4 +1,4 @@
-package Model;
+package be.kdg.Model;
 
 import java.util.Random;
 
@@ -22,7 +22,7 @@ public class Dice {
 
     @Override
     public String toString() {
-        return "Model.Dice{" +
+        return "be.kdg.Model.Dice{" +
                 "value=" + value +
                 '}';
     }
