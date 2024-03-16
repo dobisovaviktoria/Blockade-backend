@@ -3,6 +3,8 @@ package be.kdg;
 import java.util.ArrayList;
 
 import be.kdg.Model.*;
+import be.kdg.View.BoardView;
+import be.kdg.View.InstructionsView;
 import be.kdg.View.LeaderboardView.LeaderboardPresenter;
 import be.kdg.View.LeaderboardView.LeaderboardView;
 import be.kdg.View.LoginScreen.LoginScreenPresenter;
@@ -43,10 +45,10 @@ public class Main extends Application {
         StartScreenView startScreenView = new StartScreenView();
 
         //InstructionsView instructionsView = new InstructionsView();
-        Scene scene = new Scene (startScreenView);
+ //       Scene scene = new Scene (startScreenView);
 //        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
 //
-           primaryStage.setScene(scene);
+//        primaryStage.setScene(scene);
         primaryStage.setResizable(false);
 
 //        primaryStage.setTitle("Game Board");
