@@ -39,10 +39,11 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
 
-        StartScreenView startScreenView = new StartScreenView();
+        //StartScreenView startScreenView = new StartScreenView();
 
         //InstructionsView instructionsView = new InstructionsView();
-        Scene scene = new Scene (startScreenView);
+        BoardView boardView = new BoardView();
+        Scene scene = new Scene (boardView);
 //        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
 //
         primaryStage.setScene(scene);
