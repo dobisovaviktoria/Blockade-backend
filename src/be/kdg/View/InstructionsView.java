@@ -1,4 +1,4 @@
-package be.kdg.View.InstructionsScreen;
+package be.kdg.View;
 
 import be.kdg.Model.Constants;
 import javafx.geometry.Insets;
@@ -73,8 +73,4 @@ public class InstructionsView extends BorderPane {
 
             setMargin(goBackButton, new Insets(10, 0, 10, 10));
         }
-
-    Button getGoBackButton() {
-        return goBackButton;
-    }
 }
