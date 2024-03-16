@@ -6,7 +6,7 @@ public class Board {
     static final int COLUMNS = 17;
     static final int ROWS = 16; // TODO: refactor the rest of the code to use this
 
-    Cell[][] cells = new Cell[ROWS][COLUMNS];
+    public static Cell[][] cells = new Cell[ROWS][COLUMNS];
     private int activePawn;
     private int duration;
     private ArrayList<Blockade> blockades;
