@@ -23,7 +23,7 @@ public class GameSession {
     public void createTable() {
     }
 
-    public void viewLeaderBoard() {
+    public void viewLeaderBoards() {
     }
 
     public void startGameLoop() {
