@@ -24,6 +24,7 @@ public class GameSession {
     }
 
     public void viewLeaderBoard() {
+        // check the leaderboard
     }
 
     public void startGameLoop() {
