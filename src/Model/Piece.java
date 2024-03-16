@@ -54,7 +54,9 @@ public abstract class Piece {
                 '}';
     }
 
-    protected void setPosition(boolean b) {
+    protected void setPosition(int column, int row) {
+        this.x = column;
+        this.y = row;
     }
 
     protected void move(int newX, int newY) {

@@ -30,7 +30,7 @@ public class GameSession {
 
     private void setValidCellToMoveTo(int steps, int row, int column, String direction) {
         if (steps == 0) {
-            validCellToMoveTo.add(new Coordinate(row, column));
+            validCellToMoveTo.add(new Coordinate(column, row));
         } else {
             if (row > 0 && !Objects.equals(direction, "down") && board.cells[row - 1][column].isCell()) {
                 setValidCellToMoveTo(steps - 1, row - 1, column, "up");
@@ -62,10 +62,27 @@ public class GameSession {
                     System.out.println("enter roll ");
                     String input = scanner.nextLine();
                     dice.rollDice();
-                    setValidCellToMoveTo(dice.getValue(), player.getPawns().get(1).getY(), player.getPawns().get(1).getY(), null);
-                    // a temporary method to display the board, replace it later with javaFX
-                    displayBoard(validCellToMoveTo);
-                    validCellToMoveTo.clear();
+                    System.out.println("dice rolled " + dice.getValue() + " for " + player.getName());
+                    setValidCellToMoveTo(dice.getValue(), player.getPawns().get(1).getY(), player.getPawns().get(1).getX(), null);
+                    System.out.println(validCellToMoveTo);
+                    while (true){
+                        System.out.println("x= ");
+                        int column = Integer.parseInt(scanner.nextLine());
+                        System.out.println("y= ");
+                        int row = Integer.parseInt(scanner.nextLine());
+                        Coordinate futurePosition = new Coordinate(column, row);
+                        if (validCellToMoveTo.contains(futurePosition)){
+                            player.getPawns().get(1).setPosition(futurePosition.getX(), futurePosition.getY());
+                            board.cells[row][column].setOccupied(true);
+                            System.out.println(board);
+                            board.cells[row][column].setOccupied(false);
+                            validCellToMoveTo.clear();
+                            break;
+                        }else {
+                            System.out.println("wrong move");
+                        }
+                    }
+                    // later , use movePawn method to handle more situations
                 }
             }
         }
@@ -73,7 +90,10 @@ public class GameSession {
 
 
 /*    public void movePawn(Pawn pawn, Cell futurePosition) {
-        // TODO
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("enter x:");
+            
+        System.out.print("enter y:");
         if (futurePosition.getIsOccupiedBy() == null) {
             //pawn.setX(futurePosition.getX());
             //pawn.setY();
@@ -87,12 +107,9 @@ public class GameSession {
     public void updateBoard() {
 
     }
-    private void displayBoard(ArrayList<Coordinate> coordinates){
-        Board board1 = new Board();
-        for (Coordinate coordinate : coordinates) {
-            board1.cells[coordinate.getX()][coordinate.getY()].setPossiblePosition(true);
-        }
-        System.out.println(board1);
-    }
 
+
+    public Board getBoard() {
+        return board;
+    }
 }

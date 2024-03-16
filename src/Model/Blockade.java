@@ -21,7 +21,7 @@ public class Blockade extends Piece {
 
         if (steps == 0) {
             // base case ^
-            blockade.setPosition(true);
+            // blockade.setPosition(true);
         } else {
 
             //rows and columns are placeholders need to be defined

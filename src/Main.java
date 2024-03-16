@@ -7,10 +7,6 @@ public class Main {
         //Scanner scanner = new Scanner(System.in);
 
         Player freddy = new Player("Freddy", Color.RED);
-        AIOpponent cpu1 = new AIOpponent(Color.GREEN);
-        Player wael = new Player("Wael", Color.YELLOW);
-        AIOpponent cpu2 = new AIOpponent(Color.BLUE);
-
         // Create a list and add the participants
         ArrayList<Participant> participants = new ArrayList<>();
         participants.add(freddy);
