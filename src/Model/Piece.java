@@ -46,12 +46,10 @@ public abstract class Piece {
 
     @Override
     public String toString() {
-        return "Model.Piece{" +
-                "x=" + x +
+        return  "{ x=" + x +
                 ", y=" + y +
-                ", color=" + color +
-                ", selected=" + selected +
-                '}';
+                ", color=" + color + " }"
+                ;
     }
 
     protected void setPosition(int column, int row) {
