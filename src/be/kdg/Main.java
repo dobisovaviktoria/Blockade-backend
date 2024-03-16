@@ -13,22 +13,10 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class Main extends Application {
-    public static void main(String[] args){
-        //Scanner scanner = new Scanner(System.in);
 
-        Application.launch(args);
 
-        Player freddy = new Player("Freddy", Color.RED);
-        AIOpponent cpu1 = new AIOpponent(Color.GREEN);
-        Player wael = new Player("Wael", Color.YELLOW);
-        AIOpponent cpu2 = new AIOpponent(Color.BLUE);
 
-import be.kdg.Model.*;
-
-import java.util.ArrayList;
-
-public class Main {
+public class Main extends Application{
     public static void main(String[] args){
         //Scanner scanner = new Scanner(System.in);
 

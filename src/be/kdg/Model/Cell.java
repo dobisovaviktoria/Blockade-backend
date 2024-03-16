@@ -1,17 +1,11 @@
 package be.kdg.Model;
 
 public class Cell {
-    private Piece isOccupiedBy = null;
+    private boolean isOccupied = false;
+
+
     private boolean isCell = false;
     private boolean possiblePosition = false;
-
-    public Piece isOccupiedBy() {
-        return isOccupiedBy;
-    }
-
-    public void setOccupiedBy(Piece occupiedBy) {
-        isOccupiedBy = occupiedBy;
-    }
 
     public boolean isCell() {
         return isCell;
@@ -31,9 +25,14 @@ public class Cell {
         this.possiblePosition = possiblePosition;
     }
 
+
+    public void setOccupied(boolean occupied) {
+        isOccupied = occupied;
+    }
+
     @Override
     public String toString() {
-        if (isOccupiedBy instanceof Pawn) {
+        if (isOccupied) {
             return "X";
         }
         if (possiblePosition) {

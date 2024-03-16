@@ -55,7 +55,7 @@ public abstract class Participant {
     public void movePawn(int index, Board board, Dice dice){
         Scanner scanner = new Scanner(System.in);
         List<Coordinate> validCells = new ArrayList<>();
-        this.setValidCellToMoveTo(dice.getValue(), pawns.get(id).getY(), pawns.get(id).getX(), null, board, validCells);
+        this.setValidCellToMoveTo(dice.getValue(), pawns.get(index).getY(), pawns.get(index).getX(), null, board, validCells);
         System.out.println(validCells);
         System.out.println("enter x :");
         int x = scanner.nextInt();
