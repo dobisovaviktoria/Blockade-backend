@@ -2,8 +2,8 @@ package be.kdg.Model;
 
 public class Constants {
 
-    public static final int HEIGHT = 800;
-    public static final int WIDTH = 1000;
+    public static final int HEIGHT = 700;
+    public static final int WIDTH = 900;
     public static final String objective = "The goal is to reach the upper position of the board" +
             " with any of the pieces before the opponents.\n";
     public static final String gameInstructions = """
