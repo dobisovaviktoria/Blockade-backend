@@ -16,20 +16,19 @@ public class Leaderboard {
         players.put(player.getId(), player);
     }
 
-    public int getTimesWon(String playerId) {
-        //Returns the number of wins associated with that player using the getWins() method of the be.kdg.Model.Player class.
-        // If the player is not found (i.e., player == null), it returns 0.
+    public int getTimesWon(Integer playerId) {
         Player player = players.get(playerId);
+        // Returns the number of wins associated with that player using the getWins() method of the Player class.
+        // If the player is not found (i.e., player == null), it returns 0.
         return (player != null) ? player.getWins() : 0;
     }
 
-    public int getTimesLost(String playerId) {
+    public int getTimesLost(Integer playerId) {
         Player player = players.get(playerId);
-        //Returns the number of losses associated with that player using the getLosses() method of the be.kdg.Model.Player class.
+        // Returns the number of losses associated with that player using the getLosses() method of the Player class.
         // If the player is not found (i.e., player == null), it returns 0.
         return (player != null) ? player.getLosses() : 0;
     }
-
 
     public void displayLeaderboard() {
         System.out.println("Leaderboard:");
