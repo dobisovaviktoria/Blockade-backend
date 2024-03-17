@@ -62,7 +62,7 @@ public abstract class Participant {
         System.out.println("enter y :");
         int y = scanner.nextInt();
         if (validCells.contains(new Coordinate(x , y))){
-            pawns.get(id).setPosition(x , y);
+            pawns.get(index).setPosition(x , y);
             board.cells[y][x].setOccupied(true);
             System.out.println(board);
             board.cells[y][x].setOccupied(false);
