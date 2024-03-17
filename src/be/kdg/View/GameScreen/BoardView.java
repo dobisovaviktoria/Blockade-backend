@@ -3,7 +3,6 @@ package be.kdg.View.GameScreen;
 import be.kdg.Model.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -48,6 +47,7 @@ public class BoardView extends GridPane {
         initialisePawns();
         layoutNodes();
     }
+
 
     private void layoutNodes() {
         setPadding(new Insets(30, 50, 30, 50));
@@ -199,5 +199,21 @@ public class BoardView extends GridPane {
 
     public ImageView getDie() {
         return die;
+    }
+
+    public VBox getRedPawns() {
+        return redPawns;
+    }
+
+    public VBox getGreenPawn() {
+        return greenPawn;
+    }
+
+    public VBox getYellowPawn() {
+        return yellowPawn;
+    }
+
+    public VBox getBluePawn() {
+        return bluePawn;
     }
 }

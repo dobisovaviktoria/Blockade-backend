@@ -7,6 +7,9 @@ public class GameSession {
     private Board board = new Board();
     private Dice dice = new Dice();
     private ArrayList<Participant> players;
+    private Player currentPlayer;
+    List<Coordinate> validCells;
+    private int whichPlayer = 0;
 
     public GameSession(ArrayList<Participant> players) {
         this.players = players;
@@ -28,22 +31,31 @@ public class GameSession {
     }
 
     public void startGameLoop() {
-        while (!gameOver) {
-            for (Participant player : getPlayers()) {
-                if (player instanceof AIOpponent) {
-                    player.turn(dice);
-                    //player.movePawn();
-                    // let rule based system handle deciding what pawn to move where
+//        while (!gameOver) {
+            Participant player = getPlayers().get(whichPlayer);
+            if (player instanceof AIOpponent) {
+                player.turn(dice);
+                //player.movePawn();
+                // let rule based system handle deciding what pawn to move where
+            } else {
+                if (validCells != null){
+                    validCells.clear();
+                }
+                currentPlayer = (Player) player;
+                player.turn(dice);
+//              System.out.println("pawn id to move");
+//              Scanner scanner = new Scanner(System.in);
+//              int id = scanner.nextInt();
+                player.movePawn(1, board, dice);
+                validCells = player.getValidCells();
+                if (whichPlayer < getPlayers().size()-1){
+                    whichPlayer++;
                 } else {
-                    player.turn(dice);
-                    System.out.println("pawn id to move");
-                    Scanner scanner = new Scanner(System.in);
-                    int id = scanner.nextInt();
-                    player.movePawn(id, board, dice);
+                    whichPlayer = 0;
+                }
                 }
             }
-        }
-    }
+//    }
 
     public void updateBoard() {
 
@@ -53,4 +65,18 @@ public class GameSession {
     public Board getBoard() {
         return board;
     }
+
+    public List<Coordinate> getValidCells() {
+        return validCells;
+    }
+
+    public Dice getDice() {
+        return dice;
+    }
+
+    public Player getCurrentPlayer() {
+        return currentPlayer;
+    }
+
+
 }

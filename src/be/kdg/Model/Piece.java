@@ -52,7 +52,7 @@ public abstract class Piece {
                 ;
     }
 
-    protected void setPosition(int column, int row) {
+    public void setPosition(int column, int row) {
         this.x = column;
         this.y = row;
     }

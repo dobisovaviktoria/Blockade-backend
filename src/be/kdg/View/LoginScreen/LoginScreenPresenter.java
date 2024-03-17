@@ -1,15 +1,20 @@
 package be.kdg.View.LoginScreen;
 
 
-import be.kdg.Model.Constants;
+import be.kdg.Model.*;
+import be.kdg.View.GameScreen.BoardView;
+import be.kdg.View.GameScreen.GamePresenter;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 
+import java.util.ArrayList;
+
 public class LoginScreenPresenter {
     LoginScreenView loginScreenView = new LoginScreenView();
+    ArrayList<Participant> participants = new ArrayList<>();
 
     public LoginScreenPresenter( LoginScreenView loginScreenView) {
         loginScreenView.getGoBackButton().setOnAction(actionEvent -> {
@@ -31,6 +36,8 @@ public class LoginScreenPresenter {
         loginScreenView.getName1().setOnKeyPressed(keyEvent -> {
             if (keyEvent.getCode() == KeyCode.ENTER){
                 String player1Name = loginScreenView.getName1().getText();
+                Player redParticipant = new Player(player1Name, Color.RED);
+                participants.add(redParticipant);
                 loginScreenView.getName1().clear();
             }
         });
@@ -38,13 +45,17 @@ public class LoginScreenPresenter {
         loginScreenView.getName2().setOnKeyPressed(keyEvent -> {
             if (keyEvent.getCode() == KeyCode.ENTER){
                 String player2Name = loginScreenView.getName2().getText();
+                Player greenParticipant = new Player(player2Name, Color.GREEN);
+                participants.add(greenParticipant);
                 loginScreenView.getName2().clear();
             }
         });
         //FILL OUT THE NAME 3 + SAVE IT + CLEARED THE BOX WHEN "ENTER" IS PRESSED
         loginScreenView.getName3().setOnKeyPressed(keyEvent -> {
             if (keyEvent.getCode() == KeyCode.ENTER){
-                String player4Name = loginScreenView.getName3().getText();
+                String player3Name = loginScreenView.getName3().getText();
+                Player yellowParticipant = new Player(player3Name, Color.YELLOW);
+                participants.add(yellowParticipant);
                 loginScreenView.getName3().clear();
             }
         });
@@ -52,6 +63,8 @@ public class LoginScreenPresenter {
         loginScreenView.getName4().setOnKeyPressed(keyEvent -> {
             if (keyEvent.getCode() == KeyCode.ENTER){
                 String player4Name = loginScreenView.getName4().getText();
+                Player blueParticipant = new Player(player4Name, Color.BLUE);
+                participants.add(blueParticipant);
                 loginScreenView.getName4().clear();
             }
         });
@@ -61,7 +74,17 @@ public class LoginScreenPresenter {
         loginScreenView.getToggleAI4().setOnAction(actionEvent -> toggleAI());
 
         loginScreenView.getStartButton().setOnAction(actionEvent -> {
-            // Handle start button action
+            if (!participants.isEmpty()){
+                BoardView boardView = new BoardView();
+                loginScreenView.getScene().setRoot(boardView);
+
+                GameSession gameSession = new GameSession(participants);
+                Dice dice = new Dice();
+                Board board = new Board();
+
+                GamePresenter gamePresenter = new GamePresenter(boardView,gameSession, dice, board);
+                boardView.getScene().getWindow();
+            }
         });
 
     }
