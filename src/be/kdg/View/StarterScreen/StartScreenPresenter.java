@@ -9,17 +9,13 @@ import be.kdg.View.LoginScreen.LoginScreenView;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.WindowEvent;
-
 public class StartScreenPresenter {
     private StartScreenView startScreenView;
     private Alert alert;
-
-
     public StartScreenPresenter(StartScreenView view) {
         this.startScreenView = view;
         addEventHandlers();
     }
-
     private void addEventHandlers() {
         startScreenView.getloginbutton().setOnAction(e -> {
             LoginScreenView loginScreenView= new LoginScreenView();
@@ -32,7 +28,7 @@ public class StartScreenPresenter {
             InstructionsView instructionsView= new InstructionsView();
             startScreenView.getScene().setRoot(instructionsView);
             InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
-            instructionsView.getScene().getWindow();
+            instructionsView.getScene().getWindow().sizeToScene();
 
         });
         startScreenView.getGameButton().setOnAction(e -> {
