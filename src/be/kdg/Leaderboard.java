@@ -32,7 +32,7 @@ public class Leaderboard {
 
 
     public void displayLeaderboard() {
-        System.out.println("Leaderboard:");
+        System.out.println("be.kdg.Leaderboard:");
         System.out.println("Rank\nID\nWins\nLosses");
         int rank = 1;
         for (Player player : players.values()) {

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Board {
     static final int COLUMNS = 17;
-    static final int ROWS = 15; // TODO: refactor the rest of the code to use this
+    static final int ROWS = 16; // TODO: refactor the rest of the code to use this
 
     public static Cell[][] cells = new Cell[ROWS][COLUMNS];
     private int activePawn;
@@ -67,8 +67,11 @@ public class Board {
         }
         // row 14
         cells[14][2].setCell(true);
+
         cells[14][6].setCell(true);
+
         cells[14][10].setCell(true);
+
         cells[14][14].setCell(true);
     }
 
@@ -76,6 +79,7 @@ public class Board {
         //blockades = new ArrayList<>();
         initialize();
     }
+
 
     public Cell[][] getCells() {
         return cells;

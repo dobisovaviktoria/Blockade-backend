@@ -46,15 +46,15 @@ public abstract class Piece {
 
     @Override
     public String toString() {
-        return "be.kdg.Model.Piece{" +
-                "x=" + x +
+        return  "{ x=" + x +
                 ", y=" + y +
-                ", color=" + color +
-                ", selected=" + selected +
-                '}';
+                ", color=" + color + " }"
+                ;
     }
 
-    protected void setPosition(boolean b) {
+    protected void setPosition(int column, int row) {
+        this.x = column;
+        this.y = row;
     }
 
     protected void move(int newX, int newY) {

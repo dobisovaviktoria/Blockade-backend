@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /**
- * java connection to database.
+ * java connection to be.kdg.database.
  */
 public class DBConnection {
     // JDBC URL, username, and password of PostgreSQL server
