@@ -28,7 +28,7 @@ public class StartScreenPresenter {
             InstructionsView instructionsView= new InstructionsView();
             startScreenView.getScene().setRoot(instructionsView);
             InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
-            instructionsView.getScene().getWindow().sizeToScene();
+            instructionsView.getScene().getWindow();
 
         });
         startScreenView.getGameButton().setOnAction(e -> {

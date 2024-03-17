@@ -1,6 +1,7 @@
 package be.kdg.View.LoginScreen;
 
 
+import be.kdg.Model.Constants;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
 import javafx.scene.Scene;
@@ -19,8 +20,8 @@ public class LoginScreenPresenter {
             Stage stage = (Stage) loginScreenView.getScene().getWindow();
             // Set the scene on the stage
             stage.setScene(scene);
-            stage.setWidth(700);
-            stage.setHeight(700);
+            stage.setWidth(Constants.WIDTH);
+            stage.setHeight(Constants.HEIGHT);
             stage.setResizable(false);
             // Show the stage
             stage.show();
