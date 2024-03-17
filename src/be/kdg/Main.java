@@ -2,11 +2,9 @@ package be.kdg;
 
 import java.util.ArrayList;
 
+import java.util.ArrayList;
+
 import be.kdg.Model.*;
-import be.kdg.View.BoardView;
-import be.kdg.View.InstructionsView;
-import be.kdg.View.LoginScreen.LoginScreenPresenter;
-import be.kdg.View.LoginScreen.LoginScreenView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
 import javafx.application.Application;
@@ -38,14 +36,11 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-
         StartScreenView startScreenView = new StartScreenView();
-
-        //InstructionsView instructionsView = new InstructionsView();
         Scene scene = new Scene (startScreenView);
-//        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
-//
         primaryStage.setScene(scene);
+        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
+
         primaryStage.setResizable(false);
 
         primaryStage.setTitle("Game Board");

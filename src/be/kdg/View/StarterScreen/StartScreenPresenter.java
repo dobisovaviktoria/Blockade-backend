@@ -1,5 +1,9 @@
 package be.kdg.View.StarterScreen;
 
+import be.kdg.View.GameScreen.BoardView;
+import be.kdg.View.GameScreen.GamePresenter;
+import be.kdg.View.InstructionsScreen.InstructionsPresenter;
+import be.kdg.View.InstructionsScreen.InstructionsView;
 import be.kdg.View.LoginScreen.LoginScreenPresenter;
 import be.kdg.View.LoginScreen.LoginScreenView;
 import javafx.scene.control.Alert;
@@ -7,45 +11,48 @@ import javafx.scene.control.ButtonType;
 import javafx.stage.WindowEvent;
 
 public class StartScreenPresenter {
-
-
-    private StartScreenView view;
+    private StartScreenView startScreenView;
     private Alert alert;
 
 
     public StartScreenPresenter(StartScreenView view) {
-        this.view = view;
+        this.startScreenView = view;
         addEventHandlers();
     }
 
-
-
     private void addEventHandlers() {
-        view.getloginbutton().setOnAction(e -> {
+        startScreenView.getloginbutton().setOnAction(e -> {
             LoginScreenView loginScreenView= new LoginScreenView();
-            view.getScene().setRoot(loginScreenView);
+            startScreenView.getScene().setRoot(loginScreenView);
             LoginScreenPresenter loginScreenPresenter= new LoginScreenPresenter(loginScreenView);
-            loginScreenView.getScene().getWindow().sizeToScene();
+            loginScreenView.getScene().getWindow();
         });
 
-        view.getInstructionButton().setOnAction(e -> {
-             //create an instruction view
-            // create an instruction presenter
+        startScreenView.getInstructionButton().setOnAction(e -> {
+            InstructionsView instructionsView= new InstructionsView();
+            startScreenView.getScene().setRoot(instructionsView);
+            InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
+            instructionsView.getScene().getWindow();
 
         });
-        view.getLoadGameButton().setOnAction(e -> {
-            //create view and presenter
+        startScreenView.getGameButton().setOnAction(e -> {
+            BoardView boardView = new BoardView();
+            startScreenView.getScene().setRoot(boardView);
+            GamePresenter gamePresenter = new GamePresenter(boardView);
+            boardView.getScene().getWindow();
         });
-        view.getLeaderboardButton().setOnAction(e -> {
+        startScreenView.getLeaderboardButton().setOnAction(e -> {
             //create view and presenter
         });
         ////////////////////**********CLOSE THE WINDOW**********/////////////////////////
-        view.getScene().getWindow().setOnCloseRequest(wEvent -> closeApplication(wEvent));
+        if (startScreenView.getScene() != null && startScreenView.getScene().getWindow() != null) {
+            startScreenView.getScene().getWindow().setOnCloseRequest(wEvent -> closeApplication(wEvent));
+        }
 
     }
 
-             private void closeApplication(WindowEvent event ) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
+    private void closeApplication(WindowEvent event ) {
+            alert = new Alert(Alert.AlertType.WARNING);
             alert.setHeaderText("Opps! ");
             alert.setContentText("DO YOU REALLY WANT TO LEAVE ME?");
             alert.getButtonTypes().clear();
@@ -55,7 +62,5 @@ public class StartScreenPresenter {
             alert.showAndWait();
             if (alert.getResult() == null || alert.getResult().equals(no)) {
                 event.consume();
-
-
     }
 }}
