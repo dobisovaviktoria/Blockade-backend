@@ -188,4 +188,16 @@ public class BoardView extends GridPane {
     Button getGoBackButton() {
         return goBackButton;
     }
+
+    Button getRollButton() {
+        return rollButton;
+    }
+
+    Button getRules() {
+        return rules;
+    }
+
+    public ImageView getDie() {
+        return die;
+    }
 }
