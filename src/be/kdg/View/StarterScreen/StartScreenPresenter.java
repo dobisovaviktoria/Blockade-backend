@@ -1,5 +1,8 @@
 package be.kdg.View.StarterScreen;
 
+import be.kdg.Model.Dice;
+import be.kdg.Model.GameSession;
+import be.kdg.Model.Participant;
 import be.kdg.View.GameScreen.BoardView;
 import be.kdg.View.GameScreen.GamePresenter;
 import be.kdg.View.InstructionsScreen.InstructionsPresenter;
@@ -9,6 +12,9 @@ import be.kdg.View.LoginScreen.LoginScreenView;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.WindowEvent;
+
+import java.util.ArrayList;
+
 public class StartScreenPresenter {
     private StartScreenView startScreenView;
     private Alert alert;
@@ -28,13 +34,15 @@ public class StartScreenPresenter {
             InstructionsView instructionsView= new InstructionsView();
             startScreenView.getScene().setRoot(instructionsView);
             InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
+            instructionsPresenter.setPreviousScreen("StarterScreen");
             instructionsView.getScene().getWindow();
 
         });
         startScreenView.getGameButton().setOnAction(e -> {
             BoardView boardView = new BoardView();
             startScreenView.getScene().setRoot(boardView);
-            GamePresenter gamePresenter = new GamePresenter(boardView);
+            Dice dice = new Dice();
+            GamePresenter gamePresenter = new GamePresenter(boardView, dice);
             boardView.getScene().getWindow();
         });
         startScreenView.getLeaderboardButton().setOnAction(e -> {
