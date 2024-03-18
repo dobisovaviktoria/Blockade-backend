@@ -7,9 +7,11 @@ import java.sql.SQLException;
 import java.util.List;
 
 public class LeaderboardPresenter {
+    LeaderboardView leaderboardView;
     private final ObservableList<PlayerViewModel> players;
 
-    public LeaderboardPresenter() {
+    public LeaderboardPresenter(LeaderboardView leaderboardView) {
+        this.leaderboardView = leaderboardView;
         players = FXCollections.observableArrayList();
         fetchPlayersFromDatabase();
     }

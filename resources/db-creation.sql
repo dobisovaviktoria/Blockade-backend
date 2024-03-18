@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS player
     id         serial PRIMARY KEY,
     player_name varchar(100) NOT NULL
     constraint uq_player_name UNIQUE,
-    rank        varchar(100),
+    rank        INT,
     number_of_games_played numeric,
     number_of_wins numeric,
     number_of_losses numeric,

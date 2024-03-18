@@ -1,11 +1,11 @@
 insert into player(player_name, rank, number_of_games_played, number_of_wins, number_of_losses, percentage_of_games_won, avg_nr_of_moves_per_won_game, avg_duration_per_move)
-values ('player1', 'rank1', 2, 1, 1, 50, 120, 178),
-       ('player2', 'rank2', 4, 1, 3, 25, 115, 201),
-       ('player3', 'rank3', 2, 2, 0, 100, 160, 181),
-       ('player4', 'rank4', 3, 1, 2, 33, 241, 429),
-       ('player5', 'rank5', 2, 1, 1, 50, 117, 200),
-       ('player6', 'rank6', 2, 0, 2, 0, 131, 199),
-       ('player7', 'rank7', 4, 3, 1, 75, 141, 211)
+values ('player1', 1, 2, 1, 1, 50, 120, 178),
+       ('player2', 2, 4, 1, 3, 25, 115, 201),
+       ('player3', 3, 2, 2, 0, 100, 160, 181),
+       ('player4', 4, 3, 1, 2, 33, 241, 429),
+       ('player5', 5, 2, 1, 1, 50, 117, 200),
+       ('player6', 6, 2, 0, 2, 0, 131, 199),
+       ('player7', 7, 4, 3, 1, 75, 141, 211)
 returning *;
 
 insert into game(player_id, duration, date_and_time)

@@ -45,9 +45,6 @@ public class Main extends Application {
         // Obtain a connection from the DBConnection instance
         Connection connection = dbConnection.getConnection();
 
-        // Create the leaderboard view and presenter
-        LeaderboardView leaderboardView = new LeaderboardView();
-        LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter();
 
         /*
         Scene scene = new Scene(leaderboardView);

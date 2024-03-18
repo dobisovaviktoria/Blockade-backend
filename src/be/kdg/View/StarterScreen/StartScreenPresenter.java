@@ -7,12 +7,15 @@ import be.kdg.View.GameScreen.BoardView;
 import be.kdg.View.GameScreen.GamePresenter;
 import be.kdg.View.InstructionsScreen.InstructionsPresenter;
 import be.kdg.View.InstructionsScreen.InstructionsView;
+import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
+import be.kdg.View.LeaderboardScreen.LeaderboardView;
 import be.kdg.View.LoginScreen.LoginScreenPresenter;
 import be.kdg.View.LoginScreen.LoginScreenView;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.stage.WindowEvent;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class StartScreenPresenter {
@@ -39,6 +42,15 @@ public class StartScreenPresenter {
 
         });
         startScreenView.getLeaderboardButton().setOnAction(e -> {
+            LeaderboardView leaderboardView = null;
+            try {
+                leaderboardView = new LeaderboardView();
+            } catch (SQLException ex) {
+                throw new RuntimeException(ex);
+            }
+            startScreenView.getScene().setRoot(leaderboardView);
+            LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter(leaderboardView);
+            leaderboardView.getScene().getWindow();
             //create view and presenter
         });
         ////////////////////**********CLOSE THE WINDOW**********/////////////////////////
