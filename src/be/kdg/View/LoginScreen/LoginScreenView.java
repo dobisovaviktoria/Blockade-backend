@@ -1,6 +1,7 @@
 package be.kdg.View.LoginScreen;
 
 import be.kdg.Model.Constants;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -71,36 +72,37 @@ public class LoginScreenView extends GridPane {
         goBackButton.setStyle(buttonStyle);
         // Player 1
         ImageView player1Profile = new ImageView(new Image("/img/player1.jpg"));
-        player1Profile.setFitWidth(100);
-        player1Profile.setFitHeight(100);
+        player1Profile.setFitWidth(140);
+        player1Profile.setFitHeight(140);
         VBox vBox1 = new VBox(player1Profile, name1, toggleAI1);
-        vBox1.setSpacing(15);
+        vBox1.setSpacing(18);
         // Player 2
         ImageView player2Profile = new ImageView(new Image("/img/player2.jpg"));
-        player2Profile.setFitWidth(100);
-        player2Profile.setFitHeight(100);
+        player2Profile.setFitWidth(140);
+        player2Profile.setFitHeight(140);
         VBox vBox2 = new VBox(player2Profile, name2, toggleAI2);
-        vBox2.setSpacing(15);
+        vBox2.setSpacing(18);
         // Player 3
         ImageView player3Profile = new ImageView(new Image("/img/player3.jpg"));
-        player3Profile.setFitWidth(100);
-        player3Profile.setFitHeight(100);
+        player3Profile.setFitWidth(140);
+        player3Profile.setFitHeight(140);
         VBox vBox3 = new VBox(player3Profile, name3, toggleAI3);
-        vBox3.setSpacing(15);
+        vBox3.setSpacing(18);
         // Player 4
         ImageView player4Profile = new ImageView(new Image("/img/player4.jpg"));
-        player4Profile.setFitWidth(100);
-        player4Profile.setFitHeight(100);
+        player4Profile.setFitWidth(140);
+        player4Profile.setFitHeight(140);
         VBox vBox4 = new VBox(player4Profile, name4, toggleAI4);
-        vBox4.setSpacing(15);
+        vBox4.setSpacing(18);
         // Add player VBox containers to the GridPane
-        add(vBox1, 1, 1);
-        add(vBox2,3,1);
-        add(vBox3, 1, 3);
-        add(vBox4, 3, 3);
-        add(startButton, 4, 4);
+        add(vBox1, 1, 2);
+        add(vBox2,5,2);
+        add(vBox3, 1, 6);
+        add(vBox4, 5, 6);
+        add(startButton, 6, 7);
         startButton.setStyle(buttonStyle);
-        setHgap(50);
+       // setAlignment(Pos.CENTER);
+        setHgap(90);
         setVgap(30);
         setBackground(new Background(new BackgroundImage(new Image("/img/background.jpg"),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,

@@ -54,7 +54,7 @@ public class StartScreenView extends VBox {
         setAlignment(Pos.CENTER_RIGHT);
         setSpacing(20);
         setPadding(new Insets(10));
-        setBackground(new Background(new BackgroundImage(new Image("/img/background_startscreen.jpg"),
+        setBackground(new Background(new BackgroundImage(new Image("/img/background.jpg"),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT, false, false,
                 false, false))));
