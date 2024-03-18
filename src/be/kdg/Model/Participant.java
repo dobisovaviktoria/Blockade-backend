@@ -73,6 +73,10 @@ public abstract class Participant {
 //        }
 //        validCells.clear();
     }
+
+    public void kickoutPlayer(Pawn pawn){
+        pawn.setPosition(pawn.getColor().getStartX(), pawn.getColor().getStartY());
+    }
     // Getters and setters
     public int getId() {
         return id;
