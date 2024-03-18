@@ -10,6 +10,7 @@ public abstract class Participant {
     private String name;
     private Color color;
     private final ArrayList<Pawn> pawns = new ArrayList<>();
+    List<Coordinate> validCells;
 
     // Constructor
     public Participant(String name, Color color) {
@@ -26,50 +27,55 @@ public abstract class Participant {
     public void turn(Dice dice){
         ArrayList<Coordinate> validCellToMoveTo = new ArrayList<>();
         Scanner scanner = new Scanner(System.in);
-        System.out.println(name + " turn");
-        System.out.println("enter roll ");
-        String input = scanner.nextLine();
+//        System.out.println(name + " turn");
+//        System.out.println("enter roll ");
+//        String input = scanner.nextLine();
         dice.rollDice();
-        System.out.println("dice rolled " + dice.getValue() + " for " + name);
+//        System.out.println("dice rolled " + dice.getValue() + " for " + name);
     }
 
     private void setValidCellToMoveTo(int steps, int row, int column, String direction, Board board, List<Coordinate> validCells) {
-        if (steps == 0) {
-            validCells.add(new Coordinate(column, row));
-        } else {
-            if (row > 0 && !Objects.equals(direction, "down") && board.cells[row - 1][column].isCell()) {
-                setValidCellToMoveTo(steps - 1, row - 1, column, "up", board, validCells);
-            }
-            if (row < board.cells.length - 1 && !Objects.equals(direction, "up") && board.cells[row + 1][column].isCell()) {
-                setValidCellToMoveTo(steps - 1, row + 1, column, "down", board, validCells);
-            }
-            if (column > 0 && !Objects.equals(direction, "left") && board.cells[row][column - 1].isCell()) {
-                setValidCellToMoveTo(steps - 1, row, column - 1, "right", board, validCells);
-            }
-            if (column < board.cells[row].length - 1 && !Objects.equals(direction, "right") && board.cells[row][column + 1].isCell()) {
-                setValidCellToMoveTo(steps - 1, row, column + 1, "left", board, validCells);
-            }
+            if (steps == 0) {
+                validCells.add(new Coordinate(column, row));
+            } else {
+                if (row > 0 && !Objects.equals(direction, "down") && board.cells[row - 1][column].isCell()) {
+                    setValidCellToMoveTo(steps - 1, row - 1, column, "up", board, validCells);
+                }
+                if (row < board.cells.length - 1 && !Objects.equals(direction, "up") && board.cells[row + 1][column].isCell()) {
+                    setValidCellToMoveTo(steps - 1, row + 1, column, "down", board, validCells);
+                }
+                if (column > 0 && !Objects.equals(direction, "left") && board.cells[row][column - 1].isCell()) {
+                    setValidCellToMoveTo(steps - 1, row, column - 1, "right", board, validCells);
+                }
+                if (column < board.cells[row].length - 1 && !Objects.equals(direction, "right") && board.cells[row][column + 1].isCell()) {
+                    setValidCellToMoveTo(steps - 1, row, column + 1, "left", board, validCells);
+                }
         }
+
     }
 
     public void movePawn(int index, Board board, Dice dice){
         Scanner scanner = new Scanner(System.in);
-        List<Coordinate> validCells = new ArrayList<>();
+        validCells = new ArrayList<>();
         this.setValidCellToMoveTo(dice.getValue(), pawns.get(index).getY(), pawns.get(index).getX(), null, board, validCells);
-        System.out.println(validCells);
-        System.out.println("enter x :");
-        int x = scanner.nextInt();
-        System.out.println("enter y :");
-        int y = scanner.nextInt();
-        if (validCells.contains(new Coordinate(x , y))){
-            pawns.get(id).setPosition(x , y);
-            board.cells[y][x].setOccupied(true);
-            System.out.println(board);
-            board.cells[y][x].setOccupied(false);
-        }else {
-            System.out.println("wrong move");
-        }
-        validCells.clear();
+//        System.out.println(validCells);
+//        System.out.println("enter x :");
+//        int x = scanner.nextInt();
+//        System.out.println("enter y :");
+//        int y = scanner.nextInt();
+//        if (validCells.contains(new Coordinate(x , y))){
+//            pawns.get(index).setPosition(x , y);
+//            board.cells[y][x].setOccupied(true);
+//            System.out.println(board);
+//            board.cells[y][x].setOccupied(false);
+//        }else {
+//            System.out.println("wrong move");
+//        }
+//        validCells.clear();
+    }
+
+    public void kickoutPlayer(Pawn pawn){
+        pawn.setPosition(pawn.getColor().getStartX(), pawn.getColor().getStartY());
     }
     // Getters and setters
     public int getId() {
@@ -98,6 +104,10 @@ public abstract class Participant {
 
     public ArrayList<Pawn> getPawns() {
         return pawns;
+    }
+
+    public List<Coordinate> getValidCells() {
+        return validCells;
     }
 
     @Override

@@ -3,7 +3,7 @@ package be.kdg.Model;
 public class Cell {
     private boolean isOccupied = false;
 
-
+    private Pawn isOccupiedBy = null;
     private boolean isCell = false;
     private boolean possiblePosition = false;
 
@@ -28,6 +28,18 @@ public class Cell {
 
     public void setOccupied(boolean occupied) {
         isOccupied = occupied;
+    }
+
+    public boolean isOccupied() {
+        return isOccupied;
+    }
+
+    public Pawn getIsOccupiedBy() {
+        return isOccupiedBy;
+    }
+
+    public void setIsOccupiedBy(Pawn isOccupiedBy) {
+        this.isOccupiedBy = isOccupiedBy;
     }
 
     @Override

@@ -18,6 +18,7 @@ import java.util.ArrayList;
 public class StartScreenPresenter {
     private StartScreenView startScreenView;
     private Alert alert;
+
     public StartScreenPresenter(StartScreenView view) {
         this.startScreenView = view;
         addEventHandlers();
@@ -34,16 +35,8 @@ public class StartScreenPresenter {
             InstructionsView instructionsView= new InstructionsView();
             startScreenView.getScene().setRoot(instructionsView);
             InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
-            instructionsPresenter.setPreviousScreen("StarterScreen");
             instructionsView.getScene().getWindow();
 
-        });
-        startScreenView.getGameButton().setOnAction(e -> {
-            BoardView boardView = new BoardView();
-            startScreenView.getScene().setRoot(boardView);
-            Dice dice = new Dice();
-            GamePresenter gamePresenter = new GamePresenter(boardView, dice);
-            boardView.getScene().getWindow();
         });
         startScreenView.getLeaderboardButton().setOnAction(e -> {
             //create view and presenter
