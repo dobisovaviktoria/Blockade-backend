@@ -30,6 +30,10 @@ public class Cell {
         isOccupied = occupied;
     }
 
+    public boolean isOccupied() {
+        return isOccupied;
+    }
+
     @Override
     public String toString() {
         if (isOccupied) {
