@@ -34,9 +34,9 @@ public class DBConnection {
 
     public static class Player {
         private final String name;
-        private final String rank;
+        private final int rank;
 
-        public Player(String name, String rank) {
+        public Player(String name, int rank) {
             this.name = name;
             this.rank = rank;
         }
@@ -45,7 +45,7 @@ public class DBConnection {
             return name;
         }
 
-        public String getRank() {
+        public int getRank() {
             return rank;
         }
     }
@@ -65,7 +65,7 @@ public class DBConnection {
 
             while (resultSet.next()) {
                 String name = resultSet.getString("player_name");
-                String rank = resultSet.getString("rank");
+                int rank = resultSet.getInt("rank");
                 players.add(new Player(name, rank));
             }
         } finally {

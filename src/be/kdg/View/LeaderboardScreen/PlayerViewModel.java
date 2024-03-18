@@ -4,9 +4,9 @@ public class PlayerViewModel {
     private String name;
     private int score;
 
-    public PlayerViewModel(String name, String score) {
+    public PlayerViewModel(String name, int score) {
         this.name = name;
-        this.score = Integer.parseInt(score);
+        this.score = score;
     }
 
     public String getName() {
