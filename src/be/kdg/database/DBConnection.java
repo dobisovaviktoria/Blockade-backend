@@ -6,9 +6,9 @@ import java.util.List;
 
 public class DBConnection {
     // Your connection details here
-    private static final String URL = "jdbc:postgresql://localhost:5432/blockade14";
-    private static final String USERNAME = "postgres";
-    private static final String PASSWORD = "Student_1234";
+    private static final String URL = "jdbc:postgresql://localhost:5432/game";
+    private static final String USERNAME = "game";
+    private static final String PASSWORD = "7sur7";
 
     public void closeConnection(Connection conn) {
     }
@@ -17,8 +17,6 @@ public class DBConnection {
         return DriverManager.getConnection(URL, USERNAME, PASSWORD);
     }
 
-
-    // Define a Player class representing a player retrieved from the database
     public static class Player {
         private final String name;
         private final String rank;
@@ -48,7 +46,7 @@ public class DBConnection {
 
         try {
             connection = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-            String query = "SELECT name, rank FROM players ORDER BY rank";
+            String query = "SELECT player_name, rank FROM player ORDER BY rank";
             statement = connection.prepareStatement(query);
             resultSet = statement.executeQuery();
 
