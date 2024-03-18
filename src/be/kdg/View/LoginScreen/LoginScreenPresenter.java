@@ -19,18 +19,22 @@ public class LoginScreenPresenter {
     public LoginScreenPresenter( LoginScreenView loginScreenView) {
         loginScreenView.getGoBackButton().setOnAction(actionEvent -> {
             StartScreenView startScreenView= new StartScreenView();
-            // Create a new scene with mainScreenView
-            Scene scene = new Scene(startScreenView);
-            // Get the window (stage) from the scene
-            Stage stage = (Stage) loginScreenView.getScene().getWindow();
-            // Set the scene on the stage
-            stage.setScene(scene);
-            stage.setWidth(Constants.WIDTH);
-            stage.setHeight(Constants.HEIGHT);
-            stage.setResizable(false);
-            // Show the stage
-            stage.show();
+            loginScreenView.getScene().setRoot(startScreenView);
             StartScreenPresenter startScreenPresenter= new StartScreenPresenter(startScreenView);
+            startScreenView.getScene().getWindow();
+//            StartScreenView startScreenView= new StartScreenView();
+//            // Create a new scene with mainScreenView
+//            Scene scene = new Scene(startScreenView);
+//            // Get the window (stage) from the scene
+//            Stage stage = (Stage) loginScreenView.getScene().getWindow();
+//            // Set the scene on the stage
+//            stage.setScene(scene);
+//            stage.setWidth(Constants.WIDTH);
+//            stage.setHeight(Constants.HEIGHT);
+//            stage.setResizable(false);
+//            // Show the stage
+//            stage.show();
+//            StartScreenPresenter startScreenPresenter= new StartScreenPresenter(startScreenView);
         });
         //FILL OUT THE NAME 1 + SAVE IT + CLEARED THE BOX WHEN "ENTER" IS PRESSED
         loginScreenView.getName1().setOnKeyPressed(keyEvent -> {

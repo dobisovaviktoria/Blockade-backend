@@ -3,6 +3,7 @@ package be.kdg.View.LoginScreen;
 import be.kdg.Model.Constants;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
@@ -21,6 +22,7 @@ public class LoginScreenView extends GridPane {
     private TextField name4;
     private Button toggleAI4;
     private Button startButton;
+
 
     public Button getGoBackButton() {
         return goBackButton;
@@ -114,7 +116,9 @@ public class LoginScreenView extends GridPane {
         glow.setLevel(1.4); // Adjust glow intensity as needed
         goBackButton.setEffect(glow);
         startButton.setEffect(glow);
-
+        Label bottomText = new Label("Darling, you HAVE TO press ENTER after filling out your name! ");
+        bottomText.setAlignment(Pos.CENTER);
+        add(bottomText ,0,7 );
     }
 
 }
