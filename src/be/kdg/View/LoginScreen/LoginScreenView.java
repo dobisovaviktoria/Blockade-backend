@@ -1,6 +1,7 @@
 package be.kdg.View.LoginScreen;
 
 import be.kdg.Model.Constants;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -72,6 +73,7 @@ public class LoginScreenView extends GridPane {
             """;
     private void layoutNodes() {
         add(goBackButton,0,0);
+        setColumnSpan(goBackButton, 3);
         goBackButton.setStyle(buttonStyle);
         // Player 1
         ImageView player1Profile = new ImageView(new Image("/img/player1.jpg"));
@@ -104,8 +106,9 @@ public class LoginScreenView extends GridPane {
         add(vBox4, 5, 6);
         add(startButton, 6, 7);
         startButton.setStyle(buttonStyle);
+        setColumnSpan(startButton, 2);
        // setAlignment(Pos.CENTER);
-        setHgap(90);
+        setHgap(100);
         setVgap(30);
         setBackground(new Background(new BackgroundImage(new Image("/img/background.jpg"),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
@@ -116,7 +119,10 @@ public class LoginScreenView extends GridPane {
         glow.setLevel(1.4); // Adjust glow intensity as needed
         goBackButton.setEffect(glow);
         startButton.setEffect(glow);
-        Label bottomText = new Label("Darling, you HAVE TO press ENTER after filling out your name! ");
+        Label bottomText = new Label("Darling, you HAVE TO press enter after filling out your name! ");
+        setMargin(bottomText, new Insets(20));
+        setColumnSpan(bottomText, 8);
+        bottomText.setStyle("-fx-font-size: 15px; -fx-font-family: 'Georgia Pro Cond Semibold'; -fx-fill: #170711");
         bottomText.setAlignment(Pos.CENTER);
         add(bottomText ,0,7 );
     }
