@@ -4,6 +4,7 @@ import be.kdg.Model.Constants;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -108,6 +109,12 @@ public class LoginScreenView extends GridPane {
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT, false, false,
                 false, false))));
+
+        Glow glow = new Glow();
+        glow.setLevel(1.4); // Adjust glow intensity as needed
+        goBackButton.setEffect(glow);
+        startButton.setEffect(glow);
+
     }
-    //use Constant width and Height
+
 }

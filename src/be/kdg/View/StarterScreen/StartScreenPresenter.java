@@ -38,9 +38,6 @@ public class StartScreenPresenter {
             instructionsView.getScene().getWindow();
 
         });
-        startScreenView.getGameButton().setOnAction(e -> {
-
-        });
         startScreenView.getLeaderboardButton().setOnAction(e -> {
             //create view and presenter
         });
