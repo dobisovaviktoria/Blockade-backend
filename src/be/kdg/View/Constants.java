@@ -1,7 +1,12 @@
-package be.kdg.Model;
+package be.kdg.View;
+
+import javafx.scene.paint.Color;
 
 public class Constants {
 
+
+    public static final Color CELL_COLOUR = Color.rgb(156, 115, 54);
+    public static final Color POSSIBLE_POSITION_CELL_COLOUR = Color.rgb(126, 85, 24);
     public static final int HEIGHT = 800;
     public static final int WIDTH = 1000;
     public static final String objective = "The goal is to reach the upper position of the board" +

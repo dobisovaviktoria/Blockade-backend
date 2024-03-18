@@ -1,6 +1,6 @@
 package be.kdg.View.GameScreen;
 
-import be.kdg.Model.Constants;
+import be.kdg.View.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
@@ -9,7 +9,6 @@ import javafx.scene.layout.*;
 import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,14 +18,14 @@ public class BoardView extends GridPane {
     private Button rollButton;
     private Button rules;
     private Button saveAndQuit;
-    VBox buttonBox;
-    VBox redPawns;
-    VBox greenPawn;
-    VBox yellowPawn;
-    VBox bluePawn;
-    List<String> pawnColours;
-    List<VBox> pawns;
-    ImageView die;
+    private  VBox buttonBox;
+    private ImageView die;
+    private VBox redPawns;
+    private VBox greenPawn;
+    private VBox yellowPawn;
+    private VBox bluePawn;
+    private List<String> pawnColours;
+    private List<VBox> pawns;
 
     private static final String buttonStyle = """
                 -fx-background-color: #9C7336;
@@ -44,12 +43,12 @@ public class BoardView extends GridPane {
     public BoardView() {
         initialiseNodes();
         initialiseBoard();
-        initialisePawns();
         layoutNodes();
     }
 
 
     private void layoutNodes() {
+        initialisePawns();
         setPadding(new Insets(30, 50, 30, 50));
 
         add(goBackButton, 0, 0);
@@ -78,6 +77,7 @@ public class BoardView extends GridPane {
         setMargin(greenPawn, new Insets(10, 0, 0, 0));
         greenPawn.setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
 
+
         add(yellowPawn, be.kdg.Model.Color.YELLOW.getStartX()-1, be.kdg.Model.Color.YELLOW.getStartY());
         setColumnSpan(yellowPawn, 4);
         setMargin(yellowPawn, new Insets(10, 0, 0, 0));
@@ -91,11 +91,13 @@ public class BoardView extends GridPane {
         setBackground(new Background(new BackgroundImage(
                 new Image("/img/background.jpg"),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
-                BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT, false, false,
-                false, false))));
+                BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT,
+                false, false, false, false))));
     }
 
     public void initialiseNodes() {
+        buttonBox = new VBox(10);
+
         goBackButton = new Button("Go Back");
         goBackButton.setStyle(buttonStyle);
 
@@ -109,23 +111,9 @@ public class BoardView extends GridPane {
 
         saveAndQuit = new Button("Save and Quit");
         saveAndQuit.setStyle(buttonStyle);
-
-        buttonBox = new VBox(10);
-
-        pawnColours = new ArrayList<>();
-        for (int colour = 0; colour < be.kdg.Model.Color.values().length-1; colour++) {
-            pawnColours.add(be.kdg.Model.Color.values()[colour].toString().toLowerCase());
-        }
-
-        redPawns = new VBox(1);
-        greenPawn = new VBox(1);
-        yellowPawn = new VBox(1);
-        bluePawn = new VBox(1);
-        pawns = new ArrayList<>(List.of(redPawns, greenPawn, yellowPawn, bluePawn));
     }
 
     public void initialiseBoard() {
-        //Color color = Color.rgb(136, 181, 127);
         Color color = Color.rgb(156, 115, 54);
 
         // Create cells and add them to the grid
@@ -159,6 +147,17 @@ public class BoardView extends GridPane {
     }
 
     public void initialisePawns() {
+        pawnColours = new ArrayList<>();
+        for (int colour = 0; colour < be.kdg.Model.Color.values().length-1; colour++) {
+            pawnColours.add(be.kdg.Model.Color.values()[colour].toString().toLowerCase());
+        }
+
+        redPawns = new VBox(1);
+        greenPawn = new VBox(1);
+        yellowPawn = new VBox(1);
+        bluePawn = new VBox(1);
+        pawns = new ArrayList<>(List.of(redPawns, greenPawn, yellowPawn, bluePawn));
+
         for (int i = 0; i < pawnColours.size(); i++) {
             String whichColour = pawnColours.get(i);
 
@@ -197,23 +196,12 @@ public class BoardView extends GridPane {
         return rules;
     }
 
-    public ImageView getDie() {
+    ImageView getDie() {
         return die;
     }
 
-    public VBox getRedPawns() {
-        return redPawns;
+    public int getCellSize(){
+        return CELL_SIZE;
     }
 
-    public VBox getGreenPawn() {
-        return greenPawn;
-    }
-
-    public VBox getYellowPawn() {
-        return yellowPawn;
-    }
-
-    public VBox getBluePawn() {
-        return bluePawn;
-    }
 }

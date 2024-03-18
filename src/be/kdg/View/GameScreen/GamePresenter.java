@@ -1,6 +1,7 @@
 package be.kdg.View.GameScreen;
 
 import be.kdg.Model.*;
+import be.kdg.View.Constants;
 import be.kdg.View.InstructionsScreen.InstructionsPresenter;
 import be.kdg.View.InstructionsScreen.InstructionsView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
@@ -67,11 +68,11 @@ public class GamePresenter {
             for (int i = 0; i < gameSession.getValidCells().size(); i++) {
                 int x = gameSession.getValidCells().get(i).getX();
                 int y = gameSession.getValidCells().get(i).getY();
-                Circle circle = new Circle(20);
+                Circle circle = new Circle(boardView.getCellSize());
                 boardView.add(circle, x, y);
                 if (!board.cells[y][x].isOccupied()){
                     if (y != be.kdg.Model.Color.BLUE.getStartY()){
-                        circle.setFill(Color.rgb(126, 85, 24));
+                        circle.setFill(Constants.POSSIBLE_POSITION_CELL_COLOUR);
                     }
                     else {
                         circle.setFill(Color.TRANSPARENT);
@@ -88,7 +89,7 @@ public class GamePresenter {
 
                 //Clicking the possible position cell
                 circle.setOnMouseClicked(event ->{
-                    Circle pawn = new Circle(20);
+                    Circle pawn = new Circle(boardView.getCellSize());
                     boardView.add(pawn, x, y);
                     if (board.cells[y][x].getIsOccupiedBy() != null){
                         gameSession.getCurrentPlayer().kickoutPlayer(board.cells[y][x].getIsOccupiedBy());
@@ -106,9 +107,9 @@ public class GamePresenter {
                     }
 
                     if (gameSession.getCurrentPlayer().getPawns().get(1).getY() != be.kdg.Model.Color.BLUE.getStartX()){
-                        Circle startingPosition = new Circle(20);
+                        Circle startingPosition = new Circle(boardView.getCellSize());
                         boardView.add(startingPosition, gameSession.getCurrentPlayer().getPawns().get(1).getX(), gameSession.getCurrentPlayer().getPawns().get(1).getY());
-                        startingPosition.setFill(Color.rgb(156, 115, 54));
+                        startingPosition.setFill(Constants.CELL_COLOUR);
                         board.cells[gameSession.getCurrentPlayer().getPawns().get(1).getY()][gameSession.getCurrentPlayer().getPawns().get(1).getX()].setOccupied(false);
                         board.cells[gameSession.getCurrentPlayer().getPawns().get(1).getY()][gameSession.getCurrentPlayer().getPawns().get(1).getX()].setIsOccupiedBy(null);
                     }
@@ -122,11 +123,11 @@ public class GamePresenter {
                         int x1 = gameSession.getValidCells().get(j).getX();
                         int y1 = gameSession.getValidCells().get(j).getY();
                         if (x != x1 || y != y1){
-                            Circle circle1 = new Circle(20);
+                            Circle circle1 = new Circle(boardView.getCellSize());
                             if (!board.cells[y1][x1].isOccupied()) {
                                 boardView.add(circle1, x1, y1);
                                 if (y1 != be.kdg.Model.Color.BLUE.getStartY()) {
-                                    circle1.setFill(Color.rgb(156, 115, 54));
+                                    circle1.setFill(Constants.CELL_COLOUR);
                                 } else {
                                     circle1.setFill(Color.TRANSPARENT);
                                 }
@@ -134,7 +135,7 @@ public class GamePresenter {
                             else{
                                 boardView.getChildren().removeIf(node -> boardView.getRowIndex(node) == y1 && boardView.getColumnIndex(node) == x1);
                                 String colour = board.cells[y1][x1].getIsOccupiedBy().getColor().toString().toLowerCase();
-                                Circle circle2 = new Circle(20);
+                                Circle circle2 = new Circle(boardView.getCellSize());
                                 boardView.add(circle2, x1, y1);
                                 if (colour.equals("red")){
                                     circle2.setFill(Color.RED);

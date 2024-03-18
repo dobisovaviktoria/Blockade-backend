@@ -1,6 +1,6 @@
 package be.kdg.View.LeaderboardScreen;
+import be.kdg.View.Constants;
 import be.kdg.database.DBConnection;
-import be.kdg.Model.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;

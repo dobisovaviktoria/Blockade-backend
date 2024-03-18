@@ -1,10 +1,5 @@
 package be.kdg.View.StarterScreen;
 
-import be.kdg.Model.Dice;
-import be.kdg.Model.GameSession;
-import be.kdg.Model.Participant;
-import be.kdg.View.GameScreen.BoardView;
-import be.kdg.View.GameScreen.GamePresenter;
 import be.kdg.View.InstructionsScreen.InstructionsPresenter;
 import be.kdg.View.InstructionsScreen.InstructionsView;
 import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
@@ -16,7 +11,6 @@ import javafx.scene.control.ButtonType;
 import javafx.stage.WindowEvent;
 
 import java.sql.SQLException;
-import java.util.ArrayList;
 
 public class StartScreenPresenter {
     private StartScreenView startScreenView;

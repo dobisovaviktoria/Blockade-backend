@@ -2,11 +2,9 @@ package be.kdg;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.ArrayList;
 
-import be.kdg.Model.*;
-import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
-import be.kdg.View.LeaderboardScreen.LeaderboardView;
+
+import be.kdg.View.Constants;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
 import be.kdg.database.DBConnection;
@@ -17,25 +15,8 @@ import javafx.stage.Stage;
 
 public class Main extends Application {
     public static void main(String[] args){
-        //Scanner scanner = new Scanner(System.in);
-
         Application.launch(args);
 
-//        Player freddy = new Player("Freddy", Color.RED);
-//        AIOpponent cpu1 = new AIOpponent(Color.GREEN);
-//        Player wael = new Player("Wael", Color.YELLOW);
-//        AIOpponent cpu2 = new AIOpponent(Color.BLUE);
-//
-//        // Create a list and add the participants
-//        ArrayList<Participant> participants = new ArrayList<>();
-//        participants.add(freddy);
-//
-//        // Create the be.kdg.Model.GameSession with the list of participants
-//        GameSession session = new GameSession(participants);
-//        Board board = new Board();
-//        System.out.println(board);
-//        session.getPlayers().forEach(System.out::println);
-//        session.startGameLoop();
     }
 
     @Override
@@ -46,10 +27,6 @@ public class Main extends Application {
         Connection connection = dbConnection.getConnection();
 
 
-        /*
-        Scene scene = new Scene(leaderboardView);
-        primaryStage.setScene(scene);
-        */
 
         StartScreenView startScreenView = new StartScreenView();
         Scene scene = new Scene (startScreenView);

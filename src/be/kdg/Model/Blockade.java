@@ -46,33 +46,10 @@ public class Blockade extends Piece {
         return false;
     }
 
-    // Method to move a blockade to a new position on the board
-    public void moveBlockade(Piece blockade, int newX, int newY) {
-        if (checkValidMove(blockade, newX, String.valueOf(newY))) {
-
-            //idk why newX was converted and newY wasnt but im sure theres an issue someone in either this class or elsewhere
-
-            blockade.move(newX, newY);
-            System.out.println("be.kdg.Model.Blockade moved successfully to (" + newX + ", " + newY + ")");
-        } else {
-            System.out.println("Invalid move for the blockade");
-        }
-    }
-
     private boolean isCell(int row, int column) {
         // Implement logic to check if the cell at the specified row and column is valid
         // For example, check if the cell is not blocked by other pieces or blockades
         return true; // Placeholder, implement actual logic
     }
 
-    // Method to prompt the user for coordinates and move a blockade accordingly
-    public void placeOnBoard(){
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter the coordinates to move the blockade (x y):");
-        int newX = scanner.nextInt();
-        int newY = scanner.nextInt();
-        // Choose a blockade to move (you may want to implement logic to select a specific blockade)
-        Piece blockade = blockades.getFirst(); // For example, choose the first blockade
-        moveBlockade(blockade, newX, newY);
-    }
 }

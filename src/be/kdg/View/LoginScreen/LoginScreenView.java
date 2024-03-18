@@ -1,6 +1,6 @@
 package be.kdg.View.LoginScreen;
 
-import be.kdg.Model.Constants;
+import be.kdg.View.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -10,7 +10,6 @@ import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.text.Text;
 
 public class LoginScreenView extends GridPane {
     private Button goBackButton;

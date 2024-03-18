@@ -31,7 +31,6 @@ public class GameSession {
     }
 
     public void startGameLoop() {
-//        while (!gameOver) {
             Participant player = getPlayers().get(whichPlayer);
             if (player instanceof AIOpponent) {
                 player.turn(dice);
@@ -43,9 +42,6 @@ public class GameSession {
                 }
                 currentPlayer = (Player) player;
                 player.turn(dice);
-//              System.out.println("pawn id to move");
-//              Scanner scanner = new Scanner(System.in);
-//              int id = scanner.nextInt();
                 player.movePawn(1, board, dice);
                 validCells = player.getValidCells();
                 if (whichPlayer < getPlayers().size()-1){
@@ -55,16 +51,7 @@ public class GameSession {
                 }
                 }
             }
-//    }
 
-    public void updateBoard() {
-
-    }
-
-
-    public Board getBoard() {
-        return board;
-    }
 
     public List<Coordinate> getValidCells() {
         return validCells;

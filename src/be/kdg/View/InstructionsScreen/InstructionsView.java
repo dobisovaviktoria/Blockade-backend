@@ -1,6 +1,6 @@
 package be.kdg.View.InstructionsScreen;
 
-import be.kdg.Model.Constants;
+import be.kdg.View.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
