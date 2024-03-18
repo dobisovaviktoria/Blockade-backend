@@ -41,6 +41,7 @@ public class StartScreenPresenter {
             instructionsView.getScene().getWindow();
 
         });
+
         startScreenView.getLeaderboardButton().setOnAction(e -> {
             LeaderboardView leaderboardView = null;
             try {
@@ -53,6 +54,7 @@ public class StartScreenPresenter {
             leaderboardView.getScene().getWindow();
             //create view and presenter
         });
+
         ////////////////////**********CLOSE THE WINDOW**********/////////////////////////
         if (startScreenView.getScene() != null && startScreenView.getScene().getWindow() != null) {
             startScreenView.getScene().getWindow().setOnCloseRequest(wEvent -> closeApplication(wEvent));

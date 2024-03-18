@@ -1,7 +1,6 @@
 package be.kdg.View.LeaderboardScreen;
-
-import be.kdg.Model.Constants;
 import be.kdg.database.DBConnection;
+import be.kdg.Model.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -18,7 +17,7 @@ import java.sql.SQLException;
 
 public class LeaderboardView extends BorderPane {
     Button goBackButton;
-    VBox leaderboardBox;
+    GridPane leaderboardGrid;
     Font font = Font.font("Arial", FontWeight.BOLD, 20);
     Font font2 = Font.font("Arial", 14);
 
@@ -35,14 +34,30 @@ public class LeaderboardView extends BorderPane {
         goBackButton.setOnMouseEntered(e -> goBackButton.setEffect(new DropShadow()));
         goBackButton.setOnMouseExited(e -> goBackButton.setEffect(null));
 
-        leaderboardBox = new VBox(10);
-        leaderboardBox.setAlignment(Pos.CENTER);
+        leaderboardGrid = new GridPane();
+        leaderboardGrid.setAlignment(Pos.CENTER);
+        leaderboardGrid.setHgap(20);
+        leaderboardGrid.setVgap(10);
+
+        // Add column titles
+        Text rankTitle = new Text("Rank");
+        Text playerTitle = new Text("Player");
+        Text winsTitle = new Text("Wins");
+        Text percentageTitle = new Text("Percentage of Games Won");
+        Text avgNMoves = new Text ("Avg # of moves");
+
+        rankTitle.setFont(font);
+        playerTitle.setFont(font);
+        winsTitle.setFont(font);
+        percentageTitle.setFont(font);
+
+        leaderboardGrid.addRow(0, rankTitle, playerTitle, winsTitle, percentageTitle);
 
         // Fetch database data:
         DBConnection dbConnection = new DBConnection();
         Connection conn = dbConnection.getConnection();
         try {
-            String query = "SELECT player_name, percentage_of_games_won FROM player ORDER BY percentage_of_games_won DESC";
+            String query = "SELECT player_name, number_of_wins, percentage_of_games_won FROM player ORDER BY percentage_of_games_won DESC";
             PreparedStatement statement = conn.prepareStatement(query);
             ResultSet resultSet = statement.executeQuery();
 
@@ -50,9 +65,19 @@ public class LeaderboardView extends BorderPane {
             while (resultSet.next()) {
                 String playerName = resultSet.getString("player_name");
                 int percentageWon = resultSet.getInt("percentage_of_games_won");
-                Text playerText = new Text(rank + ". " + playerName + " - " + percentageWon + "%");
-                playerText.setFont(font2);
-                leaderboardBox.getChildren().add(playerText);
+                int number_of_wins = resultSet.getInt("number_of_wins");
+
+                Text rankText = new Text(String.valueOf(rank));
+                Text playerNameText = new Text(playerName);
+                Text winsText = new Text(String.valueOf(number_of_wins));
+                Text percentageText = new Text(percentageWon + "%");
+
+                rankText.setFont(font2);
+                playerNameText.setFont(font2);
+                winsText.setFont(font2);
+                percentageText.setFont(font2);
+
+                leaderboardGrid.addRow(rank, rankText, playerNameText, winsText, percentageText);
                 rank++;
             }
         } catch (SQLException e) {
@@ -70,7 +95,7 @@ public class LeaderboardView extends BorderPane {
 
     public void layoutNodes() {
         setTop(goBackButton);
-        setCenter(leaderboardBox);
+        setCenter(leaderboardGrid);
         setMargin(goBackButton, new Insets(10, 0, 10, 10));
     }
 
@@ -78,6 +103,7 @@ public class LeaderboardView extends BorderPane {
         return goBackButton;
     }
 }
+
 
 
 
