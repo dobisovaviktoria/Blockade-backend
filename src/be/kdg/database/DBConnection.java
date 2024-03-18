@@ -11,6 +11,13 @@ public class DBConnection {
     private static final String PASSWORD = "7sur7";
 
     public void closeConnection(Connection conn) {
+        try {
+            if (conn != null) {
+                conn.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     public static Connection getConnection() throws SQLException {
@@ -35,8 +42,6 @@ public class DBConnection {
         }
     }
 
-    //getConnection method
-
     public static List<Player> fetchDataFromDatabase() throws SQLException {
         List<Player> players = new ArrayList<>();
 
@@ -45,13 +50,13 @@ public class DBConnection {
         ResultSet resultSet = null;
 
         try {
-            connection = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+            connection = getConnection();
             String query = "SELECT player_name, rank FROM player ORDER BY rank";
             statement = connection.prepareStatement(query);
             resultSet = statement.executeQuery();
 
             while (resultSet.next()) {
-                String name = resultSet.getString("name");
+                String name = resultSet.getString("player_name");
                 String rank = resultSet.getString("rank");
                 players.add(new Player(name, rank));
             }
@@ -71,3 +76,4 @@ public class DBConnection {
         return players;
     }
 }
+

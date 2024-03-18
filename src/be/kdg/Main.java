@@ -1,6 +1,7 @@
 package be.kdg;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 import be.kdg.Model.*;
@@ -38,7 +39,7 @@ public class Main extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage) {
+    public void start(Stage primaryStage) throws SQLException {
         // Create an instance of the DBConnection class
         DBConnection dbConnection = new DBConnection();
         // Obtain a connection from the DBConnection instance

@@ -22,12 +22,12 @@ public class LeaderboardView extends BorderPane {
     Font font = Font.font("Arial", FontWeight.BOLD, 20);
     Font font2 = Font.font("Arial", 14);
 
-    public LeaderboardView() {
+    public LeaderboardView() throws SQLException {
         initialiseNodes();
         layoutNodes();
     }
 
-    public void initialiseNodes() {
+    public void initialiseNodes() throws SQLException {
         goBackButton = new Button("Go back");
         goBackButton.setStyle("-fx-background-color: #9CC993; -fx-text-fill: black;");
         goBackButton.setFont(Font.font("Arial", FontWeight.BOLD, 14));
