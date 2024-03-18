@@ -21,6 +21,16 @@ public class LeaderboardView extends BorderPane {
     Font font = Font.font("Arial", FontWeight.BOLD, 20);
     Font font2 = Font.font("Arial", 14);
 
+    private static final String buttonStyle = """
+                -fx-background-color: #170711;
+                -fx-text-fill: white;
+                -fx-font-size: 20px;
+                -fx-padding: 8px 15px;
+                -fx-border-radius: 20px;
+                -fx-background-radius: 20px;
+            """;
+
+
     public LeaderboardView() throws SQLException {
         initialiseNodes();
         layoutNodes();
@@ -28,9 +38,7 @@ public class LeaderboardView extends BorderPane {
 
     public void initialiseNodes() throws SQLException {
         goBackButton = new Button("Go back");
-        goBackButton.setStyle("-fx-background-color: #9CC993; -fx-text-fill: black;");
-        goBackButton.setFont(Font.font("Arial", FontWeight.BOLD, 14));
-        goBackButton.setPadding(new Insets(8, 15, 8, 15));
+        goBackButton.setStyle(buttonStyle);
         goBackButton.setOnMouseEntered(e -> goBackButton.setEffect(new DropShadow()));
         goBackButton.setOnMouseExited(e -> goBackButton.setEffect(null));
 
@@ -87,7 +95,7 @@ public class LeaderboardView extends BorderPane {
         }
 
         setBackground(new Background(new BackgroundImage(
-                new javafx.scene.image.Image("img/leaderboard/wooden-human-standing-podium-with-ranking-winner-business-sport-competition-concept_50039-3224.jpg"),
+                new javafx.scene.image.Image("img/leaderboard/leaderboardbg.jpg"),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT, false, false,
                 false, false))));
@@ -99,7 +107,7 @@ public class LeaderboardView extends BorderPane {
         setMargin(goBackButton, new Insets(10, 0, 10, 10));
     }
 
-    public Button getGoBackButton() {
+     Button getGoBackButton() {
         return goBackButton;
     }
 }

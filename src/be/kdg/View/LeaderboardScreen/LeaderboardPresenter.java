@@ -1,5 +1,7 @@
 package be.kdg.View.LeaderboardScreen;
 
+import be.kdg.View.StarterScreen.StartScreenPresenter;
+import be.kdg.View.StarterScreen.StartScreenView;
 import be.kdg.database.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -14,6 +16,7 @@ public class LeaderboardPresenter {
         this.leaderboardView = leaderboardView;
         players = FXCollections.observableArrayList();
         fetchPlayersFromDatabase();
+        addEventHandlers();
     }
 
     private void fetchPlayersFromDatabase() {
@@ -28,11 +31,20 @@ public class LeaderboardPresenter {
             e.printStackTrace();
         }
     }
+    public void addEventHandlers(){
+        leaderboardView.getGoBackButton().setOnAction(e -> {
+            StartScreenView startScreenView = new StartScreenView();
+            leaderboardView.getScene().setRoot(startScreenView);
+            StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
+            startScreenView.getScene().getWindow();
+        });
+    }
 
     public ObservableList<PlayerViewModel> getPlayers() {
         return players;
     }
 }
+
 
 
 
