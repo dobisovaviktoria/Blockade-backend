@@ -64,15 +64,31 @@ public class GamePresenter {
             }));
             stopTimeline.play();
 
+            //Different colour for all the cells that are possible positions
             for (int i = 0; i < gameSession.getValidCells().size(); i++) {
                 int x = gameSession.getValidCells().get(i).getX();
                 int y = gameSession.getValidCells().get(i).getY();
                 Circle circle = new Circle(20);
                 boardView.add(circle, x, y);
-                circle.setFill(Color.rgb(126, 85, 24));
+                if (!board.cells[y][x].isOccupied()){
+                    if (y != be.kdg.Model.Color.BLUE.getStartY()){
+                        circle.setFill(Color.rgb(126, 85, 24));
+                    }
+                    else {
+                        circle.setFill(Color.TRANSPARENT);
+                    }
+                }
+                else {
+                    circle.setFill(Color.TRANSPARENT);
+                    circle.setStroke(Color.BLACK); // Set the border color
+                    circle.setStrokeWidth(2); // Set the border width
+                }
 
 
+
+                //Clicking the possible position cell
                 circle.setOnMouseClicked(event ->{
+                    circle.setStrokeWidth(0);
                     Circle pawn = new Circle(20);
                     boardView.add(pawn, x, y);
                     if (gameSession.getCurrentPlayer().getColor().toString().toLowerCase().equals("red")){
@@ -87,16 +103,33 @@ public class GamePresenter {
                         pawn.setFill(Color.GREEN);
                     }
 
+                    if (gameSession.getCurrentPlayer().getPawns().get(1).getY() != be.kdg.Model.Color.BLUE.getStartX()){
+                        Circle startingPosition = new Circle(20);
+                        boardView.add(startingPosition, gameSession.getCurrentPlayer().getPawns().get(1).getX(), gameSession.getCurrentPlayer().getPawns().get(1).getY());
+                        startingPosition.setFill(Color.rgb(156, 115, 54));
+                        board.cells[gameSession.getCurrentPlayer().getPawns().get(1).getY()][gameSession.getCurrentPlayer().getPawns().get(1).getX()].setOccupied(false);
+                    }
+
                     gameSession.getCurrentPlayer().getPawns().get(1).setPosition(x, y);
                     board.cells[y][x].setOccupied(true);
 
+                    //back to their original colour
                     for (int j = 0; j < gameSession.getValidCells().size(); j++) {
                         int x1 = gameSession.getValidCells().get(j).getX();
                         int y1 = gameSession.getValidCells().get(j).getY();
                         if (x != x1 || y != y1){
                             Circle circle1 = new Circle(20);
-                            boardView.add(circle1, x1, y1);
-                            circle1.setFill(Color.rgb(156, 115, 54));
+                            if (!board.cells[y1][x1].isOccupied()) {
+                                boardView.add(circle1, x1, y1);
+                                if (y1 != be.kdg.Model.Color.BLUE.getStartY()) {
+                                    circle1.setFill(Color.rgb(156, 115, 54));
+                                } else {
+                                    circle1.setFill(Color.TRANSPARENT);
+                                }
+                            }
+                            else{
+                                circle1.setFill(Color.TRANSPARENT);
+                            }
                         }
                     }
                 });
