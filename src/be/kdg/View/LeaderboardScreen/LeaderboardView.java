@@ -1,4 +1,5 @@
 package be.kdg.View.LeaderboardScreen;
+
 import be.kdg.View.Constants;
 import be.kdg.database.DBConnection;
 import javafx.geometry.Insets;
@@ -53,19 +54,22 @@ public class LeaderboardView extends BorderPane {
         Text winsTitle = new Text("Wins");
         Text percentageTitle = new Text("Percentage of Games Won");
         Text avgNMoves = new Text ("Avg # of moves");
+        Text durationTitle = new Text("Avg duration per turn/move");
 
         rankTitle.setFont(font);
         playerTitle.setFont(font);
         winsTitle.setFont(font);
         percentageTitle.setFont(font);
+        durationTitle.setFont(font);
+        avgNMoves.setFont(font);
 
-        leaderboardGrid.addRow(0, rankTitle, playerTitle, winsTitle, percentageTitle);
+        leaderboardGrid.addRow(0, rankTitle, playerTitle, winsTitle, percentageTitle, avgNMoves, durationTitle); // Fixed ordering of columns
 
         // Fetch database data:
         DBConnection dbConnection = new DBConnection();
         Connection conn = dbConnection.getConnection();
         try {
-            String query = "SELECT player_name, number_of_wins, percentage_of_games_won FROM player ORDER BY percentage_of_games_won DESC";
+            String query = "SELECT player_name, number_of_wins, percentage_of_games_won, avg_nr_of_moves_per_won_game, avg_duration_per_move FROM player ORDER BY percentage_of_games_won DESC";
             PreparedStatement statement = conn.prepareStatement(query);
             ResultSet resultSet = statement.executeQuery();
 
@@ -75,17 +79,24 @@ public class LeaderboardView extends BorderPane {
                 int percentageWon = resultSet.getInt("percentage_of_games_won");
                 int number_of_wins = resultSet.getInt("number_of_wins");
 
+                int avg_nr_of_moves_per_won_game = resultSet.getInt("avg_nr_of_moves_per_won_game");
+                int avg_duration_per_move = resultSet.getInt("avg_duration_per_move");
+
                 Text rankText = new Text(String.valueOf(rank));
                 Text playerNameText = new Text(playerName);
                 Text winsText = new Text(String.valueOf(number_of_wins));
                 Text percentageText = new Text(percentageWon + "%");
+                Text movesText = new Text(String.valueOf(avg_nr_of_moves_per_won_game)); // Fixed
+                Text durationText = new Text(String.valueOf(avg_duration_per_move)); // Fixed
 
                 rankText.setFont(font2);
                 playerNameText.setFont(font2);
                 winsText.setFont(font2);
                 percentageText.setFont(font2);
+                movesText.setFont(font2);
+                durationText.setFont(font2);
 
-                leaderboardGrid.addRow(rank, rankText, playerNameText, winsText, percentageText);
+                leaderboardGrid.addRow(rank, rankText, playerNameText, winsText, percentageText, movesText, durationText);
                 rank++;
             }
         } catch (SQLException e) {
@@ -107,16 +118,7 @@ public class LeaderboardView extends BorderPane {
         setMargin(goBackButton, new Insets(10, 0, 10, 10));
     }
 
-     Button getGoBackButton() {
+    Button getGoBackButton() {
         return goBackButton;
     }
 }
-
-
-
-
-
-
-
-
-
