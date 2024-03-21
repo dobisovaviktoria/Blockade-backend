@@ -1,53 +1,59 @@
 package be.kdg.View.GraphScreen;
 
-import be.kdg.Model.Participant;
+
+import be.kdg.View.Constants;
 import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
-import be.kdg.View.LeaderboardScreen.PlayerViewModel;
+import be.kdg.View.LeaderboardScreen.LeaderboardView;
 import be.kdg.database.DBConnection;
 import javafx.scene.chart.XYChart;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.List;
-import java.util.Map;
-import be.kdg.Model.Player;
-import be.kdg.Leaderboard;
+import java.util.*;
 
 public class GraphScreenPresenter {
    private GraphScreenView graphScreenView;
 
-    public GraphScreenPresenter(GraphScreenView graphScreenView) {
+    public GraphScreenPresenter(GraphScreenView graphScreenView) throws SQLException {
         this.graphScreenView = graphScreenView;
         addEventHandlers();
         updateView();
     }
 
-    private void updateView() {
-        Map<Integer, Player> players = Leaderboard.getPlayers();
+    private void updateView() throws SQLException {
+        Map<String, Integer> playerPlusWin = new LinkedHashMap<>();
 
+        // Fetch database data:
+        DBConnection dbConnection = new DBConnection();
+        Connection conn = dbConnection.getConnection();
+        try {
+            String query = "SELECT player_name, number_of_wins FROM player ORDER BY number_of_wins DESC FETCH FIRST 10 ROWS ONLY";
+            PreparedStatement statement = conn.prepareStatement(query);
+            ResultSet resultSet = statement.executeQuery();
 
-//        public void fetchPlayersFromDatabase() {
-//            try {
-//                List<DBConnection.Player> playerList = DBConnection.fetchDataFromDatabase();
-//                players.clear(); // Clear existing players before adding new ones
-//                for (DBConnection.Player player : playerList) {
-//                    players.put(player.g, player.getRank()));
-//                }
-//            } catch (SQLException e) {
-//                // Handle DB exceptions
-//                e.printStackTrace();
-//            }
-//        }
-//        // Create new data series
-     XYChart.Series<String, Number> dataSeries = new XYChart.Series<>();
-//////        dataSeries.setName("Wins");
+            while (resultSet.next()) {
+                String playerName = resultSet.getString("player_name");
+                int win = resultSet.getInt("number_of_wins");
 
-      // Get players and their wins from the leaderboard
+                playerPlusWin.put(playerName, win);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            dbConnection.closeConnection(conn);
+        }
 
+        // Create new data series
+        XYChart.Series<String, Number> dataSeries = new XYChart.Series<>();
+        dataSeries.setName("Wins");
 
-//        // Populate data series with player names and wins
-//        for (Player player : players.values()) {
-//            dataSeries.getData().add(new XYChart.Data<>(player.getName(), Leaderboard.getTimesWon(String.valueOf(player.getId()))));
-//        }
+        for (Map.Entry<String, Integer> entry : playerPlusWin.entrySet()) {
+            String name = entry.getKey();
+            Integer wins = entry.getValue();
+            dataSeries.getData().add(new XYChart.Data<>(name, wins));
+        }
 
         // Add data series to the chart
         graphScreenView.getBarChart().getData().add(dataSeries);
@@ -60,6 +66,17 @@ public class GraphScreenPresenter {
     }
 
     private void addEventHandlers() {
-        
+        graphScreenView.getGoBackButton().setOnAction(e -> {
+            LeaderboardView leaderboardView = null;
+            try {
+                leaderboardView = new LeaderboardView();
+            } catch (SQLException ex) {
+                throw new RuntimeException(ex);
+            }
+            graphScreenView.getScene().setRoot(leaderboardView);
+            LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter(leaderboardView);
+            leaderboardView.getScene().getWindow().setHeight(Constants.HEIGHT);
+            leaderboardView.getScene().getWindow().setWidth(Constants.WIDTH);
+        });
     }
 }

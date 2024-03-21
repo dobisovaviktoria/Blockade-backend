@@ -35,7 +35,7 @@ public class Main extends Application {
 
         primaryStage.setResizable(false);
 
-        primaryStage.setTitle("Game Board");
+        primaryStage.setTitle("Blockade");
         primaryStage.setHeight(Constants.HEIGHT);
         primaryStage.setWidth(Constants.WIDTH);
 

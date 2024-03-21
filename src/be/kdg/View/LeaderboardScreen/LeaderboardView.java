@@ -18,6 +18,7 @@ import java.sql.SQLException;
 
 public class LeaderboardView extends BorderPane {
     Button goBackButton;
+    Button showGraphButton;
     GridPane leaderboardGrid;
     Font font = Font.font("Arial", FontWeight.BOLD, 20);
     Font font2 = Font.font("Arial", 14);
@@ -42,6 +43,11 @@ public class LeaderboardView extends BorderPane {
         goBackButton.setStyle(buttonStyle);
         goBackButton.setOnMouseEntered(e -> goBackButton.setEffect(new DropShadow()));
         goBackButton.setOnMouseExited(e -> goBackButton.setEffect(null));
+
+        showGraphButton = new Button("Show Graph");
+        showGraphButton.setStyle(buttonStyle);
+        showGraphButton.setOnMouseEntered(e -> showGraphButton.setEffect(new DropShadow()));
+        showGraphButton.setOnMouseExited(e -> showGraphButton.setEffect(null));
 
         leaderboardGrid = new GridPane();
         leaderboardGrid.setAlignment(Pos.CENTER);
@@ -115,10 +121,18 @@ public class LeaderboardView extends BorderPane {
     public void layoutNodes() {
         setTop(goBackButton);
         setCenter(leaderboardGrid);
+        setBottom(showGraphButton);
+        setAlignment(showGraphButton, Pos.BOTTOM_RIGHT);
+
         setMargin(goBackButton, new Insets(10, 0, 10, 10));
+        setMargin(showGraphButton, new Insets(10, 10, 10, 0));
     }
 
     Button getGoBackButton() {
         return goBackButton;
+    }
+
+    public Button getShowGraphButton() {
+        return showGraphButton;
     }
 }

@@ -1,5 +1,7 @@
 package be.kdg.View.LeaderboardScreen;
 
+import be.kdg.View.GraphScreen.GraphScreenPresenter;
+import be.kdg.View.GraphScreen.GraphScreenView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
 import be.kdg.database.DBConnection;
@@ -37,6 +39,17 @@ public class LeaderboardPresenter {
             leaderboardView.getScene().setRoot(startScreenView);
             StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
             startScreenView.getScene().getWindow();
+        });
+
+        leaderboardView.getShowGraphButton().setOnAction(e -> {
+            GraphScreenView graphScreenView = new GraphScreenView();
+            leaderboardView.getScene().setRoot(graphScreenView);
+            try {
+                GraphScreenPresenter graphScreenPresenter = new GraphScreenPresenter(graphScreenView);
+            } catch (SQLException ex) {
+                throw new RuntimeException(ex);
+            }
+            graphScreenView.getScene().getWindow().sizeToScene();
         });
     }
 

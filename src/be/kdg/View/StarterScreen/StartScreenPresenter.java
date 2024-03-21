@@ -46,7 +46,6 @@ public class StartScreenPresenter {
             startScreenView.getScene().setRoot(leaderboardView);
             LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter(leaderboardView);
             leaderboardView.getScene().getWindow();
-            //create view and presenter
         });
 
         ////////////////////**********CLOSE THE WINDOW**********/////////////////////////
