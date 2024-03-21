@@ -19,7 +19,7 @@ public class LeaderboardPresenter {
         addEventHandlers();
     }
 
-    private void fetchPlayersFromDatabase() {
+    public void fetchPlayersFromDatabase() {
         try {
             List<DBConnection.Player> playerList = DBConnection.fetchDataFromDatabase();
             players.clear(); // Clear existing players before adding new ones

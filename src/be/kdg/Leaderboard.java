@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Leaderboard {
-    private Map<Integer, Player> players;
+    private static Map<Integer, Player> players;
 
     public Leaderboard() {
         players = new HashMap<>();
@@ -16,7 +16,11 @@ public class Leaderboard {
         players.put(player.getId(), player);
     }
 
-    public int getTimesWon(String playerId) {
+    public static Map<Integer, Player> getPlayers() {
+        return players;
+    }
+
+    public static int getTimesWon(String playerId) {
         //Returns the number of wins associated with that player using the getWins() method of the be.kdg.Model.Player class.
         // If the player is not found (i.e., player == null), it returns 0.
         Player player = players.get(playerId);
