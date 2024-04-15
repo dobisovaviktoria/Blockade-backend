@@ -6,7 +6,7 @@ import static be.kdg.Model.Board.cells;
 
 public class GameSession {
     private boolean gameOver = false;
-    private String winner;
+    public String winner;
     private Board board = new Board();
     private Dice dice = new Dice();
     private ArrayList<Participant> players;

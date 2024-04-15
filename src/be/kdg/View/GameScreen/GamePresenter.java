@@ -6,6 +6,8 @@ import be.kdg.View.InstructionsScreen.InstructionsPresenter;
 import be.kdg.View.InstructionsScreen.InstructionsView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
+import be.kdg.View.WinnerScreen.WinnerScreenPresenter;
+import be.kdg.View.WinnerScreen.WinnerScreenView;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -152,6 +154,10 @@ public class GamePresenter {
                         if (cells[0][8].getIsOccupiedBy() != null) {
                             gameSession.setGameOver(true);
                             gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
+                            WinnerScreenView winnerScreenView = new WinnerScreenView();
+                            boardView.getScene().setRoot(winnerScreenView);
+                            WinnerScreenPresenter winnerScreenPresenter = new WinnerScreenPresenter(winnerScreenView,gameSession);
+                            winnerScreenView.getScene().getWindow();
                         }
                     }
                 });
