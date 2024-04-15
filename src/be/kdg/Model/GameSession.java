@@ -2,8 +2,11 @@ package be.kdg.Model;
 
 import java.util.*;
 
+import static be.kdg.Model.Board.cells;
+
 public class GameSession {
     private boolean gameOver = false;
+    private String winner;
     private Board board = new Board();
     private Dice dice = new Dice();
     private ArrayList<Participant> players;
@@ -37,20 +40,20 @@ public class GameSession {
                 //player.movePawn();
                 // let rule based system handle deciding what pawn to move where
             } else {
-                if (validCells != null){
+                if (validCells != null) {
                     validCells.clear();
                 }
                 currentPlayer = (Player) player;
                 player.turn(dice);
                 player.movePawn(1, board, dice);
                 validCells = player.getValidCells();
-                if (whichPlayer < getPlayers().size()-1){
+                if (whichPlayer < getPlayers().size() - 1) {
                     whichPlayer++;
                 } else {
                     whichPlayer = 0;
                 }
-                }
             }
+        }
 
 
     public List<Coordinate> getValidCells() {
@@ -65,5 +68,19 @@ public class GameSession {
         return currentPlayer;
     }
 
+    public boolean isGameOver() {
+        return gameOver;
+    }
 
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
+    }
+
+    public String getWinner() {
+        return winner;
+    }
+
+    public void setWinner(String winner) {
+        this.winner = winner;
+    }
 }
