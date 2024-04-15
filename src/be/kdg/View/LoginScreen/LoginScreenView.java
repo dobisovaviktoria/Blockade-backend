@@ -109,10 +109,7 @@ public class LoginScreenView extends GridPane {
        // setAlignment(Pos.CENTER);
         setHgap(100);
         setVgap(30);
-        setBackground(new Background(new BackgroundImage(new Image("/img/background.jpg"),
-                BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
-                BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT, false, false,
-                false, false))));
+
 
         Glow glow = new Glow();
         glow.setLevel(1.4); // Adjust glow intensity as needed

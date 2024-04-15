@@ -1,9 +1,15 @@
 package be.kdg.View.WinnerScreen;
 
+import be.kdg.View.Constants;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.effect.Glow;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 
 public class WinnerScreenView extends BorderPane {
@@ -15,22 +21,18 @@ public class WinnerScreenView extends BorderPane {
     private Text winnerName;
 
 
-    public Button getExitButton() {
-        return exitButton;
-    }
-
-    public Button getPlayAgainButton() {
-        return playAgainButton;
-    }
-
-    public Button getLeaderboardButtton() {
-        return leaderboardButtton;
-    }
-
-    public Text getWinnerName() {
-        return winnerName;
-    }
-
+    public Button getExitButton() {return exitButton;}
+    public Button getPlayAgainButton() {return playAgainButton;}
+    public Button getLeaderboardButtton() {return leaderboardButtton;}
+    public Text getWinnerName() {return winnerName;}
+    private static final String buttonStyle = """
+                -fx-background-color: #170711;
+                -fx-text-fill: white;
+                -fx-font-size: 14px;
+                -fx-padding: 8px 10px;
+                -fx-border-radius: 20px;
+                -fx-background-radius: 20px;
+            """;
 
     public WinnerScreenView(){
         initialiseNodes();
@@ -45,23 +47,46 @@ public class WinnerScreenView extends BorderPane {
         congratsMsg = new Text("Congratulations!!!");
         winnerName = new Text("WinnerName");
         //need to get the name from the game;
-
-
-    }
+        }
 
     private void layoutNodes() {
+        //congratsMsg
       setTop(congratsMsg);
       setAlignment(congratsMsg, Pos.TOP_CENTER);
-      setCenter(winnerName);
+        congratsMsg.setFont(Font.font("Calibri", FontWeight.BOLD, 50)); // Set font and weight
+        congratsMsg.setFill(javafx.scene.paint.Color.rgb(27, 7, 17)); // Set text color
+        setMargin(congratsMsg, new Insets(35));
+
+        //Winner
+        setCenter(winnerName);
+        winnerName.setFont(Font.font("Comic Sans MS",FontWeight.BOLD,40));
+        setMargin(winnerName, new Insets(10));
 
         HBox hBox = new HBox();
-        hBox.getChildren().add(2, leaderboardButtton);
-        hBox.getChildren().add(3, playAgainButton);
-        hBox.getChildren().add(4, exitButton);
+        hBox.getChildren().addAll(leaderboardButtton,playAgainButton,exitButton);
         setBottom(hBox);
         setAlignment(hBox, Pos.BOTTOM_CENTER);
+        leaderboardButtton.setStyle(buttonStyle);
+        playAgainButton.setStyle(buttonStyle);
+        exitButton.setStyle(buttonStyle);
+        hBox.setSpacing(50);
+        setMargin(hBox,new Insets(35));
+
+        //Glow
+        Glow glow = new Glow();
+        glow.setLevel(1.4); // Adjust glow intensity as needed
+        leaderboardButtton.setEffect(glow);
+        playAgainButton.setEffect(glow);
+        exitButton.setEffect(glow);
+        winnerName.setEffect(glow);
 
 
+        ///Background
+
+        setBackground(new Background(new BackgroundImage(new Image("/img/WinnerBG.png"),
+                BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT, false, false,
+                false, false))));
     }
 
 }

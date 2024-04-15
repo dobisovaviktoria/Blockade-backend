@@ -4,9 +4,12 @@ import java.sql.Connection;
 import java.sql.SQLException;
 
 
+import be.kdg.Model.GameSession;
 import be.kdg.View.Constants;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
+import be.kdg.View.WinnerScreen.WinnerScreenPresenter;
+import be.kdg.View.WinnerScreen.WinnerScreenView;
 import be.kdg.database.DBConnection;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -27,12 +30,14 @@ public class Main extends Application {
         Connection connection = dbConnection.getConnection();
 
 
-
         StartScreenView startScreenView = new StartScreenView();
         Scene scene = new Scene (startScreenView);
         primaryStage.setScene(scene);
         StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
-
+//        WinnerScreenView winnerScreenView = new WinnerScreenView();
+//        Scene scene = new Scene(winnerScreenView);
+//        primaryStage.setScene(scene);
+//        WinnerScreenPresenter winnerScreenPresenter= new WinnerScreenPresenter(winnerScreenView);
         primaryStage.setResizable(false);
 
         primaryStage.setTitle("Blockade");

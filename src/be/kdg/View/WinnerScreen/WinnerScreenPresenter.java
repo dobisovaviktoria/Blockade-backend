@@ -5,9 +5,10 @@ import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
 import be.kdg.View.LeaderboardScreen.LeaderboardView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import javafx.stage.WindowEvent;
 
 import java.sql.SQLException;
 
@@ -43,21 +44,18 @@ public class WinnerScreenPresenter {
             }
             winnerScreenView.getScene().setRoot(leaderboardView);
             LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter(leaderboardView);
-            leaderboardView.getScene().getWindow();
+            leaderboardView.getScene().getWindow().sizeToScene();
         });
+            winnerScreenView.getExitButton().setOnAction(actionEvent -> closeApplication(actionEvent));
 
-        ////////////////////**********CLOSE THE WINDOW**********/////////////////////////
-        if (winnerScreenView.getScene() != null && winnerScreenView.getScene().getWindow() != null) {
-            winnerScreenView.getScene().getWindow().setOnCloseRequest(wEvent -> closeApplication(wEvent));
-        }
 
     }
 
     private void updateView() {
-        winnerScreenView.getWinnerName().setText(gameSession.getWinner());
+      winnerScreenView.getWinnerName().setText(gameSession.getWinner());
     }
 
-    private void closeApplication(WindowEvent event ) {
+    private void closeApplication(ActionEvent event ) {
         alert = new Alert(Alert.AlertType.WARNING);
         alert.setHeaderText("Opps! ");
         alert.setContentText("DO YOU REALLY WANT TO LEAVE THE GAME?");
@@ -69,5 +67,7 @@ public class WinnerScreenPresenter {
         if (alert.getResult() == null || alert.getResult().equals(no)) {
             event.consume();
         }
+        else if (alert.getResult().equals(yes)) {
+            Platform.exit();
     }
-}
+}}
