@@ -19,6 +19,10 @@ public abstract class Participant {
         initializePawns();
     }
 
+    public Participant(String name){
+        this.name = name;
+    }
+
     private void initializePawns() {
         for (int i = 0; i < 5; i++) {
             pawns.add(new Pawn(getColor(), getColor().getStartX(), getColor().getStartY()));

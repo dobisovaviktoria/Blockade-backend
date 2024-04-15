@@ -9,6 +9,8 @@ public class Player extends Participant {
         super(name, color);
     }
 
+    public Player(String name){super(name);}
+
     public int getWins() {
         return wins;
     }

@@ -13,6 +13,7 @@ public class GameSession {
     private Player currentPlayer;
     List<Coordinate> validCells;
     private int whichPlayer = 0;
+    private int duration;
 
     public GameSession(ArrayList<Participant> players) {
         this.players = players;
