@@ -135,6 +135,41 @@ public class DBOperations {
         }
     }
 
+    public static Player retrievePlayer(String name) {
+        Connection connection = null;
+        ResultSet resultSet = null;
+        PreparedStatement preparedStatement = null;
+        Player retrievedPlayer = null;
+        try {
+            // Create connection and execute query
+            connection = DBConnection.getConnection();
+
+            String queryPlayer = "SELECT * FROM player WHERE player_name = ?";
+            preparedStatement = connection.prepareStatement(queryPlayer);
+            preparedStatement.setString(1, name);
+            resultSet = preparedStatement.executeQuery();
+
+            if (resultSet.next()) {
+                // Fetch the updated player's information
+                retrievedPlayer = new Player(name);
+                retrievedPlayer.setId(resultSet.getInt("id"));
+                retrievedPlayer.setWins(resultSet.getInt("number_of_wins"));
+                retrievedPlayer.setLosses(resultSet.getInt("number_of_losses"));
+
+                return retrievedPlayer;
+            }
+            return null;
+        } catch (SQLException e) {
+            //            e.printStackTrace();
+            return null;
+        }
+        finally {
+            closeConnection(connection);
+            closePrepareStatement(preparedStatement);
+            closeResultSet(resultSet);
+        }
+    }
+
     private static void closeConnection(Connection conn) {
         try {
             if (conn != null)

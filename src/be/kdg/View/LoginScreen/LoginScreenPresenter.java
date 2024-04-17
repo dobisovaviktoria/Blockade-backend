@@ -6,9 +6,11 @@ import be.kdg.View.GameScreen.BoardView;
 import be.kdg.View.GameScreen.GamePresenter;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
+import be.kdg.database.DBOperations;
 import javafx.scene.input.KeyCode;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class LoginScreenPresenter {
     LoginScreenView loginScreenView = new LoginScreenView();
@@ -27,6 +29,10 @@ public class LoginScreenPresenter {
             if (keyEvent.getCode() == KeyCode.ENTER){
                 String player1Name = loginScreenView.getName1().getText();
                 Player redParticipant = new Player(player1Name, Color.RED);
+                if (DBOperations.retrievePlayer(player1Name) != null){
+                    redParticipant.setWins(Objects.requireNonNull(DBOperations.retrievePlayer(player1Name)).getWins());
+                    redParticipant.setLosses(Objects.requireNonNull(DBOperations.retrievePlayer(player1Name)).getLosses());
+                }
                 participants.add(redParticipant);
                 loginScreenView.getName1().clear();
             }
@@ -36,6 +42,10 @@ public class LoginScreenPresenter {
             if (keyEvent.getCode() == KeyCode.ENTER){
                 String player2Name = loginScreenView.getName2().getText();
                 Player greenParticipant = new Player(player2Name, Color.GREEN);
+                if (DBOperations.retrievePlayer(player2Name) != null){
+                    greenParticipant.setWins(Objects.requireNonNull(DBOperations.retrievePlayer(player2Name)).getWins());
+                    greenParticipant.setLosses(Objects.requireNonNull(DBOperations.retrievePlayer(player2Name)).getLosses());
+                }
                 participants.add(greenParticipant);
                 loginScreenView.getName2().clear();
             }
@@ -45,6 +55,10 @@ public class LoginScreenPresenter {
             if (keyEvent.getCode() == KeyCode.ENTER){
                 String player3Name = loginScreenView.getName3().getText();
                 Player yellowParticipant = new Player(player3Name, Color.YELLOW);
+                if (DBOperations.retrievePlayer(player3Name) != null){
+                    yellowParticipant.setWins(Objects.requireNonNull(DBOperations.retrievePlayer(player3Name)).getWins());
+                    yellowParticipant.setLosses(Objects.requireNonNull(DBOperations.retrievePlayer(player3Name)).getLosses());
+                }
                 participants.add(yellowParticipant);
                 loginScreenView.getName3().clear();
             }
@@ -54,6 +68,10 @@ public class LoginScreenPresenter {
             if (keyEvent.getCode() == KeyCode.ENTER){
                 String player4Name = loginScreenView.getName4().getText();
                 Player blueParticipant = new Player(player4Name, Color.BLUE);
+                if (DBOperations.retrievePlayer(player4Name) != null){
+                    blueParticipant.setWins(Objects.requireNonNull(DBOperations.retrievePlayer(player4Name)).getWins());
+                    blueParticipant.setLosses(Objects.requireNonNull(DBOperations.retrievePlayer(player4Name)).getLosses());
+                }
                 participants.add(blueParticipant);
                 loginScreenView.getName4().clear();
             }

@@ -155,15 +155,20 @@ public class GamePresenter {
                         if (cells[0][8].getIsOccupiedBy() != null) {
                             gameSession.setGameOver(true);
                             gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
-
-                            if (gameSession.getWinner().equalsIgnoreCase(gameSession.getCurrentPlayer().getColor().toString())){
-                                gameSession.getCurrentPlayer().setWins(gameSession.getCurrentPlayer().getWins()+1);
-                            } else{
-                                gameSession.getCurrentPlayer().setLosses(gameSession.getCurrentPlayer().getLosses()+1);
+                            for (Participant participant: gameSession.getPlayers()) {
+                                Player player = (Player) participant;
+                                if (!player.getName().equals(gameSession.getWinner())){
+                                    player.setLosses(player.getLosses()+1);
+                                } else {
+                                    player.setWins(player.getWins()+1);
+                                }
                             }
 
-                            DBOperations.insertPlayer(gameSession.getCurrentPlayer());
-                            DBOperations.insertGame(gameSession.getCurrentPlayer(), gameSession);
+
+                            for (Participant participant: gameSession.getPlayers()) {
+                                DBOperations.insertPlayer((Player) participant);
+                                DBOperations.insertGame((Player) participant, gameSession);
+                            }
 
                             WinnerScreenView winnerScreenView = new WinnerScreenView();
                             boardView.getScene().setRoot(winnerScreenView);
