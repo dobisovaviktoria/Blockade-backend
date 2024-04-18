@@ -167,8 +167,17 @@ public class GamePresenter {
 
                             for (Participant participant: gameSession.getPlayers()) {
                                 DBOperations.insertPlayer((Player) participant);
-                                DBOperations.insertGame((Player) participant, gameSession);
                             }
+                            for (be.kdg.Model.Color color: be.kdg.Model.Color.values()) {
+                                if (color.toString().equalsIgnoreCase(gameSession.getWinner())){
+                                    for (Participant participant:gameSession.getPlayers()) {
+                                        if (participant.getColor().equals(color)){
+                                            DBOperations.insertGame((Player) participant, gameSession);
+                                        }
+                                    }
+                                }
+                            }
+
 
                             WinnerScreenView winnerScreenView = new WinnerScreenView();
                             boardView.getScene().setRoot(winnerScreenView);

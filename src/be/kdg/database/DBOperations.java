@@ -104,13 +104,13 @@ public class DBOperations {
         try {
             // Create connection and execute query
             connection = DBConnection.getConnection();
-            String sql = "insert into game (player_id, duration, date_and_time) " +
+            String sql = "insert into game (winner, duration, date_and_time) " +
                     "values (?, ?, ?) returning *; ";
             preparedStatement = connection.prepareStatement(sql);
 
             java.util.Date today = new java.util.Date();
             // Set parameters for query
-            preparedStatement.setInt(1, databasePlayer.getId());
+            preparedStatement.setString(1, databasePlayer.getName());
             preparedStatement.setInt(2, 20);
             preparedStatement.setTimestamp(3, new Timestamp(today.getTime()));
 
@@ -121,7 +121,6 @@ public class DBOperations {
                 insertedPlayer = new Player(
                         databasePlayer.getName()
                 );
-                insertedPlayer.setId(resultSet.getInt("player_id"));
                 insertedPlayer.setWins(databasePlayer.getWins());
                 insertedPlayer.setLosses(databasePlayer.getLosses());
                 return insertedPlayer;
@@ -157,7 +156,7 @@ public class DBOperations {
                 retrievedPlayer.setId(resultSet.getInt("id"));
                 retrievedPlayer.setWins(resultSet.getInt("number_of_wins"));
                 retrievedPlayer.setLosses(resultSet.getInt("number_of_losses"));
-                retrievedPlayer.setNumberOfMoves(resultSet.getInt("avg_nr_of_moves"));
+                retrievedPlayer.setNumberOfMoves(resultSet.getFloat("avg_nr_of_moves"));
 
                 return retrievedPlayer;
             }

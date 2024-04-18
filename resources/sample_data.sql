@@ -8,13 +8,13 @@ values ('player1', 1, 2, 1, 1, 50, 120, 178),
        ('player7', 7, 4, 3, 1, 75, 141, 211)
 returning *;
 
-insert into game(player_id, duration, date_and_time)
-values (4, 512, '2024-01-31'),
-       (5, 771, '2024-02-02'),
-       (1, 581, '2023-11-30'),
-       (2, 612, '2024-01-31'),
-       (3, 873, '2023-12-31'),
-       (4, 331, '2023-12-31')
+insert into game(winner, duration, date_and_time)
+values ('player1', 512, '2024-01-31'),
+       ('player2', 771, '2024-02-02'),
+       ('player3', 581, '2023-11-30'),
+       ('player4', 612, '2024-01-31'),
+       ('player5', 873, '2023-12-31'),
+       ('player6', 331, '2023-12-31')
 returning *;
 
 insert into player_statistics_per_game(player_id, game_id, avg_duration_per_move, number_of_moves, game_result)
