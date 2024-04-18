@@ -4,6 +4,7 @@ public class Player extends Participant {
 
     private int wins;
     private int losses;
+    private int numberOfMoves;
 
     public Player(String name, Color color) {
         super(name, color);
@@ -25,6 +26,14 @@ public class Player extends Participant {
 
     public void setLosses(int losses) {
         this.losses = losses;
+    }
+
+    public int getNumberOfMoves() {
+        return numberOfMoves;
+    }
+
+    public void setNumberOfMoves(int numberOfMoves) {
+        this.numberOfMoves = numberOfMoves;
     }
 }
 

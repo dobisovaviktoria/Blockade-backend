@@ -157,7 +157,7 @@ public class GamePresenter {
                             gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
                             for (Participant participant: gameSession.getPlayers()) {
                                 Player player = (Player) participant;
-                                if (!player.getName().equals(gameSession.getWinner())){
+                                if (!player.getColor().toString().equalsIgnoreCase(gameSession.getWinner())){
                                     player.setLosses(player.getLosses()+1);
                                 } else {
                                     player.setWins(player.getWins()+1);

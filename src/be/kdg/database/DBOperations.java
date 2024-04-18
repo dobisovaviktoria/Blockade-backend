@@ -4,6 +4,7 @@ import be.kdg.Model.GameSession;
 import be.kdg.Model.Player;
 
 import java.sql.*;
+import java.util.Objects;
 
 public class DBOperations {
     public static Player insertPlayer(Player databasePlayer) {
@@ -25,18 +26,19 @@ public class DBOperations {
                 // Player already exists, update the player's information
                 String updateQuery = "UPDATE player SET rank = ?, number_of_games_played = ?, " +
                         "number_of_wins = ?, number_of_losses = ?, " +
-                        "percentage_of_games_won = ?, avg_nr_of_moves_per_won_game = ?, " +
+                        "percentage_of_games_won = ?, avg_nr_of_moves = ?, " +
                         "avg_duration_per_move = ? WHERE player_name = ?";
                 preparedStatement = connection.prepareStatement(updateQuery);
                 int gamesNumber = (databasePlayer.getWins() + databasePlayer.getLosses()) == 0 ? 0 :
                         (databasePlayer.getWins() * 100) / (databasePlayer.getWins() + databasePlayer.getLosses());
+                float avgNumberOfMoves = Objects.requireNonNull(retrievePlayer(databasePlayer.getName())).getNumberOfMoves();
                 preparedStatement.setInt(1, 9);
                 preparedStatement.setInt(2, databasePlayer.getWins() + databasePlayer.getLosses());
                 preparedStatement.setInt(3, databasePlayer.getWins());
                 preparedStatement.setInt(4, databasePlayer.getLosses());
                 preparedStatement.setInt(5, gamesNumber);
-                preparedStatement.setInt(6, 10);
-                preparedStatement.setInt(7, 10);
+                preparedStatement.setFloat(6, (avgNumberOfMoves*(databasePlayer.getWins() + databasePlayer.getLosses()-1)+databasePlayer.getNumberOfMoves()) / (databasePlayer.getWins() + databasePlayer.getLosses()));
+                preparedStatement.setFloat(7, 10);
                 preparedStatement.setString(8, databasePlayer.getName());
                 preparedStatement.executeUpdate();
 
@@ -47,7 +49,7 @@ public class DBOperations {
                 insertedPlayer.setLosses(databasePlayer.getLosses());
             } else {
 
-                String sql = "insert into player (player_name, rank, number_of_games_played, number_of_wins, number_of_losses, percentage_of_games_won, avg_nr_of_moves_per_won_game, avg_duration_per_move) " +
+                String sql = "insert into player (player_name, rank, number_of_games_played, number_of_wins, number_of_losses, percentage_of_games_won, avg_nr_of_moves, avg_duration_per_move) " +
                         "values (?, ?, ?, ?, ?, ?, ?, ?) returning *; ";
                 preparedStatement = connection.prepareStatement(sql);
 
@@ -65,8 +67,8 @@ public class DBOperations {
                 preparedStatement.setInt(4, databasePlayer.getWins());
                 preparedStatement.setInt(5, databasePlayer.getLosses());
                 preparedStatement.setInt(6, gamesNumber);
-                preparedStatement.setInt(7, 10);
-                preparedStatement.setInt(8, 10);
+                preparedStatement.setFloat(7, databasePlayer.getNumberOfMoves());
+                preparedStatement.setFloat(8, 10);
 
                 //Execute the query
                 resultSet = preparedStatement.executeQuery();
@@ -155,6 +157,7 @@ public class DBOperations {
                 retrievedPlayer.setId(resultSet.getInt("id"));
                 retrievedPlayer.setWins(resultSet.getInt("number_of_wins"));
                 retrievedPlayer.setLosses(resultSet.getInt("number_of_losses"));
+                retrievedPlayer.setNumberOfMoves(resultSet.getInt("avg_nr_of_moves"));
 
                 return retrievedPlayer;
             }
@@ -174,15 +177,6 @@ public class DBOperations {
         try {
             if (conn != null)
                 conn.close();
-        } catch (Exception ex) {
-
-        }
-    }
-
-    private static void closeStatement(Statement statement) {
-        try {
-            if (statement != null)
-                statement.close();
         } catch (Exception ex) {
 
         }

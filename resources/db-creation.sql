@@ -12,8 +12,8 @@ CREATE TABLE IF NOT EXISTS player
     number_of_wins numeric,
     number_of_losses numeric,
     percentage_of_games_won numeric,
-    avg_nr_of_moves_per_won_game numeric,
-    avg_duration_per_move numeric
+    avg_nr_of_moves float,
+    avg_duration_per_move float
 );
 
 CREATE TABLE IF NOT EXISTS game
@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS player_statistics_per_game(
             constraint fk_player_id references player(id),
     game_id int
             constraint fk_game_id references game(game_id),
-    avg_duration_per_move numeric,
+    avg_duration_per_move float,
     number_of_moves numeric,
     game_result char(1)
                 constraint ch_game_result check (lower(game_result) like 'w' or lower(game_result) like 'l')

@@ -1,4 +1,4 @@
-insert into player(player_name, rank, number_of_games_played, number_of_wins, number_of_losses, percentage_of_games_won, avg_nr_of_moves_per_won_game, avg_duration_per_move)
+insert into player(player_name, rank, number_of_games_played, number_of_wins, number_of_losses, percentage_of_games_won, avg_nr_of_moves, avg_duration_per_move)
 values ('player1', 1, 2, 1, 1, 50, 120, 178),
        ('player2', 2, 4, 1, 3, 25, 115, 201),
        ('player3', 3, 2, 2, 0, 100, 160, 181),
