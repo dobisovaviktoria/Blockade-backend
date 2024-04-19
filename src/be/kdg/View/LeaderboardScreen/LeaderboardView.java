@@ -75,7 +75,7 @@ public class LeaderboardView extends BorderPane {
         DBConnection dbConnection = new DBConnection();
         Connection conn = dbConnection.getConnection();
         try {
-            String query = "SELECT player_name, number_of_wins, percentage_of_games_won, avg_nr_of_moves_per_won_game, avg_duration_per_move FROM player ORDER BY percentage_of_games_won DESC";
+            String query = "SELECT player_name, number_of_wins, percentage_of_games_won, avg_nr_of_moves, avg_duration_per_move FROM player ORDER BY percentage_of_games_won DESC";
             PreparedStatement statement = conn.prepareStatement(query);
             ResultSet resultSet = statement.executeQuery();
 
@@ -85,7 +85,7 @@ public class LeaderboardView extends BorderPane {
                 int percentageWon = resultSet.getInt("percentage_of_games_won");
                 int number_of_wins = resultSet.getInt("number_of_wins");
 
-                int avg_nr_of_moves_per_won_game = resultSet.getInt("avg_nr_of_moves_per_won_game");
+                int avg_nr_of_moves_per_won_game = resultSet.getInt("avg_nr_of_moves");
                 int avg_duration_per_move = resultSet.getInt("avg_duration_per_move");
 
                 Text rankText = new Text(String.valueOf(rank));
