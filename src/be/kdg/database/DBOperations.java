@@ -96,11 +96,11 @@ public class DBOperations {
         }
     }
 
-    public static Player insertGame(Player databasePlayer, GameSession gameSession) {
+    public static GameSession insertGame(Player databasePlayer, GameSession gameSession) {
         Connection connection = null;
         ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
-        Player insertedPlayer = null;
+        GameSession insertGamesession = null;
         try {
             // Create connection and execute query
             connection = DBConnection.getConnection();
@@ -113,6 +113,51 @@ public class DBOperations {
             preparedStatement.setString(1, databasePlayer.getName());
             preparedStatement.setInt(2, 20);
             preparedStatement.setTimestamp(3, new Timestamp(today.getTime()));
+
+            //Execute the query
+            resultSet = preparedStatement.executeQuery();
+
+            if (resultSet.next()){
+                insertGamesession = new GameSession(gameSession.getId(), gameSession.getDuration(), gameSession.getWinner());
+                insertGamesession.setId(resultSet.getInt("game_id"));
+                gameSession.setId(resultSet.getInt("game_id"));
+                insertGamesession.setDuration(resultSet.getInt("duration"));
+                insertGamesession.setWinner(resultSet.getString("winner"));
+                return insertGamesession;
+            }
+            return null;
+        } catch (SQLException e) {
+//            e.printStackTrace();
+            return null;
+        } finally {
+            closeConnection(connection);
+            closePrepareStatement(preparedStatement);
+            closeResultSet(resultSet);
+        }
+    }
+
+    public static Player insertStatistics(Player databasePlayer, GameSession gameSession) {
+        Connection connection = null;
+        ResultSet resultSet = null;
+        PreparedStatement preparedStatement = null;
+        Player insertedPlayer = null;
+        try {
+            // Create connection and execute query
+            connection = DBConnection.getConnection();
+            String sql = "insert into player_statistics_per_game (player_id, game_id, avg_duration_per_move, number_of_moves, game_result) " +
+                    "values (?, ?, ?, ?, ?) returning *; ";
+            preparedStatement = connection.prepareStatement(sql);
+
+            // Set parameters for query
+            preparedStatement.setInt(1, databasePlayer.getId());
+            preparedStatement.setInt(2, gameSession.getId());
+            preparedStatement.setFloat(3, 10);
+            preparedStatement.setFloat(4, databasePlayer.getNumberOfMoves());
+            if (databasePlayer.getColor().toString().equals(gameSession.getWinner())){
+                preparedStatement.setString(5, "w");
+            } else {
+                preparedStatement.setString(5, "l");
+            }
 
             //Execute the query
             resultSet = preparedStatement.executeQuery();

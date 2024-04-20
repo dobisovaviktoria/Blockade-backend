@@ -5,6 +5,7 @@ import java.util.*;
 import static be.kdg.Model.Board.cells;
 
 public class GameSession {
+    private int id;
     private boolean gameOver = false;
     public String winner;
     private Board board = new Board();
@@ -19,19 +20,18 @@ public class GameSession {
         this.players = players;
     }
 
+    public GameSession(int id, int duration, String winner){
+        this.id = id;
+        this.duration = duration;
+        this.winner = winner;
+    }
+
     public ArrayList<Participant> getPlayers() {
         return players;
     }
 
     public void setPlayers(ArrayList<Participant> players) {
         this.players = players;
-    }
-
-    public void createTable() {
-    }
-
-    public void viewLeaderBoard() {
-        // check the leaderboard
     }
 
     public void startGameLoop() {
@@ -84,5 +84,21 @@ public class GameSession {
 
     public void setWinner(String winner) {
         this.winner = winner;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getDuration() {
+        return duration;
+    }
+
+    public void setDuration(int duration) {
+        this.duration = duration;
     }
 }
