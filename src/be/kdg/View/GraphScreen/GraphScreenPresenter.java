@@ -1,6 +1,7 @@
 package be.kdg.View.GraphScreen;
 
 
+import be.kdg.Main;
 import be.kdg.View.Constants;
 import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
 import be.kdg.View.LeaderboardScreen.LeaderboardView;
@@ -75,8 +76,8 @@ public class GraphScreenPresenter {
             }
             graphScreenView.getScene().setRoot(leaderboardView);
             LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter(leaderboardView);
-            leaderboardView.getScene().getWindow().setHeight(Constants.HEIGHT);
-            leaderboardView.getScene().getWindow().setWidth(Constants.WIDTH);
+            leaderboardView.getScene().getWindow().setHeight(Main.screenHeight);
+            leaderboardView.getScene().getWindow().setWidth(Main.screenWidth);
         });
     }
 }

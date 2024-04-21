@@ -1,5 +1,6 @@
 package be.kdg.View.WinnerScreen;
 
+import be.kdg.Main;
 import be.kdg.View.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -18,6 +19,8 @@ public class WinnerScreenView extends BorderPane {
     private Button playAgainButton;
     private  Button leaderboardButtton;
     private Text congratsMsg;
+    private  Text msg;
+
     private Text winnerName;
 
 
@@ -45,7 +48,9 @@ public class WinnerScreenView extends BorderPane {
         playAgainButton = new Button("Play again");
         leaderboardButtton = new Button("LeaderBoard");
         congratsMsg = new Text("Congratulations!!!");
+
         winnerName = new Text("WinnerName");
+
         //need to get the name from the game;
         }
 
@@ -55,12 +60,12 @@ public class WinnerScreenView extends BorderPane {
       setAlignment(congratsMsg, Pos.TOP_CENTER);
         congratsMsg.setFont(Font.font("Calibri", FontWeight.BOLD, 50)); // Set font and weight
         congratsMsg.setFill(javafx.scene.paint.Color.rgb(27, 7, 17)); // Set text color
-        setMargin(congratsMsg, new Insets(35));
+        setMargin(congratsMsg, new Insets(Main.screenWidth*0.035));
 
         //Winner
         setCenter(winnerName);
-        winnerName.setFont(Font.font("Comic Sans MS",FontWeight.BOLD,40));
-        setMargin(winnerName, new Insets(10));
+        winnerName.setFont(Font.font("Comic Sans MS",FontWeight.BOLD,Main.screenWidth*0.04));
+        setMargin(winnerName, new Insets(Main.screenWidth*0.035));
 
         HBox hBox = new HBox();
         hBox.getChildren().addAll(leaderboardButtton,playAgainButton,exitButton);
@@ -69,8 +74,8 @@ public class WinnerScreenView extends BorderPane {
         leaderboardButtton.setStyle(buttonStyle);
         playAgainButton.setStyle(buttonStyle);
         exitButton.setStyle(buttonStyle);
-        hBox.setSpacing(50);
-        setMargin(hBox,new Insets(35));
+        hBox.setSpacing(Main.screenWidth*0.05);
+        setMargin(hBox,new Insets(Main.screenWidth*0.035));
 
         //Glow
         Glow glow = new Glow();
@@ -85,7 +90,7 @@ public class WinnerScreenView extends BorderPane {
 
         setBackground(new Background(new BackgroundImage(new Image("/img/WinnerBG.png"),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
-                BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT, false, false,
+                BackgroundPosition.CENTER, new BackgroundSize(Main.screenWidth, Main.screenHeight, false, false,
                 false, false))));
     }
 

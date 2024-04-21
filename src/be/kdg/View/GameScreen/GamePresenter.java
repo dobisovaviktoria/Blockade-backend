@@ -52,6 +52,7 @@ public class GamePresenter {
 
         });
         boardView.getRollButton().setOnAction(e ->{
+
             gameSession.startGameLoop();
              Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(0.15), event -> {
                  Random random = new Random();
@@ -182,7 +183,7 @@ public class GamePresenter {
                             WinnerScreenView winnerScreenView = new WinnerScreenView();
                             boardView.getScene().setRoot(winnerScreenView);
                             WinnerScreenPresenter winnerScreenPresenter = new WinnerScreenPresenter(winnerScreenView,gameSession);
-                            winnerScreenView.getScene().getWindow().sizeToScene();
+                            winnerScreenView.getScene().getWindow();
                         }
                     }
                 });

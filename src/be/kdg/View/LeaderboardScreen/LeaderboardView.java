@@ -1,5 +1,6 @@
 package be.kdg.View.LeaderboardScreen;
 
+import be.kdg.Main;
 import be.kdg.View.Constants;
 import be.kdg.database.DBConnection;
 import javafx.geometry.Insets;
@@ -114,7 +115,7 @@ public class LeaderboardView extends BorderPane {
         setBackground(new Background(new BackgroundImage(
                 new javafx.scene.image.Image("img/leaderboard/leaderboardbg.jpg"),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
-                BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT, false, false,
+                BackgroundPosition.CENTER, new BackgroundSize(Main.screenWidth, Main.screenHeight, false, false,
                 false, false))));
     }
 

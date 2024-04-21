@@ -2,8 +2,6 @@ package be.kdg.Model;
 
 import java.util.*;
 
-import static be.kdg.Model.Board.cells;
-
 public class GameSession {
     private boolean gameOver = false;
     public String winner;
@@ -14,6 +12,7 @@ public class GameSession {
     List<Coordinate> validCells;
     private int whichPlayer = 0;
     private int duration;
+    private  boolean currentlyPlaying = false;
 
     public GameSession(ArrayList<Participant> players) {
         this.players = players;
@@ -35,6 +34,7 @@ public class GameSession {
     }
 
     public void startGameLoop() {
+
             Participant player = getPlayers().get(whichPlayer);
             if (player instanceof AIOpponent) {
                 player.turn(dice);
@@ -84,5 +84,13 @@ public class GameSession {
 
     public void setWinner(String winner) {
         this.winner = winner;
+    }
+
+    public boolean isCurrentlyPlaying() {
+        return currentlyPlaying;
+    }
+
+    public void setCurrentlyPlaying(boolean currentlyPlaying) {
+        this.currentlyPlaying = currentlyPlaying;
     }
 }

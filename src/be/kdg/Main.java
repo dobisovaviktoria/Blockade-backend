@@ -2,10 +2,14 @@ package be.kdg;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-
-
+import javafx.geometry.Rectangle2D;
+import javafx.stage.Screen;
 import be.kdg.Model.GameSession;
 import be.kdg.View.Constants;
+import be.kdg.View.GameScreen.BoardView;
+import be.kdg.View.GameScreen.GamePresenter;
+import be.kdg.View.InstructionsScreen.InstructionsPresenter;
+import be.kdg.View.InstructionsScreen.InstructionsView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
 import be.kdg.View.WinnerScreen.WinnerScreenPresenter;
@@ -17,6 +21,8 @@ import javafx.stage.Stage;
 
 
 public class Main extends Application {
+    public static  int screenWidth;
+    public static  int screenHeight;
     public static void main(String[] args){
         Application.launch(args);
 
@@ -24,25 +30,34 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws SQLException {
+        Rectangle2D visualBounds = Screen.getPrimary().getVisualBounds();
+        screenWidth = (int) visualBounds.getWidth();
+        screenHeight = (int) visualBounds.getHeight();
         // Create an instance of the DBConnection class
         DBConnection dbConnection = new DBConnection();
         // Obtain a connection from the DBConnection instance
         Connection connection = dbConnection.getConnection();
 
 
-        StartScreenView startScreenView = new StartScreenView();
-        Scene scene = new Scene (startScreenView);
-        primaryStage.setScene(scene);
-        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
-//        WinnerScreenView winnerScreenView = new WinnerScreenView();
-//        Scene scene = new Scene(winnerScreenView);
+
+//        StartScreenView startScreenView = new StartScreenView();
+//        Scene scene = new Scene (startScreenView);
 //        primaryStage.setScene(scene);
-//        WinnerScreenPresenter winnerScreenPresenter= new WinnerScreenPresenter(winnerScreenView);
-        primaryStage.setResizable(false);
+//        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
+
+        ///////Tester///////
+
+        InstructionsView instructionsView = new InstructionsView();
+        Scene scene = new Scene(instructionsView);
+        primaryStage.setScene(scene);
+        InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
+
+
+        primaryStage.setResizable(true);
 
         primaryStage.setTitle("Blockade");
-        primaryStage.setHeight(Constants.HEIGHT);
-        primaryStage.setWidth(Constants.WIDTH);
+        primaryStage.setHeight(screenHeight);
+        primaryStage.setWidth(screenWidth-180);
 
         primaryStage.show();
     }

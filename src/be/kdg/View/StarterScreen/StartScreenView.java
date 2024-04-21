@@ -1,5 +1,6 @@
 package be.kdg.View.StarterScreen;
 
+import be.kdg.Main;
 import be.kdg.View.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -47,8 +48,8 @@ public class StartScreenView extends BorderPane {
         loginGameButton.setStyle(buttonStyle);
         instructionButton.setStyle(buttonStyle);
         leaderboardButton.setStyle(buttonStyle);
-        vBox.setSpacing(30);
-        setPadding(new Insets(40));
+        vBox.setSpacing(Constants.V_BOX_SPACING_START_SCREEN);
+        setPadding(new Insets(Constants.V_BOX_PADDING_START_SCREEN));
         vBox.setAlignment(Pos.CENTER); // Aligning the VBox content to the center
         vBox.getChildren().addAll(loginGameButton, instructionButton, leaderboardButton);
         setCenter(vBox);
@@ -56,7 +57,7 @@ public class StartScreenView extends BorderPane {
       /////setting the background
         setBackground(new Background(new BackgroundImage(new Image("/img/BG.png"),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
-                BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT, false, false,
+                BackgroundPosition.CENTER, new BackgroundSize(Main.screenWidth,Main.screenHeight, false, false,
                 false, false))));
         Glow glow = new Glow();
         glow.setLevel(1.4); // Adjust glow intensity as needed

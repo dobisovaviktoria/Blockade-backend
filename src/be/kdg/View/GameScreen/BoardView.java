@@ -1,5 +1,6 @@
 package be.kdg.View.GameScreen;
 
+import be.kdg.Main;
 import be.kdg.View.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -28,17 +29,16 @@ public class BoardView extends GridPane {
     private List<VBox> pawns;
 
     private static final String buttonStyle = """
-                -fx-background-color: #9C7336;
+                -fx-background-color: #170711;
                 -fx-text-fill: white;
                 -fx-font-size: 14px;
-                -fx-padding: 8px 15px;
                 -fx-border-radius: 20px;
                 -fx-background-radius: 20px;
             """;
 
     private static final int ROWS = 14;
     private static final int COLUMNS = 17;
-    private static final int CELL_SIZE = 20;// Adjust cell size as needed
+    private static final double CELL_SIZE = Constants.CELL_SIZE;// Adjust cell size as needed
 
     public BoardView() {
         initialiseNodes();
@@ -49,54 +49,54 @@ public class BoardView extends GridPane {
 
     private void layoutNodes() {
         initialisePawns();
-        setPadding(new Insets(30, 50, 30, 50));
+        setPadding(new Insets(Main.screenHeight*0.03,  Main.screenWidth*0.02,Main.screenHeight*0.03, Main.screenWidth*0.04));
 
         add(goBackButton, 0, 0);
-        setMargin(goBackButton, new Insets(10, 0, 20, 0));
-        setColumnSpan(goBackButton, 2);
+        setMargin(goBackButton, new Insets(Main.screenHeight*0,   Main.screenWidth*0,Main.screenHeight*0.03, Main.screenWidth*0.04));
+        setColumnSpan(goBackButton, 5);
 
         buttonBox.getChildren().addAll(rollButton);
         buttonBox.getChildren().addAll(rules);
         buttonBox.getChildren().addAll(saveAndQuit);
+        add(buttonBox, COLUMNS+5, ROWS/2-1);
+       // setMargin(buttonBox, new Insets(0, Main.screenWidth*0.05,0, Main.screenWidth*0.05));
+        setRowSpan(buttonBox, 5);
 
-        buttonBox.setAlignment(Pos.CENTER);
-        add(buttonBox, COLUMNS+1, ROWS/2-1);
-        setMargin(buttonBox, new Insets(10));
-        setRowSpan(buttonBox, 4);
 
         add(die, 0, ROWS/2);
         die.setFitWidth(40);
         die.setFitHeight(40);
+
         add(redPawns, be.kdg.Model.Color.RED.getStartX()-1, be.kdg.Model.Color.RED.getStartY());
-        setColumnSpan(redPawns, 4);
-        setMargin(redPawns, new Insets(10, 0, 0, 0));
-        redPawns.setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
+        setColumnSpan(redPawns,(int)Constants.COLUMN_SPAN_PAWN);
+        setMargin(redPawns, new Insets(Main.screenHeight*0.005, 0, Main.screenWidth*0.002, 0));
+       redPawns.setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
 
         add(greenPawn, be.kdg.Model.Color.GREEN.getStartX()-1, be.kdg.Model.Color.GREEN.getStartY());
-        setColumnSpan(greenPawn, 4);
-        setMargin(greenPawn, new Insets(10, 0, 0, 0));
+        setColumnSpan(greenPawn, (int)Constants.COLUMN_SPAN_PAWN);
+        setMargin(greenPawn, new Insets(Main.screenHeight*0.005, 0, Main.screenWidth*0.002, 0));
         greenPawn.setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
 
 
         add(yellowPawn, be.kdg.Model.Color.YELLOW.getStartX()-1, be.kdg.Model.Color.YELLOW.getStartY());
-        setColumnSpan(yellowPawn, 4);
-        setMargin(yellowPawn, new Insets(10, 0, 0, 0));
+        setColumnSpan(yellowPawn,(int) Constants.COLUMN_SPAN_PAWN);
+        setMargin(yellowPawn, new Insets(Main.screenHeight*0.005, 0, Main.screenWidth*0.002, 0));
         yellowPawn.setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
 
         add(bluePawn, be.kdg.Model.Color.BLUE.getStartX()-1, be.kdg.Model.Color.BLUE.getStartY());
-        setColumnSpan(bluePawn, 4);
-        setMargin(bluePawn, new Insets(10, 0, 0, 0));
+        setColumnSpan(bluePawn, (int)Constants.COLUMN_SPAN_PAWN);
+        setMargin(bluePawn, new Insets(Main.screenHeight*0.005,0,Main.screenWidth*0.002,0));
         bluePawn.setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
 
         setBackground(new Background(new BackgroundImage(
                 new Image("/img/background.jpg"),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
-                BackgroundPosition.CENTER, new BackgroundSize(Constants.WIDTH, Constants.HEIGHT,
+                BackgroundPosition.CENTER, new BackgroundSize(Main.screenWidth, Main.screenHeight,
                 false, false, false, false))));
     }
 
     public void initialiseNodes() {
-        buttonBox = new VBox(10);
+        buttonBox = new VBox(5);
 
         goBackButton = new Button("Go Back");
         goBackButton.setStyle(buttonStyle);
@@ -171,8 +171,8 @@ public class BoardView extends GridPane {
                 for (int j = 0; j < pawnsPerRow; j++) {
                     if (totalPawns>0){
                         ImageView pawn = new ImageView(new Image("/img/"+ whichColour +"-pawn.png"));
-                        pawn.setFitHeight(50);
-                        pawn.setFitWidth(50);
+                        pawn.setFitHeight(Main.screenHeight*0.055);
+                        pawn.setFitWidth(Main.screenWidth*0.035);
                         rowNumber.getChildren().add(pawn);
                         totalPawns--;
                     }
@@ -200,7 +200,7 @@ public class BoardView extends GridPane {
         return die;
     }
 
-    public int getCellSize(){
+    public double getCellSize(){
         return CELL_SIZE;
     }
 
