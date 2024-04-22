@@ -37,7 +37,7 @@ public class InstructionsPresenter {
             else {
                 instructionsView.getScene().setRoot(boardView);
                 GamePresenter gamePresenter = new GamePresenter(boardView, gameSession, new Dice(), new Board());
-                instructionsView.getScene().setRoot(boardView);
+                boardView.getScene().getWindow();
 
             }
         });
