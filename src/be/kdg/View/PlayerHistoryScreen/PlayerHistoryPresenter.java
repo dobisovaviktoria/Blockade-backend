@@ -10,7 +10,6 @@ public class PlayerHistoryPresenter {
         addEventHandlers();
     }
 
-}
 
     public void addEventHandlers(){
 

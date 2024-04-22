@@ -16,10 +16,10 @@ public class InstructionsPresenter {
         addEventHandlers();
     }
 
-//    public InstructionsPresenter(InstructionsView view, GameSession gameSession) {
-//        this.instructionsView = view;
-//        this.gameSession = gameSession;
-//        addEventHandlers();
+    public InstructionsPresenter(InstructionsView view, GameSession gameSession) {
+        this.instructionsView = view;
+        this.gameSession = gameSession;
+        addEventHandlers();
     }
     public InstructionsPresenter(InstructionsView view, GameSession gameSession,BoardView boardView) {
         this.instructionsView = view;
