@@ -40,17 +40,17 @@ public class Main extends Application {
 
 
 
-//        StartScreenView startScreenView = new StartScreenView();
-//        Scene scene = new Scene (startScreenView);
-//        primaryStage.setScene(scene);
-//        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
+        StartScreenView startScreenView = new StartScreenView();
+        Scene scene = new Scene (startScreenView);
+        primaryStage.setScene(scene);
+        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
 
         ///////Tester///////
 
-        InstructionsView instructionsView = new InstructionsView();
-        Scene scene = new Scene(instructionsView);
-        primaryStage.setScene(scene);
-        InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
+//        InstructionsView instructionsView = new InstructionsView();
+//        Scene scene = new Scene(instructionsView);
+//        primaryStage.setScene(scene);
+//        InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
 
 
         primaryStage.setResizable(true);
