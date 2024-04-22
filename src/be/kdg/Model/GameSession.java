@@ -13,13 +13,12 @@ public class GameSession {
     List<Coordinate> validCells;
     private int whichPlayer = 0;
     private int duration;
-    private  boolean currentlyPlaying = false;
 
     public GameSession(ArrayList<Participant> players) {
         this.players = players;
     }
 
-    public GameSession(int id, int duration, String winner){
+    public GameSession(int id, int duration, String winner) {
         this.id = id;
         this.duration = duration;
         this.winner = winner;
@@ -35,27 +34,27 @@ public class GameSession {
 
     public void startGameLoop() {
 
-            Participant player = getPlayers().get(whichPlayer);
-            if (player instanceof AIOpponent) {
-                player.turn(dice);
-                //player.movePawn();
-                // let rule based system handle deciding what pawn to move where
+        Participant player = getPlayers().get(whichPlayer);
+        if (player instanceof AIOpponent) {
+            player.turn(dice);
+            //player.movePawn();
+            // let rule based system handle deciding what pawn to move where
+        } else {
+            if (validCells != null) {
+                validCells.clear();
+            }
+            currentPlayer = (Player) player;
+            player.turn(dice);
+            player.movePawn(1, board, dice);
+            currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves() + 1);
+            validCells = player.getValidCells();
+            if (whichPlayer < getPlayers().size() - 1) {
+                whichPlayer++;
             } else {
-                if (validCells != null) {
-                    validCells.clear();
-                }
-                currentPlayer = (Player) player;
-                player.turn(dice);
-                player.movePawn(1, board, dice);
-                currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves()+1);
-                validCells = player.getValidCells();
-                if (whichPlayer < getPlayers().size() - 1) {
-                    whichPlayer++;
-                } else {
-                    whichPlayer = 0;
-                }
+                whichPlayer = 0;
             }
         }
+    }
 
 
     public List<Coordinate> getValidCells() {
@@ -84,14 +83,6 @@ public class GameSession {
 
     public void setWinner(String winner) {
         this.winner = winner;
-    }
-
-    public boolean isCurrentlyPlaying() {
-        return currentlyPlaying;
-    }
-
-    public void setCurrentlyPlaying(boolean currentlyPlaying) {
-        this.currentlyPlaying = currentlyPlaying;
     }
 
     public int getId() {

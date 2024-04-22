@@ -48,7 +48,7 @@ public class GamePresenter {
         boardView.getRules().setOnAction(e -> {
             InstructionsView instructionsView= new InstructionsView();
             boardView.getScene().setRoot(instructionsView);
-            InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView,gameSession);
+            InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView,gameSession, boardView);
             instructionsView.getScene().getWindow();
 
         });
@@ -258,5 +258,9 @@ public class GamePresenter {
 
     BoardView getBoardView() {
         return boardView;
+    }
+
+    public GameSession getGameSession() {
+        return gameSession;
     }
 }

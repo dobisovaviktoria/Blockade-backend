@@ -3,7 +3,6 @@ package be.kdg.View.GameScreen;
 import be.kdg.Main;
 import be.kdg.View.Constants;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;

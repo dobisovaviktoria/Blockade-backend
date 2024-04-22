@@ -30,19 +30,11 @@ public class Main extends Application {
         // Obtain a connection from the DBConnection instance
         Connection connection = dbConnection.getConnection();
 
-
-
         StartScreenView startScreenView = new StartScreenView();
         Scene scene = new Scene (startScreenView);
         primaryStage.setScene(scene);
         StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
 
-        ///////Tester///////
-
-//        InstructionsView instructionsView = new InstructionsView();
-//        Scene scene = new Scene(instructionsView);
-//        primaryStage.setScene(scene);
-//        InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
 
 
         primaryStage.setResizable(true);
