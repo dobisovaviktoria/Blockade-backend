@@ -165,10 +165,6 @@ public class GamePresenter {
                                 }
                             }
 
-
-                            for (Participant participant: gameSession.getPlayers()) {
-                                DBOperations.insertPlayer((Player) participant);
-                            }
                             for (be.kdg.Model.Color color: be.kdg.Model.Color.values()) {
                                 if (color.toString().equalsIgnoreCase(gameSession.getWinner())){
                                     for (Participant participant:gameSession.getPlayers()) {
@@ -178,6 +174,11 @@ public class GamePresenter {
                                     }
                                 }
                             }
+                            for (Participant participant: gameSession.getPlayers()) {
+                                DBOperations.insertPlayer((Player) participant);
+                                DBOperations.insertStatistics((Player) participant, gameSession);
+                            }
+
 
 
                             WinnerScreenView winnerScreenView = new WinnerScreenView();

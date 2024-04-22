@@ -3,6 +3,7 @@ package be.kdg.Model;
 import java.util.*;
 
 public class GameSession {
+    private int id;
     private boolean gameOver = false;
     public String winner;
     private Board board = new Board();
@@ -18,19 +19,18 @@ public class GameSession {
         this.players = players;
     }
 
+    public GameSession(int id, int duration, String winner){
+        this.id = id;
+        this.duration = duration;
+        this.winner = winner;
+    }
+
     public ArrayList<Participant> getPlayers() {
         return players;
     }
 
     public void setPlayers(ArrayList<Participant> players) {
         this.players = players;
-    }
-
-    public void createTable() {
-    }
-
-    public void viewLeaderBoard() {
-        // check the leaderboard
     }
 
     public void startGameLoop() {
@@ -92,5 +92,21 @@ public class GameSession {
 
     public void setCurrentlyPlaying(boolean currentlyPlaying) {
         this.currentlyPlaying = currentlyPlaying;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getDuration() {
+        return duration;
+    }
+
+    public void setDuration(int duration) {
+        this.duration = duration;
     }
 }
