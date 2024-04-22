@@ -27,6 +27,7 @@ public class BoardView extends GridPane {
     private VBox bluePawn;
     private List<String> pawnColours;
     private List<VBox> pawns;
+    private int[] totalPawnsArray = {5, 5, 5, 5};
 
     private static final String buttonStyle = """
                 -fx-background-color: #170711;
@@ -47,7 +48,7 @@ public class BoardView extends GridPane {
     }
 
 
-    private void layoutNodes() {
+    public void layoutNodes() {
         initialisePawns();
         setPadding(new Insets(Main.screenHeight*0.03,  Main.screenWidth*0.02,Main.screenHeight*0.03, Main.screenWidth*0.04));
 
@@ -70,7 +71,7 @@ public class BoardView extends GridPane {
         add(redPawns, be.kdg.Model.Color.RED.getStartX()-1, be.kdg.Model.Color.RED.getStartY());
         setColumnSpan(redPawns,(int)Constants.COLUMN_SPAN_PAWN);
         setMargin(redPawns, new Insets(Main.screenHeight*0.005, 0, Main.screenWidth*0.002, 0));
-       redPawns.setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
+        redPawns.setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
 
         add(greenPawn, be.kdg.Model.Color.GREEN.getStartX()-1, be.kdg.Model.Color.GREEN.getStartY());
         setColumnSpan(greenPawn, (int)Constants.COLUMN_SPAN_PAWN);
@@ -163,7 +164,7 @@ public class BoardView extends GridPane {
 
             int rowCount = 2;
             int pawnsPerRow = 3;
-            int totalPawns = 5;
+            int totalPawns = totalPawnsArray[i];
 
             for (int k = 0; k < rowCount; k++) {
                 HBox rowNumber = new HBox(1);
@@ -204,4 +205,39 @@ public class BoardView extends GridPane {
         return CELL_SIZE;
     }
 
+    public void setTotalPawnsArray(int where, int what) {
+        this.totalPawnsArray[where] = what;
+    }
+
+    public VBox getRedPawns() {
+        return redPawns;
+    }
+
+    public void setRedPawns(VBox redPawns) {
+        this.redPawns = redPawns;
+    }
+
+    public VBox getGreenPawn() {
+        return greenPawn;
+    }
+
+    public void setGreenPawn(VBox greenPawn) {
+        this.greenPawn = greenPawn;
+    }
+
+    public VBox getYellowPawn() {
+        return yellowPawn;
+    }
+
+    public void setYellowPawn(VBox yellowPawn) {
+        this.yellowPawn = yellowPawn;
+    }
+
+    public VBox getBluePawn() {
+        return bluePawn;
+    }
+
+    public void setBluePawn(VBox bluePawn) {
+        this.bluePawn = bluePawn;
+    }
 }

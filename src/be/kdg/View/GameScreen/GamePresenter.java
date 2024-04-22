@@ -1,5 +1,6 @@
 package be.kdg.View.GameScreen;
 
+import be.kdg.Main;
 import be.kdg.Model.*;
 import be.kdg.View.Constants;
 import be.kdg.View.InstructionsScreen.InstructionsPresenter;
@@ -12,6 +13,7 @@ import be.kdg.database.DBOperations;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.geometry.Insets;
 import javafx.scene.shape.StrokeType;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
@@ -27,7 +29,6 @@ public class GamePresenter {
     private Dice dice;
     private Board board;
     private GameSession gameSession;
-
 
     public GamePresenter(BoardView view, GameSession gameSession, Dice dice, Board board) {
         this.gameSession = gameSession;
@@ -52,7 +53,6 @@ public class GamePresenter {
 
         });
         boardView.getRollButton().setOnAction(e ->{
-
             gameSession.startGameLoop();
              Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(0.15), event -> {
                  Random random = new Random();
@@ -90,8 +90,6 @@ public class GamePresenter {
                     circle.setStrokeWidth(2); // Set the border width
                     circle.setStrokeType(StrokeType.INSIDE); // Set the stroke type to INSIDE;
                 }
-
-
 
                 //Clicking the possible position cell
                 circle.setOnMouseClicked(event ->{
@@ -153,6 +151,9 @@ public class GamePresenter {
                                 }
                             }
                         }
+
+                        updateView();
+
                         if (cells[0][8].getIsOccupiedBy() != null) {
                             gameSession.setGameOver(true);
                             gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
@@ -191,6 +192,68 @@ public class GamePresenter {
             }
 
         });
+    }
+
+    public void updateView(){
+        for (int i = 0; i < gameSession.getPlayers().size(); i++) {
+            String colour = gameSession.getPlayers().get(i).getColor().toString();
+            int totalPawn = 5;
+            if (colour.equalsIgnoreCase("red")){
+                for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Color.RED.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Color.RED.getStartY()){
+                        totalPawn--;
+                    }
+                }
+                boardView.setTotalPawnsArray(0,totalPawn);
+            } else if (colour.equalsIgnoreCase("green")) {
+                for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Color.GREEN.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Color.GREEN.getStartY()){
+                        totalPawn--;
+                    }
+                }
+                boardView.setTotalPawnsArray(1,totalPawn);
+            } else if (colour.equalsIgnoreCase("yellow")) {
+                for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Color.YELLOW.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Color.YELLOW.getStartY()){
+                        totalPawn--;
+                    }
+                }
+                boardView.setTotalPawnsArray(2,totalPawn);
+            } else {
+                for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Color.BLUE.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Color.BLUE.getStartY()){
+                        totalPawn--;
+                    }
+                }
+                boardView.setTotalPawnsArray(3,totalPawn);
+            }
+        }
+        boardView.getRedPawns().getChildren().clear();
+        boardView.getYellowPawn().getChildren().clear();
+        boardView.getGreenPawn().getChildren().clear();
+        boardView.getBluePawn().getChildren().clear();
+        boardView.initialisePawns();
+
+        boardView.add(boardView.getRedPawns(), be.kdg.Model.Color.RED.getStartX()-1, be.kdg.Model.Color.RED.getStartY());
+        boardView.setColumnSpan(boardView.getRedPawns(),(int)Constants.COLUMN_SPAN_PAWN);
+        boardView.setMargin(boardView.getRedPawns(), new Insets(Main.screenHeight*0.005, 0, Main.screenWidth*0.002, 0));
+        boardView.getRedPawns().setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
+
+        boardView.add(boardView.getGreenPawn(), be.kdg.Model.Color.GREEN.getStartX()-1, be.kdg.Model.Color.GREEN.getStartY());
+        boardView.setColumnSpan(boardView.getGreenPawn(), (int)Constants.COLUMN_SPAN_PAWN);
+        boardView.setMargin(boardView.getGreenPawn(), new Insets(Main.screenHeight*0.005, 0, Main.screenWidth*0.002, 0));
+        boardView.getGreenPawn().setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
+
+
+        boardView.add(boardView.getYellowPawn(), be.kdg.Model.Color.YELLOW.getStartX()-1, be.kdg.Model.Color.YELLOW.getStartY());
+        boardView.setColumnSpan(boardView.getYellowPawn(),(int) Constants.COLUMN_SPAN_PAWN);
+        boardView.setMargin(boardView.getYellowPawn(), new Insets(Main.screenHeight*0.005, 0, Main.screenWidth*0.002, 0));
+        boardView.getYellowPawn().setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
+
+        boardView.add(boardView.getBluePawn(), be.kdg.Model.Color.BLUE.getStartX()-1, be.kdg.Model.Color.BLUE.getStartY());
+        boardView.setColumnSpan(boardView.getBluePawn(), (int)Constants.COLUMN_SPAN_PAWN);
+        boardView.setMargin(boardView.getBluePawn(), new Insets(Main.screenHeight*0.005,0,Main.screenWidth*0.002,0));
+        boardView.getBluePawn().setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
     }
 
     BoardView getBoardView() {
