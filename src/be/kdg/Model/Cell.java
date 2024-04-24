@@ -5,6 +5,16 @@ public class Cell {
 
     private Pawn isOccupiedBy = null;
     private boolean isCell = false;
+
+    public boolean isBlocked() {
+        return isBlocked;
+    }
+
+    public void setBlocked(boolean blocked) {
+        isBlocked = blocked;
+    }
+
+    private boolean isBlocked = false;
     private boolean possiblePosition = false;
 
     public boolean isCell() {
