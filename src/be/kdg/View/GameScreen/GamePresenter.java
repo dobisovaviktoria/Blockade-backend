@@ -106,12 +106,14 @@ public class GamePresenter {
                         gameSession.getCurrentPlayer().getPawns().get(1).setPosition(x, y);
                         board.cells[y][x].setOccupied(true);
                         board.cells[y][x].setIsOccupiedBy(gameSession.getCurrentPlayer().getPawns().get(1));
+                        board.cells[y][x].setBlocked(false);
 
                         //back to their original colour
                         changeColourBack(Constants.CELL_COLOUR, x, y);
 
                         updateView();
 
+                        // handle gameOver
                         if (cells[0][8].getIsOccupiedBy() != null) {
                             gameSession.setGameOver(true);
                             gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());

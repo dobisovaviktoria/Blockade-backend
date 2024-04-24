@@ -65,8 +65,12 @@ public class Board {
         for (int i = 0; i < COLUMNS; i++) {
             cells[11][i].setCell(true);
         }
-        for (int i = 0; i< COLUMNS; i=i+4 )
-            cells[11][i].setBlocked(true);
+        cells[11][0].setBlocked(true);
+        cells[11][4].setBlocked(true);
+        cells[11][8].setBlocked(true);
+        cells[11][12].setBlocked(true);
+        cells[11][16].setBlocked(true);
+
         // row 12
         cells[12][0].setCell(true);
         cells[12][4].setCell(true);

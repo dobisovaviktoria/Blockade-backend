@@ -54,6 +54,9 @@ public class Cell {
 
     @Override
     public String toString() {
+        if (isBlocked()){
+            return "B";
+        }
         if (isOccupied) {
             return "X";
         }

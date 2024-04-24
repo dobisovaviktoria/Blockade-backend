@@ -38,19 +38,21 @@ public abstract class Participant {
             if (steps == 0) {
                 validCells.add(new Coordinate(column, row));
             } else {
-                if (row > 0 && !Objects.equals(direction, "down") && board.cells[row - 1][column].isCell()) {
-                    setValidCellToMoveTo(steps - 1, row - 1, column, "up", board, validCells);
+                if (!board.cells[row][column].isBlocked()){
+                    if (row > 0 && !Objects.equals(direction, "down") && board.cells[row - 1][column].isCell())  {
+                        setValidCellToMoveTo(steps - 1, row - 1, column, "up", board, validCells);
+                    }
+                    if (row < board.cells.length - 1 && !Objects.equals(direction, "up") && board.cells[row + 1][column].isCell()) {
+                        setValidCellToMoveTo(steps - 1, row + 1, column, "down", board, validCells);
+                    }
+                    if (column > 0 && !Objects.equals(direction, "left") && board.cells[row][column - 1].isCell()) {
+                        setValidCellToMoveTo(steps - 1, row, column - 1, "right", board, validCells);
+                    }
+                    if (column < board.cells[row].length - 1 && !Objects.equals(direction, "right") && board.cells[row][column + 1].isCell()) {
+                        setValidCellToMoveTo(steps - 1, row, column + 1, "left", board, validCells);
+                    }
                 }
-                if (row < board.cells.length - 1 && !Objects.equals(direction, "up") && board.cells[row + 1][column].isCell()) {
-                    setValidCellToMoveTo(steps - 1, row + 1, column, "down", board, validCells);
-                }
-                if (column > 0 && !Objects.equals(direction, "left") && board.cells[row][column - 1].isCell()) {
-                    setValidCellToMoveTo(steps - 1, row, column - 1, "right", board, validCells);
-                }
-                if (column < board.cells[row].length - 1 && !Objects.equals(direction, "right") && board.cells[row][column + 1].isCell()) {
-                    setValidCellToMoveTo(steps - 1, row, column + 1, "left", board, validCells);
-                }
-        }
+            }
 
     }
 
