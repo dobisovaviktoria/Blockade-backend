@@ -114,7 +114,7 @@ public class BoardView extends GridPane {
     }
 
     public void initialiseBoard() {
-        Color color = Color.rgb(156, 115, 54);
+        Color color = Constants.CELL_COLOUR;
 
         // Create cells and add them to the grid
         for (int row = 0; row < ROWS; row++) {
