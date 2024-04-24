@@ -115,13 +115,20 @@ public class BoardView extends GridPane {
 
     public void initialiseBoard() {
         Color color = Constants.CELL_COLOUR;
-
+        Color white = Color.rgb(255,255,255);
         // Create cells and add them to the grid
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLUMNS; col++) {
                 Circle cell = new Circle(CELL_SIZE);
-
-                if (row == 0 && col == 8) {
+                if (row == 1 && col == 8){
+                    cell.setFill(white);
+                } else if (((row == 3) || (row == 4) || (row == 5)) && (col == 8)) {
+                    cell.setFill(white );
+                } else if (((row == 7) & ((col == 6) || (col == 10)))) {
+                    cell.setFill(white);
+                } else if (((col == 0) || (col == 4) || (col == 8) || (col == 12) || (col == 16)) & (row == 11)) {
+                    cell.setFill(white);
+                } else if (row == 0 && col == 8) {
                     cell.setFill(color);
                 } else if (row == 1 || row == 3 || row == 11 || row == 13) {
                     cell.setFill(color);
