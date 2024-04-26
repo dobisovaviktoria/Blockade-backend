@@ -11,6 +11,6 @@ public class Timer {
 
     public long capture(){
         long captureTime = System.currentTimeMillis();
-        return  captureTime-startTime;
+        return  (captureTime - this.startTime) / 1000 ;
     }
 }

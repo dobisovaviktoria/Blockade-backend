@@ -29,6 +29,7 @@ public class GamePresenter {
     private Dice dice;
     private Board board;
     private GameSession gameSession;
+    private Timer gametimer;
     private boolean clickedTwice = false;
 
     public GamePresenter(BoardView view, GameSession gameSession, Dice dice, Board board) {
@@ -36,6 +37,8 @@ public class GamePresenter {
         this.dice = dice;
         this.board = board;
         this.boardView = view;
+        this.gametimer = new Timer();
+        gametimer.start();
         addEventHandlers();
     }
 
@@ -64,7 +67,9 @@ public class GamePresenter {
             }
 
             clickedTwice = true;
+
             gameSession.startGameLoop();
+            System.out.println("Time elapsed : " +  gametimer.capture() + "S");
             Timeline stopTimeline = getTimeline();
             stopTimeline.play();
 
@@ -115,6 +120,7 @@ public class GamePresenter {
 
                         // handle gameOver
                         if (cells[0][8].getIsOccupiedBy() != null) {
+                            gameSession.setDuration((int) gametimer.capture());
                             gameSession.setGameOver(true);
                             gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
                             for (Participant participant: gameSession.getPlayers()) {

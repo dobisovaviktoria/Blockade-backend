@@ -3,6 +3,7 @@ package be.kdg.Model;
 import java.util.*;
 
 public class GameSession {
+    private Timer timer;
     private int id;
     private boolean gameOver = false;
     public String winner;
