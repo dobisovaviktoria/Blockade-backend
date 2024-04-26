@@ -113,7 +113,7 @@ public class DBOperations {
             java.util.Date today = new java.util.Date();
             // Set parameters for query
             preparedStatement.setString(1, databasePlayer.getName());
-            preparedStatement.setInt(2, 20);
+            preparedStatement.setInt(2, gameSession.getDuration());
             preparedStatement.setTimestamp(3, new Timestamp(today.getTime()));
 
             //Execute the query
