@@ -2,8 +2,11 @@ package be.kdg.database;
 
 import be.kdg.Model.GameSession;
 import be.kdg.Model.Player;
+import javafx.scene.text.Text;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class DBOperations {
@@ -37,7 +40,7 @@ public class DBOperations {
                 preparedStatement.setInt(3, databasePlayer.getWins());
                 preparedStatement.setInt(4, databasePlayer.getLosses());
                 preparedStatement.setInt(5, gamesNumber);
-                preparedStatement.setFloat(6, (avgNumberOfMoves*(databasePlayer.getWins() + databasePlayer.getLosses()-1)+databasePlayer.getNumberOfMoves()) / (databasePlayer.getWins() + databasePlayer.getLosses()));
+                preparedStatement.setFloat(6, (avgNumberOfMoves * (databasePlayer.getWins() + databasePlayer.getLosses() - 1) + databasePlayer.getNumberOfMoves()) / (databasePlayer.getWins() + databasePlayer.getLosses()));
                 preparedStatement.setFloat(7, 10);
                 preparedStatement.setString(8, databasePlayer.getName());
                 preparedStatement.executeUpdate();
@@ -84,12 +87,11 @@ public class DBOperations {
                     return insertedPlayer;
                 }
             }
-                return null;
+            return null;
         } catch (SQLException e) {
             //            e.printStackTrace();
-                return null;
-            }
-        finally {
+            return null;
+        } finally {
             closeConnection(connection);
             closePrepareStatement(preparedStatement);
             closeResultSet(resultSet);
@@ -117,7 +119,7 @@ public class DBOperations {
             //Execute the query
             resultSet = preparedStatement.executeQuery();
 
-            if (resultSet.next()){
+            if (resultSet.next()) {
                 insertGamesession = new GameSession(gameSession.getId(), gameSession.getDuration(), gameSession.getWinner());
                 insertGamesession.setId(resultSet.getInt("game_id"));
                 gameSession.setId(resultSet.getInt("game_id"));
@@ -153,7 +155,7 @@ public class DBOperations {
             preparedStatement.setInt(2, gameSession.getId());
             preparedStatement.setFloat(3, 10);
             preparedStatement.setFloat(4, databasePlayer.getNumberOfMoves());
-            if (databasePlayer.getColor().toString().equals(gameSession.getWinner())){
+            if (databasePlayer.getColor().toString().equals(gameSession.getWinner())) {
                 preparedStatement.setString(5, "w");
             } else {
                 preparedStatement.setString(5, "l");
@@ -162,7 +164,7 @@ public class DBOperations {
             //Execute the query
             resultSet = preparedStatement.executeQuery();
 
-            if (resultSet.next()){
+            if (resultSet.next()) {
                 insertedPlayer = new Player(
                         databasePlayer.getName()
                 );
@@ -209,13 +211,13 @@ public class DBOperations {
         } catch (SQLException e) {
             //            e.printStackTrace();
             return null;
-        }
-        finally {
+        } finally {
             closeConnection(connection);
             closePrepareStatement(preparedStatement);
             closeResultSet(resultSet);
         }
     }
+
 
     private static void closeConnection(Connection conn) {
         try {

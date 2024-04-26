@@ -20,7 +20,7 @@ public class InstructionsPresenter {
 //        this.instructionsView = view;
 //        this.gameSession = gameSession;
 //        addEventHandlers();
-    }
+   // }
     public InstructionsPresenter(InstructionsView view, GameSession gameSession,BoardView boardView) {
         this.instructionsView = view;
         this.gameSession = gameSession;

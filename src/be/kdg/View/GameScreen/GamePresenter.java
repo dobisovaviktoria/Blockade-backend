@@ -47,7 +47,7 @@ public class GamePresenter {
         boardView.getRules().setOnAction(e -> {
             InstructionsView instructionsView= new InstructionsView();
             boardView.getScene().setRoot(instructionsView);
-            InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView,gameSession);
+            InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
             instructionsView.getScene().getWindow();
 
         });

@@ -1,7 +1,6 @@
 package be.kdg.View.LeaderboardScreen;
 
 import be.kdg.Main;
-import be.kdg.View.Constants;
 import be.kdg.database.DBConnection;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -20,6 +19,7 @@ import java.sql.SQLException;
 public class LeaderboardView extends BorderPane {
     Button goBackButton;
     Button showGraphButton;
+    Button showPlayerHistoryButton;
     GridPane leaderboardGrid;
     Font font = Font.font("Arial", FontWeight.BOLD, 20);
     Font font2 = Font.font("Arial", 14);
@@ -49,6 +49,11 @@ public class LeaderboardView extends BorderPane {
         showGraphButton.setStyle(buttonStyle);
         showGraphButton.setOnMouseEntered(e -> showGraphButton.setEffect(new DropShadow()));
         showGraphButton.setOnMouseExited(e -> showGraphButton.setEffect(null));
+
+        showPlayerHistoryButton = new Button("Show Player History");
+        showPlayerHistoryButton.setStyle(buttonStyle);
+        showPlayerHistoryButton.setOnMouseEntered(e -> showPlayerHistoryButton.setEffect(new DropShadow()));
+        showPlayerHistoryButton.setOnMouseExited(e -> showPlayerHistoryButton.setEffect(null));
 
         leaderboardGrid = new GridPane();
         leaderboardGrid.setAlignment(Pos.CENTER);

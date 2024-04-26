@@ -2,6 +2,9 @@ package be.kdg;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+
+import be.kdg.View.PlayerHistoryScreen.PlayerHistoryPresenter;
+import be.kdg.View.PlayerHistoryScreen.PlayerHistoryView;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import be.kdg.Model.GameSession;
@@ -40,10 +43,10 @@ public class Main extends Application {
 
 
 
-        StartScreenView startScreenView = new StartScreenView();
-        Scene scene = new Scene (startScreenView);
-        primaryStage.setScene(scene);
-        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
+//        StartScreenView startScreenView = new StartScreenView();
+//        Scene scene = new Scene (startScreenView);
+//        primaryStage.setScene(scene);
+//        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
 
         ///////Tester///////
 
@@ -52,7 +55,11 @@ public class Main extends Application {
 //        primaryStage.setScene(scene);
 //        InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
 
-
+///       Player History tester
+        PlayerHistoryView playerHistoryView = new PlayerHistoryView();
+        Scene scene = new Scene(playerHistoryView);
+        PlayerHistoryPresenter playerHistoryPresenter = new PlayerHistoryPresenter(playerHistoryView);
+        primaryStage.setScene(scene);
         primaryStage.setResizable(true);
 
         primaryStage.setTitle("Blockade");
