@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static be.kdg.database.DBConnection.fetchDataFromDatabase;
+
 
 public class PlayerHistoryPresenter {
 
@@ -23,7 +23,12 @@ public class PlayerHistoryPresenter {
         this.playerHistoryView = playerHistoryView;
         this.playerHistories = FXCollections.observableArrayList();
         loadHistory();
+        addEventHandlers();
     }
+
+    private void addEventHandlers() {
+    }
+
 
     private void loadHistory() {
         try {
@@ -36,6 +41,10 @@ public class PlayerHistoryPresenter {
             e.printStackTrace();  // Or handle this more gracefully
         }
     }
+
+
+    
+
 
     public List<String[]> fetchPlayerHistory() throws SQLException {
         String query = "SELECT g.game_id AS \"Game_Title\", " +

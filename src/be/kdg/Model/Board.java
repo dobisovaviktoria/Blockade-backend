@@ -9,7 +9,7 @@ public class Board {
     public static Cell[][] cells = new Cell[ROWS][COLUMNS];
     private int activePawn;
     private int duration;
-    private ArrayList<Blockade> blockades;
+
 
     private void initialize() { // hardcoded until JavaFX
         for (int i = 0; i < ROWS; i++) {
@@ -23,15 +23,23 @@ public class Board {
         for (int i = 0; i < COLUMNS; i++) {
             cells[1][i].setCell(true);
         }
+        cells[1][8].setBlocked(true);
+        // 2nd row
         cells[2][0].setCell(true);
         cells[2][16].setCell(true);
+        // 3rd row
         for (int i = 0; i < COLUMNS; i++) {
             cells[3][i].setCell(true);
         }
+        cells[3][8].setBlocked(true);
+        // 4th row
+        cells[4][8].setBlocked(true);
         cells[4][8].setCell(true);
+        // 5th row
         for (int i = 6; i < 11; i++) {
             cells[5][i].setCell(true);
         }
+        cells[5][8].setBlocked(true);
         // row 6
         cells[6][6].setCell(true);
         cells[6][10].setCell(true);
@@ -39,6 +47,8 @@ public class Board {
         for (int i = 4; i < 13; i++) {
             cells[7][i].setCell(true);
         }
+        cells[7][6].setBlocked(true);
+        cells[7][10].setBlocked(true);
         // row 8
         cells[8][4].setCell(true);
         cells[8][12].setCell(true);
@@ -55,6 +65,12 @@ public class Board {
         for (int i = 0; i < COLUMNS; i++) {
             cells[11][i].setCell(true);
         }
+        cells[11][0].setBlocked(true);
+        cells[11][4].setBlocked(true);
+        cells[11][8].setBlocked(true);
+        cells[11][12].setBlocked(true);
+        cells[11][16].setBlocked(true);
+
         // row 12
         cells[12][0].setCell(true);
         cells[12][4].setCell(true);
@@ -67,11 +83,8 @@ public class Board {
         }
         // row 14
         cells[14][2].setCell(true);
-
         cells[14][6].setCell(true);
-
         cells[14][10].setCell(true);
-
         cells[14][14].setCell(true);
     }
 
@@ -103,19 +116,6 @@ public class Board {
 
     public void setDuration(int duration) {
         this.duration = duration;
-    }
-
-    public ArrayList<Blockade> getBlockades() {
-        return blockades;
-    }
-
-    public void setBlockades(ArrayList<Blockade> blockades) {
-        this.blockades = blockades;
-    }
-
-    public void placeBarrier(Blockade blockade) {
-        blockades.add(blockade);
-        // Add barrier/white pieces to the collection
     }
 
     // Other methods for managing barriers

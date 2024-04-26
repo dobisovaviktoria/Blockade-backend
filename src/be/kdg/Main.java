@@ -7,16 +7,8 @@ import be.kdg.View.PlayerHistoryScreen.PlayerHistoryPresenter;
 import be.kdg.View.PlayerHistoryScreen.PlayerHistoryView;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
-import be.kdg.Model.GameSession;
-import be.kdg.View.Constants;
-import be.kdg.View.GameScreen.BoardView;
-import be.kdg.View.GameScreen.GamePresenter;
-import be.kdg.View.InstructionsScreen.InstructionsPresenter;
-import be.kdg.View.InstructionsScreen.InstructionsView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
-import be.kdg.View.WinnerScreen.WinnerScreenPresenter;
-import be.kdg.View.WinnerScreen.WinnerScreenView;
 import be.kdg.database.DBConnection;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -42,25 +34,19 @@ public class Main extends Application {
         Connection connection = dbConnection.getConnection();
 
 
-
-//        StartScreenView startScreenView = new StartScreenView();
-//        Scene scene = new Scene (startScreenView);
-//        primaryStage.setScene(scene);
-//        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
-
-        ///////Tester///////
-
-//        InstructionsView instructionsView = new InstructionsView();
-//        Scene scene = new Scene(instructionsView);
-//        primaryStage.setScene(scene);
-//        InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView);
-
-///       Player History tester
-        PlayerHistoryView playerHistoryView = new PlayerHistoryView();
-        Scene scene = new Scene(playerHistoryView);
-        PlayerHistoryPresenter playerHistoryPresenter = new PlayerHistoryPresenter(playerHistoryView);
+        StartScreenView startScreenView = new StartScreenView();
+        Scene scene = new Scene (startScreenView);
         primaryStage.setScene(scene);
-        primaryStage.setResizable(true);
+        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
+
+
+
+/////       Player History tester
+//        PlayerHistoryView playerHistoryView = new PlayerHistoryView();
+//        Scene scene = new Scene(playerHistoryView);
+//        PlayerHistoryPresenter playerHistoryPresenter = new PlayerHistoryPresenter(playerHistoryView);
+//        primaryStage.setScene(scene);
+//        primaryStage.setResizable(true);
 
         primaryStage.setTitle("Blockade");
         primaryStage.setHeight(screenHeight);

@@ -18,9 +18,9 @@ public class WinnerScreenView extends BorderPane {
     private Button exitButton;
     private Button playAgainButton;
     private  Button leaderboardButtton;
-    private Text congratsMsg;
-    private  Text msg;
-
+    private Text duration;
+    private Text winnerText;
+    private Text durationText;
     private Text winnerName;
 
 
@@ -28,11 +28,12 @@ public class WinnerScreenView extends BorderPane {
     public Button getPlayAgainButton() {return playAgainButton;}
     public Button getLeaderboardButtton() {return leaderboardButtton;}
     public Text getWinnerName() {return winnerName;}
+    public Text getDuration(){return duration;}
     private static final String buttonStyle = """
                 -fx-background-color: #170711;
                 -fx-text-fill: white;
-                -fx-font-size: 14px;
-                -fx-padding: 8px 10px;
+                -fx-font-size: 18px;
+                -fx-padding: 10px 12px;
                 -fx-border-radius: 20px;
                 -fx-background-radius: 20px;
             """;
@@ -47,25 +48,28 @@ public class WinnerScreenView extends BorderPane {
         exitButton = new Button("Exit");
         playAgainButton = new Button("Play again");
         leaderboardButtton = new Button("LeaderBoard");
-        congratsMsg = new Text("Congratulations!!!");
-
         winnerName = new Text("WinnerName");
+        duration = new Text("Duration");
+        winnerText = new Text("Winner: ");
+        durationText = new Text("Playtime: ");
 
         //need to get the name from the game;
         }
 
     private void layoutNodes() {
-        //congratsMsg
-      setTop(congratsMsg);
-      setAlignment(congratsMsg, Pos.TOP_CENTER);
-        congratsMsg.setFont(Font.font("Calibri", FontWeight.BOLD, 50)); // Set font and weight
-        congratsMsg.setFill(javafx.scene.paint.Color.rgb(27, 7, 17)); // Set text color
-        setMargin(congratsMsg, new Insets(Main.screenWidth*0.035));
-
-        //Winner
-        setCenter(winnerName);
-        winnerName.setFont(Font.font("Comic Sans MS",FontWeight.BOLD,Main.screenWidth*0.04));
+        HBox gameDuration = new HBox(1);
+        winnerText.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, Main.screenWidth*0.025));
+        durationText.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, Main.screenWidth*0.025));
+        winnerName.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, Main.screenWidth*0.025));;
         setMargin(winnerName, new Insets(Main.screenWidth*0.035));
+        duration.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, Main.screenWidth*0.025));
+        setMargin(duration, new Insets(Main.screenWidth*0.035));
+        gameDuration.getChildren().addAll(winnerText, winnerName);
+        Text spacing = new Text(" ".repeat((int) (Main.screenWidth*0.05)));
+        gameDuration.getChildren().add(spacing);
+        gameDuration.getChildren().addAll(durationText, duration);
+        setTop(gameDuration);
+        setMargin(gameDuration, new Insets(Main.screenWidth*0.05));
 
         HBox hBox = new HBox();
         hBox.getChildren().addAll(leaderboardButtton,playAgainButton,exitButton);
@@ -74,7 +78,7 @@ public class WinnerScreenView extends BorderPane {
         leaderboardButtton.setStyle(buttonStyle);
         playAgainButton.setStyle(buttonStyle);
         exitButton.setStyle(buttonStyle);
-        hBox.setSpacing(Main.screenWidth*0.05);
+        hBox.setSpacing(Main.screenWidth*0.25);
         setMargin(hBox,new Insets(Main.screenWidth*0.035));
 
         //Glow

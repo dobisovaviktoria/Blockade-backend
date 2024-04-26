@@ -1,11 +1,62 @@
 package be.kdg.Model;
 
-public class Pawn extends Piece {
-    private Color color;
+public class Pawn {
     private int x;
     private int y;
+    private Color color;
+    private boolean selected;
 
     public Pawn(Color color, int positionX, int positionY) {
-        super(color, positionX, positionY);
+        this.color = color;
+        this.x = positionX;
+        this.y = positionY;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public void setY(int y) {
+        this.y = y;
+    }
+
+    public Color getColor() {
+        return color;
+    }
+
+    public void setColor(Color color) {
+        this.color = color;
+    }
+
+    public boolean isSelected() {
+        return selected;
+    }
+
+    public void setSelected(boolean selected) {
+        this.selected = selected;
+    }
+
+    @Override
+    public String toString() {
+        return  "{ x=" + x +
+                ", y=" + y +
+                ", color=" + color + " }"
+                ;
+    }
+
+    public void setPosition(int column, int row) {
+        this.x = column;
+        this.y = row;
+    }
+
+    protected void move(int newX, int newY) {
     }
 }

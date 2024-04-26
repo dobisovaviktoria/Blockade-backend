@@ -3,7 +3,6 @@ package be.kdg.View.GameScreen;
 import be.kdg.Main;
 import be.kdg.View.Constants;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -27,6 +26,7 @@ public class BoardView extends GridPane {
     private VBox bluePawn;
     private List<String> pawnColours;
     private List<VBox> pawns;
+    private int[] totalPawnsArray = {5, 5, 5, 5};
 
     private static final String buttonStyle = """
                 -fx-background-color: #170711;
@@ -47,7 +47,7 @@ public class BoardView extends GridPane {
     }
 
 
-    private void layoutNodes() {
+    public void layoutNodes() {
         initialisePawns();
         setPadding(new Insets(Main.screenHeight*0.03,  Main.screenWidth*0.02,Main.screenHeight*0.03, Main.screenWidth*0.04));
 
@@ -70,7 +70,7 @@ public class BoardView extends GridPane {
         add(redPawns, be.kdg.Model.Color.RED.getStartX()-1, be.kdg.Model.Color.RED.getStartY());
         setColumnSpan(redPawns,(int)Constants.COLUMN_SPAN_PAWN);
         setMargin(redPawns, new Insets(Main.screenHeight*0.005, 0, Main.screenWidth*0.002, 0));
-       redPawns.setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
+        redPawns.setStyle("-fx-border-color: #9C7336; -fx-border-width: 1px;");
 
         add(greenPawn, be.kdg.Model.Color.GREEN.getStartX()-1, be.kdg.Model.Color.GREEN.getStartY());
         setColumnSpan(greenPawn, (int)Constants.COLUMN_SPAN_PAWN);
@@ -114,14 +114,21 @@ public class BoardView extends GridPane {
     }
 
     public void initialiseBoard() {
-        Color color = Color.rgb(156, 115, 54);
-
+        Color color = Constants.CELL_COLOUR;
+        Color white = Color.rgb(255,255,255);
         // Create cells and add them to the grid
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLUMNS; col++) {
                 Circle cell = new Circle(CELL_SIZE);
-
-                if (row == 0 && col == 8) {
+                if (row == 1 && col == 8){
+                    cell.setFill(white);
+                } else if (((row == 3) || (row == 4) || (row == 5)) && (col == 8)) {
+                    cell.setFill(white );
+                } else if (((row == 7) & ((col == 6) || (col == 10)))) {
+                    cell.setFill(white);
+                } else if (((col == 0) || (col == 4) || (col == 8) || (col == 12) || (col == 16)) & (row == 11)) {
+                    cell.setFill(white);
+                } else if (row == 0 && col == 8) {
                     cell.setFill(color);
                 } else if (row == 1 || row == 3 || row == 11 || row == 13) {
                     cell.setFill(color);
@@ -163,7 +170,7 @@ public class BoardView extends GridPane {
 
             int rowCount = 2;
             int pawnsPerRow = 3;
-            int totalPawns = 5;
+            int totalPawns = totalPawnsArray[i];
 
             for (int k = 0; k < rowCount; k++) {
                 HBox rowNumber = new HBox(1);
@@ -204,4 +211,39 @@ public class BoardView extends GridPane {
         return CELL_SIZE;
     }
 
+    public void setTotalPawnsArray(int where, int what) {
+        this.totalPawnsArray[where] = what;
+    }
+
+    public VBox getRedPawns() {
+        return redPawns;
+    }
+
+    public void setRedPawns(VBox redPawns) {
+        this.redPawns = redPawns;
+    }
+
+    public VBox getGreenPawn() {
+        return greenPawn;
+    }
+
+    public void setGreenPawn(VBox greenPawn) {
+        this.greenPawn = greenPawn;
+    }
+
+    public VBox getYellowPawn() {
+        return yellowPawn;
+    }
+
+    public void setYellowPawn(VBox yellowPawn) {
+        this.yellowPawn = yellowPawn;
+    }
+
+    public VBox getBluePawn() {
+        return bluePawn;
+    }
+
+    public void setBluePawn(VBox bluePawn) {
+        this.bluePawn = bluePawn;
+    }
 }
