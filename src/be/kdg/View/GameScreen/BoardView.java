@@ -1,6 +1,7 @@
 package be.kdg.View.GameScreen;
 
 import be.kdg.Main;
+import be.kdg.Model.Board;
 import be.kdg.View.Constants;
 import javafx.geometry.Insets;
 import javafx.scene.image.Image;
@@ -28,6 +29,7 @@ public class BoardView extends GridPane {
     private List<VBox> pawns;
     private int[] totalPawnsArray = {5, 5, 5, 5};
 
+    private Board board;
     private static final String buttonStyle = """
                 -fx-background-color: #170711;
                 -fx-text-fill: white;
@@ -40,7 +42,8 @@ public class BoardView extends GridPane {
     private static final int COLUMNS = 17;
     private static final double CELL_SIZE = Constants.CELL_SIZE;// Adjust cell size as needed
 
-    public BoardView() {
+    public BoardView(Board board){
+        this.board = board;
         initialiseNodes();
         initialiseBoard();
         layoutNodes();
@@ -120,32 +123,9 @@ public class BoardView extends GridPane {
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLUMNS; col++) {
                 Circle cell = new Circle(CELL_SIZE);
-                if (row == 1 && col == 8){
+                if (board.getCells()[row][col].isCell()){
                     cell.setFill(white);
-                } else if (((row == 3) || (row == 4) || (row == 5)) && (col == 8)) {
-                    cell.setFill(white );
-                } else if (((row == 7) & ((col == 6) || (col == 10)))) {
-                    cell.setFill(white);
-                } else if (((col == 0) || (col == 4) || (col == 8) || (col == 12) || (col == 16)) & (row == 11)) {
-                    cell.setFill(white);
-                } else if (row == 0 && col == 8) {
-                    cell.setFill(color);
-                } else if (row == 1 || row == 3 || row == 11 || row == 13) {
-                    cell.setFill(color);
-                } else if ((row == 2 && (col == 0 || col == 16)) || (row == 4 && col == 8)) {
-                    cell.setFill(color);
-                } else if ((row == 5 && col >= 6 && col <= 10) || (row == 7 && col >= 4 && col <= 12)) {
-                    cell.setFill(color);
-                } else if ((row == 6 && col == 6) || (row == 6 && col == 10)) {
-                    cell.setFill(color);
-                } else if ((row == 8 && (col == 4 || col == 12)) || (row == 9 && col >= 2 && col <= 14)) {
-                    cell.setFill(color);
-                } else if ((row == 10 && (col == 2 || col == 6 || col == 10 || col == 14))
-                        || (row == 12 && (col == 0 || col == 4 || col == 8 || col == 12 || col == 16))
-                        || (row == 14 && (col == 2 || col == 6 || col == 10 || col == 14))) {
-                    cell.setFill(color);
-                }
-                else {
+                } else{
                     cell.setFill(Color.TRANSPARENT);
                 }
                 add(cell, col, row);

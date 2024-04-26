@@ -87,12 +87,13 @@ public class LoginScreenPresenter {
 
         loginScreenView.getStartButton().setOnAction(actionEvent -> {
             if (!participants.isEmpty()){
-                BoardView boardView = new BoardView();
+
+                Board board = new Board();
+                BoardView boardView = new BoardView(board);
                 loginScreenView.getScene().setRoot(boardView);
 
                 GameSession gameSession = new GameSession(participants);
                 Dice dice = new Dice();
-                Board board = new Board();
 
                 GamePresenter gamePresenter = new GamePresenter(boardView,gameSession, dice, board);
                 boardView.getScene().getWindow();

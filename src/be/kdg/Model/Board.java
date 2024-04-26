@@ -4,11 +4,10 @@ import java.util.ArrayList;
 
 public class Board {
     static final int COLUMNS = 17;
-    static final int ROWS = 16; // TODO: refactor the rest of the code to use this
+    static final int ROWS = 16;
 
     public static Cell[][] cells = new Cell[ROWS][COLUMNS];
     private int activePawn;
-    private int duration;
 
 
     private void initialize() { // hardcoded until JavaFX
@@ -89,7 +88,6 @@ public class Board {
     }
 
     public Board() {
-        //blockades = new ArrayList<>();
         initialize();
     }
 
@@ -108,14 +106,6 @@ public class Board {
 
     public void setActivePawn(int activePawn) {
         this.activePawn = activePawn;
-    }
-
-    public int getDuration() {
-        return duration;
-    }
-
-    public void setDuration(int duration) {
-        this.duration = duration;
     }
 
     // Other methods for managing barriers

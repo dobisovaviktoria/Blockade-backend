@@ -52,22 +52,5 @@ public class Cell {
         this.isOccupiedBy = isOccupiedBy;
     }
 
-    @Override
-    public String toString() {
-        if (isBlocked()){
-            return "B";
-        }
-        if (isOccupied) {
-            return "X";
-        }
-        if (possiblePosition) {
-            return "[]";
-        } else {
-            if (isCell) {
-                return "0";
-            } else {
-                return " ";
-            }
-        }
-    }
+
 }
