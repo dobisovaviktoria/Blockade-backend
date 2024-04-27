@@ -26,7 +26,7 @@ public class LeaderboardPresenter {
             List<DBConnection.Player> playerList = DBConnection.fetchDataFromDatabase();
             players.clear(); // Clear existing players before adding new ones
             for (DBConnection.Player player : playerList) {
-                players.add(new PlayerViewModel(player.getName(), player.getRank()));
+                players.add(new PlayerViewModel(player.getName(), player.getId()));
             }
         } catch (SQLException e) {
             // Handle DB exceptions

@@ -1,5 +1,6 @@
 package be.kdg.View.LoginScreen;
 
+import be.kdg.Main;
 import be.kdg.View.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -74,30 +75,35 @@ public class LoginScreenView extends GridPane {
         add(goBackButton,0,0);
         setColumnSpan(goBackButton, 3);
         goBackButton.setStyle(buttonStyle);
+
         // Player 1
         ImageView player1Profile = new ImageView(new Image("/img/player1.jpg"));
         player1Profile.setFitWidth(Constants.PLAYER_PROFILE_WIDTH);
         player1Profile.setFitHeight(Constants.PLAYER_PROFILE_HEIGHT);
         VBox vBox1 = new VBox(player1Profile, name1, toggleAI1);
         vBox1.setSpacing(Constants.V_BOX_SPACING_PROFILES);
+
         // Player 2
         ImageView player2Profile = new ImageView(new Image("/img/player2.jpg"));
         player2Profile.setFitWidth(Constants.PLAYER_PROFILE_WIDTH);
         player2Profile.setFitHeight(Constants.PLAYER_PROFILE_HEIGHT);
         VBox vBox2 = new VBox(player2Profile, name2, toggleAI2);
         vBox2.setSpacing(Constants.V_BOX_SPACING_PROFILES);
+
         // Player 3
         ImageView player3Profile = new ImageView(new Image("/img/player3.jpg"));
         player3Profile.setFitWidth(Constants.PLAYER_PROFILE_WIDTH);
         player3Profile.setFitHeight(Constants.PLAYER_PROFILE_HEIGHT);
         VBox vBox3 = new VBox(player3Profile, name3, toggleAI3);
         vBox3.setSpacing(Constants.V_BOX_SPACING_PROFILES);
+
         // Player 4
         ImageView player4Profile = new ImageView(new Image("/img/player4.jpg"));
         player4Profile.setFitWidth(Constants.PLAYER_PROFILE_WIDTH);
         player4Profile.setFitHeight(Constants.PLAYER_PROFILE_HEIGHT);
         VBox vBox4 = new VBox(player4Profile, name4, toggleAI4);
         vBox4.setSpacing(Constants.V_BOX_SPACING_PROFILES);
+
         // Add player VBox containers to the GridPane
         add(vBox1, 1, 2);
         add(vBox2,5,2);
@@ -106,9 +112,16 @@ public class LoginScreenView extends GridPane {
         add(startButton, 7, 0);
         startButton.setStyle(buttonStyle);
         setColumnSpan(startButton, 2);
-       // setAlignment(Pos.CENTER);
+
+        // setAlignment(Pos.CENTER);
         setHgap(Constants.H_GAP_LOGIN_SCREEN);
         setVgap(Constants.V_GAP_LOGIN_SCREEN);
+
+        //setting the background
+        setBackground(new Background(new BackgroundImage(new Image("/img/BG.png"),
+                BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER, new BackgroundSize(Main.screenWidth,Main.screenHeight, false, false,
+                false, false))));
 
 
         Glow glow = new Glow();

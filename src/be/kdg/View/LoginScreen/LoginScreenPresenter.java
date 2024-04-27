@@ -91,6 +91,7 @@ public class LoginScreenPresenter {
                 loginScreenView.getScene().setRoot(boardView);
 
                 GameSession gameSession = new GameSession(participants);
+                gameSession.setId(DBOperations.retrieveLastGameId()+1);
                 Dice dice = new Dice();
                 Board board = new Board();
 

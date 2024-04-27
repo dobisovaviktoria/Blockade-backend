@@ -3,7 +3,6 @@ package be.kdg.View.WinnerScreen;
 import be.kdg.Main;
 import be.kdg.Model.GameSession;
 import be.kdg.Model.Player;
-import be.kdg.View.Constants;
 import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
 import be.kdg.View.LeaderboardScreen.LeaderboardView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
@@ -11,7 +10,6 @@ import be.kdg.View.StarterScreen.StartScreenView;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.layout.HBox;
@@ -19,7 +17,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-
 import java.sql.SQLException;
 
 public class WinnerScreenPresenter {
