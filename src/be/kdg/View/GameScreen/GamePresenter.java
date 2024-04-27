@@ -85,16 +85,6 @@ public class GamePresenter {
                         if (board.cells[y][x].getIsOccupiedBy() != null) {
                             gameSession.getCurrentPlayer().kickoutPlayer(board.cells[y][x].getIsOccupiedBy());
                         }
-                        if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("red")) {
-                            pawn.setFill(Color.RED);
-                        } else if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("blue")) {
-                            pawn.setFill(Color.BLUE);
-                        } else if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("yellow")) {
-                            pawn.setFill(Color.YELLOW);
-                        } else {
-                            pawn.setFill(Color.GREEN);
-                        }
-
                         if (gameSession.getCurrentPlayer().getPawns().get(1).getY() != be.kdg.Model.Color.BLUE.getStartX()) {
                             Circle startingPosition = new Circle(boardView.getCellSize());
                             boardView.add(startingPosition, gameSession.getCurrentPlayer().getPawns().get(1).getX(), gameSession.getCurrentPlayer().getPawns().get(1).getY());
@@ -171,6 +161,7 @@ public class GamePresenter {
     }
 
     public void updateView(){
+        boardView.updateBoard();
         for (int i = 0; i < gameSession.getPlayers().size(); i++) {
             String colour = gameSession.getPlayers().get(i).getColor().toString();
             int totalPawn = 5;

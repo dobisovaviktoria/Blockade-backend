@@ -123,14 +123,49 @@ public class BoardView extends GridPane {
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLUMNS; col++) {
                 Circle cell = new Circle(CELL_SIZE);
-                if (board.getCells()[row][col].isCell()){
+                if (board.getCells()[row][col].isBlocked()){
                     cell.setFill(white);
+                } else if (board.getCells()[row][col].isCell()) {
+                    cell.setFill(color);
                 } else{
                     cell.setFill(Color.TRANSPARENT);
                 }
                 add(cell, col, row);
             }
         }
+    }
+    public void updateBoard(){
+        getChildren().removeIf(node -> node instanceof Circle);
+        Color color = Constants.CELL_COLOUR;
+        Color white = Color.rgb(255,255,255);
+        Color red = Color.rgb(255, 0, 0);
+        Color green = Color.rgb(0,255,0);
+        Color yellow = Color.rgb(255,255,0);
+        Color blue = Color.rgb(0,0,255);
+        // Create cells and add them to the grid
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLUMNS; col++) {
+                Circle cell = new Circle(CELL_SIZE);
+                if (board.getCells()[row][col].getIsOccupiedBy() != null){
+                    if (board.getCells()[row][col].getIsOccupiedBy().getColor() == be.kdg.Model.Color.RED){
+                        cell.setFill(red);
+                    }
+                }
+                else {
+                    if (board.getCells()[row][col].isBlocked()){
+                        cell.setFill(white);
+                    } else if (board.getCells()[row][col].isCell()) {
+                        cell.setFill(color);
+                    } else{
+                        cell.setFill(Color.TRANSPARENT);
+                    }
+                }
+                add(cell, col, row);
+            }
+        }
+    }
+    public void updatePawns(){
+
     }
 
     public void initialisePawns() {
