@@ -59,6 +59,8 @@ public class GamePresenter {
 
         });
         boardView.getRollButton().setOnAction(e ->{
+            Timer oneMoveTimer = new Timer();
+            oneMoveTimer.start();
             if (clickedTwice){
                 for (int i = 0; i < gameSession.getValidCells().size(); i++) {
                     int x = gameSession.getValidCells().get(i).getX();
@@ -86,6 +88,7 @@ public class GamePresenter {
                 //Clicking the possible position cell
                 circle.setOnMouseClicked(event ->{
                     clickedTwice = false;
+
                     if (!gameSession.isGameOver()) {
                         Circle pawn = new Circle(boardView.getCellSize());
                         boardView.add(pawn, x, y);
@@ -119,7 +122,7 @@ public class GamePresenter {
                         changeColourBack(Constants.CELL_COLOUR, x, y);
 
                         updateView();
-                        DBOperations.insertMove(gameSession.getCurrentPlayer(), gameSession);
+                        DBOperations.insertMove(gameSession.getCurrentPlayer(), gameSession, oneMoveTimer.capture());
 
                         // handle gameOver
                         gameOver();

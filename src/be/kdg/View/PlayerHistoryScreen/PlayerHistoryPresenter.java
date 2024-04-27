@@ -45,12 +45,12 @@ public class PlayerHistoryPresenter {
         String query = "SELECT g.game_id AS \"Game_Title\", " +
                 "CAST(g.date_and_time AS time) AS \"Start_Time\", " +
                 "(g.date_and_time + (g.duration * interval '1 second'))::time AS \"End_time\", " +
-                "(g.duration / 60.0) AS \"Total_play_time\", " +
+                "(g.duration) AS \"Total_play_time\", " +
                 "sum(player_id) AS \"Total_moves\", " +
                 "avg(move_duration) AS \"avg_duration_per_move\" " +
                 "FROM game g " +
                 "JOIN moves s ON g.game_id = s.game_id " +
-                "GROUP BY g.game_id, CAST(g.date_and_time AS time), (g.date_and_time + (g.duration * interval '1 second'))::time, (g.duration / 60.0) "+
+                "GROUP BY g.game_id, CAST(g.date_and_time AS time), (g.date_and_time + (g.duration * interval '1 second'))::time, (g.duration) "+
                 "ORDER BY g.game_id;";
         List<String[]> historyData = new ArrayList<>();
         try (Connection connection = DBConnection.getConnection();

@@ -3,13 +3,13 @@ package be.kdg.Model;
 public class Timer {
 
     public Timer(){}
-    private long startTime;
-    public long start(){
+    private double startTime;
+    public double start(){
         startTime = System.currentTimeMillis();
         return startTime;
     }
 
-    public long capture(){
+    public double capture(){
         long captureTime = System.currentTimeMillis();
         return  (captureTime - this.startTime) / 1000 ;
     }

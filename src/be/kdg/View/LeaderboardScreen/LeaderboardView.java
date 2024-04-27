@@ -101,17 +101,17 @@ public class LeaderboardView extends BorderPane {
                 int numberOfLosses = resultSet.getInt("number_of_losses");
                 float percentageOfGamesWon = ((float)numberOfWins/(numberOfWins+numberOfLosses))*100;
                 // Create a DecimalFormat object with one decimal place pattern
-                DecimalFormat df = new DecimalFormat("#.#");
+                DecimalFormat df = new DecimalFormat("#.##");
 
-                int avg_nr_of_moves_per_won_game = resultSet.getInt("avg_moves_per_game");
-                int avg_duration_per_move = resultSet.getInt("avg_move_duration");
+                String avg_nr_of_moves_per_won_game = df.format(resultSet.getDouble("avg_moves_per_game"));
+                String avg_duration_per_move = df.format(resultSet.getDouble("avg_move_duration"));
 
                 Text rankText = new Text(String.valueOf(rank));
                 Text playerNameText = new Text(playerName);
                 Text winsText = new Text(String.valueOf(numberOfWins));
                 Text percentageText = new Text( df.format(percentageOfGamesWon)+ "%");
-                Text movesText = new Text(String.valueOf(avg_nr_of_moves_per_won_game));
-                Text durationText = new Text(String.valueOf(avg_duration_per_move));
+                Text movesText = new Text(avg_nr_of_moves_per_won_game);
+                Text durationText = new Text(avg_duration_per_move);
 
                 playerNameText.setFont(font2);
                 winsText.setFont(font2);

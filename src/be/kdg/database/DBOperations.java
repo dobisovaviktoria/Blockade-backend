@@ -2,6 +2,8 @@ package be.kdg.database;
 
 import be.kdg.Model.GameSession;
 import be.kdg.Model.Player;
+import be.kdg.Model.Timer;
+
 import java.sql.*;
 
 public class DBOperations {
@@ -117,7 +119,7 @@ public class DBOperations {
         }
     }
 
-    public static Player insertMove(Player databasePlayer, GameSession gameSession) {
+    public static Player insertMove(Player databasePlayer, GameSession gameSession, double duration) {
         Connection connection = null;
         ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
@@ -132,7 +134,7 @@ public class DBOperations {
             // Set parameters for query
             preparedStatement.setInt(1, databasePlayer.getId());
             preparedStatement.setInt(2, gameSession.getId());
-            preparedStatement.setFloat(3, 10);
+            preparedStatement.setDouble(3, duration);
 
             //Execute the query
             resultSet = preparedStatement.executeQuery();
@@ -200,12 +202,40 @@ public class DBOperations {
             // Create connection and execute query
             connection = DBConnection.getConnection();
 
-            String queryPlayer = "SELECT game_id FROM game ORDER BY game_id DESC FETCH FIRST ROW ONLY ";
+            String queryPlayer = "SELECT game_id FROM moves ORDER BY game_id DESC FETCH FIRST ROW ONLY ";
             preparedStatement = connection.prepareStatement(queryPlayer);
             resultSet = preparedStatement.executeQuery();
 
             if (resultSet.next()) {
                 return resultSet.getInt("game_id");
+            }
+            return 0;
+        } catch (SQLException e) {
+            //            e.printStackTrace();
+            return 0;
+        } finally {
+            closeConnection(connection);
+            closePrepareStatement(preparedStatement);
+            closeResultSet(resultSet);
+        }
+    }
+
+    public static double retrieveAverageDuration(GameSession gameSession, Player player) {
+        Connection connection = null;
+        ResultSet resultSet = null;
+        PreparedStatement preparedStatement = null;
+        try {
+            // Create connection and execute query
+            connection = DBConnection.getConnection();
+
+            String queryPlayer = "SELECT avg(move_duration) as avg_duration FROM moves WHERE player_id = ? AND game_id = ?  ";
+            preparedStatement = connection.prepareStatement(queryPlayer);
+            preparedStatement.setInt(1, player.getId());
+            preparedStatement.setInt(2, gameSession.getId());
+            resultSet = preparedStatement.executeQuery();
+
+            if (resultSet.next()) {
+                return resultSet.getDouble("avg_duration");
             }
             return 0;
         } catch (SQLException e) {
