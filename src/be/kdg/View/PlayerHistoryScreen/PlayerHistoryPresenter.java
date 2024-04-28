@@ -98,14 +98,13 @@ public class PlayerHistoryPresenter {
                 DecimalFormat playTime = new DecimalFormat("#.##");
                 DecimalFormat moveDuration = new DecimalFormat("#.##");
                 String[] data = {
-
-                        resultSet.getString("Game_Title"),
-                        resultSet.getString("Start_Time"),
-                        resultSet.getString("End_time"),
-                        String.valueOf(playTime.format(resultSet.getDouble("Total_play_time"))),
-                        String.valueOf(resultSet.getInt("Total_moves")),
-                        String.valueOf(moveDuration.format(resultSet.getDouble("avg_duration_per_move")))
-
+                        resultSet.getString("player_name"),
+                        resultSet.getString("game_id"),
+                        resultSet.getString("start_time"),
+                        resultSet.getString("winner"),
+                        String.valueOf(resultSet.getInt("duration")),
+                        String.valueOf(resultSet.getInt("number_of_moves")),
+                        String.format("%.2f", resultSet.getDouble("avg_move_duration"))
                 };
                 historyData.add(data);
             }
