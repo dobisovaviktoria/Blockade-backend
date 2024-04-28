@@ -68,7 +68,7 @@ public class LeaderboardView extends BorderPane {
         showPlayerHistoryButton.setOnMouseExited(e -> showPlayerHistoryButton.setEffect(null));
         showPlayerHistoryButton.setOnAction(event -> {
             // Should navigate to PlayerHistoryView
-            Main.setScene(new PlayerHistoryView());
+           // Main.setScene(new PlayerHistoryView());
         });
 
 
