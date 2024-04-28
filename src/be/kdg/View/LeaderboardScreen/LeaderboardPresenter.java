@@ -61,6 +61,19 @@ public class LeaderboardPresenter {
 
         });
 
+        leaderboardView.getFilterButton().setOnAction(event -> {
+            leaderboardView.getLeaderboardGrid().getChildren().clear();
+            leaderboardView.leaderboardTitles(leaderboardView.getLeaderboardGrid());
+            String selected = leaderboardView.getFilterBox().getValue();
+            leaderboardView.setSelectedFilter(selected);
+            try {
+                leaderboardView.fetchDatabase(leaderboardView.getSelectedFilter(), leaderboardView.getFilterOptions());
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+            leaderboardView.setSelectedFilter(null);
+        });
+
     }
 
     public ObservableList<PlayerViewModel> getPlayers() {

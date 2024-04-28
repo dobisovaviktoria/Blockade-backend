@@ -39,14 +39,15 @@ public class DBOperations {
                 insertedPlayer.setWins(databasePlayer.getWins());
                 insertedPlayer.setLosses(databasePlayer.getLosses());
             } else {
-                String sql = "insert into player (player_name, number_of_wins, number_of_losses) " +
-                        "values (?, ?, ?) returning *; ";
+                String sql = "insert into player (id, player_name, number_of_wins, number_of_losses) " +
+                        "values (?, ?, ?, ?) returning *; ";
                 preparedStatement = connection.prepareStatement(sql);
 
                 // Set parameters for query
-                preparedStatement.setString(1, databasePlayer.getName());
-                preparedStatement.setInt(2, databasePlayer.getWins());
-                preparedStatement.setInt(3, databasePlayer.getLosses());
+                preparedStatement.setInt(1, databasePlayer.getId());
+                preparedStatement.setString(2, databasePlayer.getName());
+                preparedStatement.setInt(3, databasePlayer.getWins());
+                preparedStatement.setInt(4, databasePlayer.getLosses());
 
                 //Execute the query
                 resultSet = preparedStatement.executeQuery();
@@ -208,6 +209,32 @@ public class DBOperations {
 
             if (resultSet.next()) {
                 return resultSet.getInt("game_id");
+            }
+            return 0;
+        } catch (SQLException e) {
+            //            e.printStackTrace();
+            return 0;
+        } finally {
+            closeConnection(connection);
+            closePrepareStatement(preparedStatement);
+            closeResultSet(resultSet);
+        }
+    }
+
+    public static int retrieveLastPlayerId() {
+        Connection connection = null;
+        ResultSet resultSet = null;
+        PreparedStatement preparedStatement = null;
+        try {
+            // Create connection and execute query
+            connection = DBConnection.getConnection();
+
+            String queryPlayer = "SELECT player_id FROM moves ORDER BY player_id DESC FETCH FIRST ROW ONLY ";
+            preparedStatement = connection.prepareStatement(queryPlayer);
+            resultSet = preparedStatement.executeQuery();
+
+            if (resultSet.next()) {
+                return resultSet.getInt("player_id");
             }
             return 0;
         } catch (SQLException e) {

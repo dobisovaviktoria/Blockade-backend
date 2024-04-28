@@ -4,7 +4,7 @@
 
 CREATE TABLE IF NOT EXISTS player
 (
-    id         serial PRIMARY KEY,
+    id         int PRIMARY KEY,
     player_name varchar(100) NOT NULL
     constraint uq_player_name UNIQUE,
     number_of_wins numeric,
@@ -21,10 +21,9 @@ CREATE TABLE IF NOT EXISTS game
 
 CREATE TABLE IF NOT EXISTS moves(
     move_id serial primary key,
-    player_id int
-            constraint fk_player_id references player(id),
-    game_id int
-            constraint fk_game_id references game(game_id),
+    player_id int,
+            /*constraint fk_player_id references player(id),*/
+    game_id int,
+            /*constraint fk_game_id references game(game_id),*/
     move_duration numeric(7,2)
-
 );

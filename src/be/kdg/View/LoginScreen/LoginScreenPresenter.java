@@ -33,6 +33,9 @@ public class LoginScreenPresenter {
                     redParticipant.setWins(Objects.requireNonNull(DBOperations.retrievePlayer(player1Name)).getWins());
                     redParticipant.setLosses(Objects.requireNonNull(DBOperations.retrievePlayer(player1Name)).getLosses());
                     redParticipant.setId(Objects.requireNonNull(DBOperations.retrievePlayer(player1Name)).getId());
+
+                } else {
+                    redParticipant.setId(DBOperations.retrieveLastPlayerId()+1);
                 }
                 participants.add(redParticipant);
                 loginScreenView.getName1().clear();
@@ -47,6 +50,9 @@ public class LoginScreenPresenter {
                     greenParticipant.setWins(Objects.requireNonNull(DBOperations.retrievePlayer(player2Name)).getWins());
                     greenParticipant.setLosses(Objects.requireNonNull(DBOperations.retrievePlayer(player2Name)).getLosses());
                     greenParticipant.setId(Objects.requireNonNull(DBOperations.retrievePlayer(player2Name)).getId());
+
+                } else {
+                    greenParticipant.setId(DBOperations.retrieveLastPlayerId()+2);
                 }
                 participants.add(greenParticipant);
                 loginScreenView.getName2().clear();
@@ -61,6 +67,9 @@ public class LoginScreenPresenter {
                     yellowParticipant.setWins(Objects.requireNonNull(DBOperations.retrievePlayer(player3Name)).getWins());
                     yellowParticipant.setLosses(Objects.requireNonNull(DBOperations.retrievePlayer(player3Name)).getLosses());
                     yellowParticipant.setId(Objects.requireNonNull(DBOperations.retrievePlayer(player3Name)).getId());
+
+                } else {
+                    yellowParticipant.setId(DBOperations.retrieveLastPlayerId()+3);
                 }
                 participants.add(yellowParticipant);
                 loginScreenView.getName3().clear();
@@ -75,6 +84,9 @@ public class LoginScreenPresenter {
                     blueParticipant.setWins(Objects.requireNonNull(DBOperations.retrievePlayer(player4Name)).getWins());
                     blueParticipant.setLosses(Objects.requireNonNull(DBOperations.retrievePlayer(player4Name)).getLosses());
                     blueParticipant.setId(Objects.requireNonNull(DBOperations.retrievePlayer(player4Name)).getId());
+
+                } else {
+                    blueParticipant.setId(DBOperations.retrieveLastPlayerId()+4);
                 }
                 participants.add(blueParticipant);
                 loginScreenView.getName4().clear();
