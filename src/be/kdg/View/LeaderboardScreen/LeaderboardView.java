@@ -74,6 +74,7 @@ public class LeaderboardView extends BorderPane {
         percentageTitle.setFont(font);
         durationTitle.setFont(font);
         avgNMoves.setFont(font);
+        showPlayerHistoryButton.setFont(font);
 
         leaderboardGrid.addRow(0, rankTitle, playerTitle, winsTitle, percentageTitle, avgNMoves, durationTitle); // Fixed ordering of columns
 
@@ -129,6 +130,7 @@ public class LeaderboardView extends BorderPane {
         setCenter(leaderboardGrid);
         setBottom(showGraphButton);
         setAlignment(showGraphButton, Pos.BOTTOM_RIGHT);
+
 
         setMargin(goBackButton, new Insets(10, 0, 10, 10));
         setMargin(showGraphButton, new Insets(10, 10, 10, 0));

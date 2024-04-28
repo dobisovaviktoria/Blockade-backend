@@ -1,9 +1,10 @@
 package be.kdg.View.PlayerHistoryScreen;
+
+import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
+import be.kdg.View.LeaderboardScreen.LeaderboardView;
 import be.kdg.database.DBConnection;
-import be.kdg.database.DBOperations;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -12,68 +13,110 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-
-
 public class PlayerHistoryPresenter {
-
     private PlayerHistoryView playerHistoryView;
     private ObservableList<List<String>> playerHistories;
 
     public PlayerHistoryPresenter(PlayerHistoryView playerHistoryView) {
         this.playerHistoryView = playerHistoryView;
         this.playerHistories = FXCollections.observableArrayList();
-        loadHistory();
+        initializeViewData();
         addEventHandlers();
     }
 
-    private void addEventHandlers() {
-    }
-
-
-    private void loadHistory() {
+    private void initializeViewData() {
         try {
-            List<String[]> histories = fetchPlayerHistory();
-            for (String[] history : histories) {
-                playerHistories.add(Arrays.asList(history));
-            }
-            playerHistoryView.displayHistory(playerHistories);
+            List<String> playerNames = fetchAllPlayerNames();
+            playerHistoryView.setPlayerNames(FXCollections.observableArrayList(playerNames));
         } catch (SQLException e) {
-            e.printStackTrace();  // Or handle this more gracefully
+            e.printStackTrace();
         }
     }
 
+    private void addEventHandlers() {
+        playerHistoryView.getFilterButton().setOnAction(event -> {
+            String selectedPlayer = playerHistoryView.getPlayerNameComboBox().getValue();
+            loadHistory(selectedPlayer);
+        });
 
-    
+        playerHistoryView.getGoBackButton().setOnAction(actionEvent -> {
+            LeaderboardView leaderboardView = null;
+            try {
+                leaderboardView = new LeaderboardView();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+            LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter(leaderboardView);
+            playerHistoryView.getScene().setRoot(leaderboardView);
+        });
+    }
 
+    public void loadHistory(String playerName) {
+        if (playerName == null || playerName.isEmpty()) return;
+        try {
+            List<String[]> histories = fetchPlayerHistory(playerName);
+            ObservableList<List<String>> formattedHistories = FXCollections.observableArrayList();
+            histories.forEach(history -> formattedHistories.add(Arrays.asList(history)));
+            playerHistoryView.displayHistory(formattedHistories);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 
-    public List<String[]> fetchPlayerHistory() throws SQLException {
-        String query = "SELECT g.game_id AS \"Game_Title\", " +
-                "CAST(g.date_and_time AS time) AS \"Start_Time\", " +
-                "(g.date_and_time + (g.duration * interval '1 second'))::time AS \"End_time\", " +
-                "(g.duration / 60.0) AS \"Total_play_time\", " +
-                "s.game_result AS \"End_result\", " +
-                "s.number_of_moves AS \"Total_moves\", " +
-                "s.avg_duration_per_move AS \"avg_duration_per_move\" " +
-                "FROM game g " +
-                "JOIN player_statistics_per_game s ON g.game_id = s.game_id " +
-                "ORDER BY g.game_id;";
+    private List<String[]> fetchPlayerHistory(String playerName) throws SQLException {
+        String query = """
+        SELECT 
+            p.player_name,
+            g.game_id,
+            g.date_and_time AS start_time,
+            g.winner,
+            g.duration,
+            COUNT(m.move_id) AS number_of_moves,
+            AVG(m.move_duration) AS avg_move_duration
+        FROM 
+            player p
+        JOIN 
+            moves m ON p.id = m.player_id
+        JOIN 
+            game g ON g.game_id = m.game_id
+        WHERE
+            p.player_name = ?
+        GROUP BY 
+            p.player_name, g.game_id
+        ORDER BY 
+            g.date_and_time DESC;
+        """;
         List<String[]> historyData = new ArrayList<>();
         try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query);
-             ResultSet resultSet = statement.executeQuery()) {
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setString(1, playerName);
+            ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
                 String[] data = {
-                        resultSet.getString("Game_Title"),
-                        resultSet.getString("Start_Time"),
-                        resultSet.getString("End_time"),
-                        String.valueOf(resultSet.getDouble("Total_play_time")),
-                        resultSet.getString("End_result"),
-                        String.valueOf(resultSet.getInt("Total_moves")),
-                        String.valueOf(resultSet.getDouble("avg_duration_per_move"))
+                        resultSet.getString("player_name"),
+                        resultSet.getString("game_id"),
+                        resultSet.getString("start_time"),
+                        resultSet.getString("winner"),
+                        String.valueOf(resultSet.getInt("duration")),
+                        String.valueOf(resultSet.getInt("number_of_moves")),
+                        String.format("%.2f", resultSet.getDouble("avg_move_duration"))
                 };
                 historyData.add(data);
             }
         }
         return historyData;
+    }
+
+    private List<String> fetchAllPlayerNames() throws SQLException {
+        List<String> playerNames = new ArrayList<>();
+        String query = "SELECT DISTINCT player_name FROM player ORDER BY player_name ASC;";
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(query);
+             ResultSet resultSet = preparedStatement.executeQuery()) {
+            while (resultSet.next()) {
+                playerNames.add(resultSet.getString("player_name"));
+            }
+        }
+        return playerNames;
     }
 }

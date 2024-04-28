@@ -2,6 +2,8 @@ package be.kdg.View.LeaderboardScreen;
 
 import be.kdg.View.GraphScreen.GraphScreenPresenter;
 import be.kdg.View.GraphScreen.GraphScreenView;
+import be.kdg.View.PlayerHistoryScreen.PlayerHistoryPresenter;
+import be.kdg.View.PlayerHistoryScreen.PlayerHistoryView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
 import be.kdg.database.DBConnection;
@@ -51,6 +53,14 @@ public class LeaderboardPresenter {
             }
             graphScreenView.getScene().getWindow().sizeToScene();
         });
+
+        leaderboardView.getGoBackButton().setOnAction(actionEvent -> {
+            PlayerHistoryView playerHistoryView = new PlayerHistoryView();
+            leaderboardView.getScene().setRoot(playerHistoryView);
+            PlayerHistoryPresenter playerHistoryPresenter= new PlayerHistoryPresenter(playerHistoryView);
+
+        });
+
     }
 
     public ObservableList<PlayerViewModel> getPlayers() {
