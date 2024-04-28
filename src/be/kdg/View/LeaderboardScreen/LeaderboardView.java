@@ -1,6 +1,7 @@
 package be.kdg.View.LeaderboardScreen;
 
 import be.kdg.Main;
+import be.kdg.View.PlayerHistoryScreen.PlayerHistoryView;
 import be.kdg.database.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
@@ -12,6 +13,7 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -21,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LeaderboardView extends BorderPane {
+    private Stage primaryStage;
     private Button goBackButton;
     private Button showGraphButton;
     private Button showPlayerHistoryButton;
@@ -45,6 +48,7 @@ public class LeaderboardView extends BorderPane {
     public LeaderboardView() throws SQLException {
         initialiseNodes();
         layoutNodes();
+
     }
 
     public void initialiseNodes() throws SQLException {
@@ -62,6 +66,11 @@ public class LeaderboardView extends BorderPane {
         showPlayerHistoryButton.setStyle(buttonStyle);
         showPlayerHistoryButton.setOnMouseEntered(e -> showPlayerHistoryButton.setEffect(new DropShadow()));
         showPlayerHistoryButton.setOnMouseExited(e -> showPlayerHistoryButton.setEffect(null));
+        showPlayerHistoryButton.setOnAction(event -> {
+            // Should navigate to PlayerHistoryView
+            Main.setScene(new PlayerHistoryView());
+        });
+
 
         filterButton = new Button("Filter");
         filterButton.setStyle(buttonStyle);
