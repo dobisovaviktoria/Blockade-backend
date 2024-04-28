@@ -10,11 +10,11 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.DecimalFormat;
 
 public class LeaderboardView extends BorderPane {
     Button goBackButton;
@@ -82,27 +82,38 @@ public class LeaderboardView extends BorderPane {
         DBConnection dbConnection = new DBConnection();
         Connection conn = dbConnection.getConnection();
         try {
-            String query = "SELECT player_name, number_of_wins, percentage_of_games_won, avg_nr_of_moves, avg_duration_per_move FROM player ORDER BY percentage_of_games_won DESC";
+            String query = "SELECT distinct player.player_name, player.number_of_wins, player.number_of_losses, number_of_wins/(number_of_wins+number_of_losses)*100, avg(moves.move_duration) as avg_move_duration, AVG(move_counts.num_moves) AS avg_moves_per_game " +
+                    "FROM player " +
+                    "JOIN moves on player.id = moves.player_id " +
+                    "JOIN ("+
+                            "SELECT game_id, player_id, COUNT(player_id) AS num_moves "+
+                            "FROM moves "+
+                            "GROUP BY game_id, player_id "+
+                    ") AS move_counts ON moves.game_id = move_counts.game_id AND moves.player_id = move_counts.player_id "+
+                    "GROUP BY player_name, number_of_wins, player.number_of_losses, number_of_wins/(number_of_wins+number_of_losses)*100 " +
+                    "ORDER BY number_of_wins/(number_of_wins+number_of_losses)*100 DESC FETCH FIRST 20 ROWS ONLY";
             PreparedStatement statement = conn.prepareStatement(query);
             ResultSet resultSet = statement.executeQuery();
 
             int rank = 1;
             while (resultSet.next()) {
                 String playerName = resultSet.getString("player_name");
-                int percentageWon = resultSet.getInt("percentage_of_games_won");
-                int number_of_wins = resultSet.getInt("number_of_wins");
+                int numberOfWins = resultSet.getInt("number_of_wins");
+                int numberOfLosses = resultSet.getInt("number_of_losses");
+                float percentageOfGamesWon = ((float)numberOfWins/(numberOfWins+numberOfLosses))*100;
+                // Create a DecimalFormat object with one decimal place pattern
+                DecimalFormat df = new DecimalFormat("#.##");
 
-                int avg_nr_of_moves_per_won_game = resultSet.getInt("avg_nr_of_moves");
-                int avg_duration_per_move = resultSet.getInt("avg_duration_per_move");
+                String avg_nr_of_moves_per_won_game = df.format(resultSet.getDouble("avg_moves_per_game"));
+                String avg_duration_per_move = df.format(resultSet.getDouble("avg_move_duration"));
 
                 Text rankText = new Text(String.valueOf(rank));
                 Text playerNameText = new Text(playerName);
-                Text winsText = new Text(String.valueOf(number_of_wins));
-                Text percentageText = new Text(percentageWon + "%");
-                Text movesText = new Text(String.valueOf(avg_nr_of_moves_per_won_game)); // Fixed
-                Text durationText = new Text(String.valueOf(avg_duration_per_move)); // Fixed
+                Text winsText = new Text(String.valueOf(numberOfWins));
+                Text percentageText = new Text( df.format(percentageOfGamesWon)+ "%");
+                Text movesText = new Text(avg_nr_of_moves_per_won_game);
+                Text durationText = new Text(avg_duration_per_move);
 
-                rankText.setFont(font2);
                 playerNameText.setFont(font2);
                 winsText.setFont(font2);
                 percentageText.setFont(font2);

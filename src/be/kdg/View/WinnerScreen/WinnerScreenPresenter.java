@@ -3,15 +3,14 @@ package be.kdg.View.WinnerScreen;
 import be.kdg.Main;
 import be.kdg.Model.GameSession;
 import be.kdg.Model.Player;
-import be.kdg.View.Constants;
 import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
 import be.kdg.View.LeaderboardScreen.LeaderboardView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
+import be.kdg.database.DBOperations;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.layout.HBox;
@@ -19,8 +18,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-
 import java.sql.SQLException;
+import java.text.DecimalFormat;
 
 public class WinnerScreenPresenter {
    private WinnerScreenView winnerScreenView;
@@ -86,10 +85,11 @@ public class WinnerScreenPresenter {
             Text name = new Text(player.getName());
             name.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, Main.screenWidth*0.025));
             column.getChildren().add(name);
-            Text moves = new Text("" + player.getNumberOfMoves());
+            Text moves = new Text("" + (int) player.getNumberOfMoves());
             moves.setFont(Font.font("Comic Sans MS", Main.screenWidth*0.025));
             column.getChildren().add(moves);
-            Text moveDuration = new Text("10");
+            DecimalFormat df = new DecimalFormat("#.##");
+            Text moveDuration = new Text(df.format(DBOperations.retrieveAverageDuration(gameSession, player)));
             moveDuration.setFont(Font.font("Comic Sans MS", Main.screenWidth*0.025));
 
             column.getChildren().add(moveDuration);

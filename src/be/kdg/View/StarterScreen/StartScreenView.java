@@ -54,7 +54,8 @@ public class StartScreenView extends BorderPane {
         vBox.getChildren().addAll(loginGameButton, instructionButton, leaderboardButton);
         setCenter(vBox);
         setAlignment(vBox, Pos.CENTER);
-      /////setting the background
+
+        //setting the background
         setBackground(new Background(new BackgroundImage(new Image("/img/BG.png"),
                 BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                 BackgroundPosition.CENTER, new BackgroundSize(Main.screenWidth,Main.screenHeight, false, false,

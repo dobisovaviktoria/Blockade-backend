@@ -30,12 +30,13 @@ public class InstructionsView extends BorderPane {
 
         public void initialiseNodes(){
             goBackButton = new Button("Go back");
-            goBackButton.setStyle("-fx-background-color: #9CC993;\n" +
-                    "    -fx-text-fill: black;\n" +
-                    "    -fx-font-size: 14px;\n" +
-                    "    -fx-padding: 8px 15px;\n" +
-                    "    -fx-border-radius: 20px;\n" +
-                    "    -fx-background-radius: 20px; ");
+            goBackButton.setStyle("""
+                    -fx-background-color: #9CC993;
+                        -fx-text-fill: black;
+                        -fx-font-size: 14px;
+                        -fx-padding: 8px 15px;
+                        -fx-border-radius: 20px;
+                        -fx-background-radius: 20px;\s""");
 
             objectiveTitle = new Text("OBJECTIVE");
             objectiveTitle.setFont(font);

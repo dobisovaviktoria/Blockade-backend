@@ -2,12 +2,10 @@ package be.kdg.View.GraphScreen;
 
 
 import be.kdg.Main;
-import be.kdg.View.Constants;
 import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
 import be.kdg.View.LeaderboardScreen.LeaderboardView;
 import be.kdg.database.DBConnection;
 import javafx.scene.chart.XYChart;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

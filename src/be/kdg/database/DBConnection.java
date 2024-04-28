@@ -34,19 +34,19 @@ public class DBConnection {
 
     public static class Player {
         private final String name;
-        private final int rank;
+        private final int id;
 
-        public Player(String name, int rank) {
+        public Player(String name, int id) {
             this.name = name;
-            this.rank = rank;
+            this.id = id;
         }
 
         public String getName() {
             return name;
         }
 
-        public int getRank() {
-            return rank;
+        public int getId() {
+            return id;
         }
     }
 
@@ -59,14 +59,14 @@ public class DBConnection {
 
         try {
             connection = getConnection();
-            String query = "SELECT player_name, rank FROM player ORDER BY rank";
+            String query = "SELECT player_name, id FROM player ORDER BY id";
             statement = connection.prepareStatement(query);
             resultSet = statement.executeQuery();
 
             while (resultSet.next()) {
                 String name = resultSet.getString("player_name");
-                int rank = resultSet.getInt("rank");
-                players.add(new Player(name, rank));
+                int id = resultSet.getInt("id");
+                players.add(new Player(name, id));
             }
         } finally {
             // Close resources in a final block to ensure they are always closed

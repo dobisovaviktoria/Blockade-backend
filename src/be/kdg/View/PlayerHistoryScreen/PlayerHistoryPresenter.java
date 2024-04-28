@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -32,6 +33,7 @@ public class PlayerHistoryPresenter {
             e.printStackTrace();
         }
     }
+
 
     private void addEventHandlers() {
         playerHistoryView.getFilterButton().setOnAction(event -> {
@@ -86,20 +88,24 @@ public class PlayerHistoryPresenter {
         ORDER BY 
             g.date_and_time DESC;
         """;
+
         List<String[]> historyData = new ArrayList<>();
         try (Connection connection = DBConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, playerName);
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
+                DecimalFormat playTime = new DecimalFormat("#.##");
+                DecimalFormat moveDuration = new DecimalFormat("#.##");
                 String[] data = {
-                        resultSet.getString("player_name"),
-                        resultSet.getString("game_id"),
-                        resultSet.getString("start_time"),
-                        resultSet.getString("winner"),
-                        String.valueOf(resultSet.getInt("duration")),
-                        String.valueOf(resultSet.getInt("number_of_moves")),
-                        String.format("%.2f", resultSet.getDouble("avg_move_duration"))
+
+                        resultSet.getString("Game_Title"),
+                        resultSet.getString("Start_Time"),
+                        resultSet.getString("End_time"),
+                        String.valueOf(playTime.format(resultSet.getDouble("Total_play_time"))),
+                        String.valueOf(resultSet.getInt("Total_moves")),
+                        String.valueOf(moveDuration.format(resultSet.getDouble("avg_duration_per_move")))
+
                 };
                 historyData.add(data);
             }

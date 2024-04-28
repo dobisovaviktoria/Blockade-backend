@@ -48,7 +48,9 @@ public class PlayerHistoryView extends BorderPane {
     }
 
     private void setupTable() {
-        String[] columnNames = {"Player Name", "Game ID", "Start Time", "Winner", "Duration", "Number of Moves", "Average Move Duration"};
+
+        String[] columnNames = {"Game Title", "Start Time", "End Time", "Total Play Time", "Total Moves", "Avg Duration per Move"};
+
         for (int i = 0; i < columnNames.length; i++) {
             TableColumn<List<String>, String> column = new TableColumn<>(columnNames[i]);
             int colIndex = i;

@@ -59,6 +59,8 @@ public class GamePresenter {
 
         });
         boardView.getRollButton().setOnAction(e ->{
+            Timer oneMoveTimer = new Timer();
+            oneMoveTimer.start();
             if (clickedTwice){
                 for (int i = 0; i < gameSession.getValidCells().size(); i++) {
                     int x = gameSession.getValidCells().get(i).getX();
@@ -86,6 +88,7 @@ public class GamePresenter {
                 //Clicking the possible position cell
                 circle.setOnMouseClicked(event ->{
                     clickedTwice = false;
+
                     if (!gameSession.isGameOver()) {
                         Circle pawn = new Circle(boardView.getCellSize());
                         boardView.add(pawn, x, y);
@@ -119,45 +122,49 @@ public class GamePresenter {
                         changeColourBack(Constants.CELL_COLOUR, x, y);
 
                         updateView();
+                        DBOperations.insertMove(gameSession.getCurrentPlayer(), gameSession, oneMoveTimer.capture());
 
                         // handle gameOver
-                        if (cells[0][8].getIsOccupiedBy() != null) {
-                            gameSession.setDuration((int) gametimer.capture());
-                            gameSession.setGameOver(true);
-                            gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
-                            for (Participant participant: gameSession.getPlayers()) {
-                                Player player = (Player) participant;
-                                if (!player.getColor().toString().equalsIgnoreCase(gameSession.getWinner())){
-                                    player.setLosses(player.getLosses()+1);
-                                } else {
-                                    player.setWins(player.getWins()+1);
-                                }
-                            }
-
-                            for (be.kdg.Model.Color color: be.kdg.Model.Color.values()) {
-                                if (color.toString().equalsIgnoreCase(gameSession.getWinner())){
-                                    for (Participant participant:gameSession.getPlayers()) {
-                                        if (participant.getColor().equals(color)){
-                                            DBOperations.insertGame((Player) participant, gameSession);
-                                        }
-                                    }
-                                }
-                            }
-                            for (Participant participant: gameSession.getPlayers()) {
-                                DBOperations.insertPlayer((Player) participant);
-                                DBOperations.insertStatistics((Player) participant, gameSession);
-                            }
-
-
-                            WinnerScreenView winnerScreenView = new WinnerScreenView();
-                            boardView.getScene().setRoot(winnerScreenView);
-                            WinnerScreenPresenter winnerScreenPresenter = new WinnerScreenPresenter(winnerScreenView,gameSession);
-                            winnerScreenView.getScene().getWindow();
-                        }
+                        gameOver();
                     }
                 });
             }
         });
+    }
+
+    private void gameOver(){
+        if (cells[0][8].getIsOccupiedBy() != null) {
+            gameSession.setDuration((int) gametimer.capture());
+            gameSession.setGameOver(true);
+            gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
+            for (Participant participant: gameSession.getPlayers()) {
+                Player player = (Player) participant;
+                if (!player.getColor().toString().equalsIgnoreCase(gameSession.getWinner())){
+                    player.setLosses(player.getLosses()+1);
+                } else {
+                    player.setWins(player.getWins()+1);
+                }
+            }
+
+            for (be.kdg.Model.Color color: be.kdg.Model.Color.values()) {
+                if (color.toString().equalsIgnoreCase(gameSession.getWinner())){
+                    for (Participant participant:gameSession.getPlayers()) {
+                        if (participant.getColor().equals(color)){
+                            DBOperations.insertGame((Player) participant, gameSession);
+                        }
+                    }
+                }
+            }
+            for (Participant participant: gameSession.getPlayers()) {
+                DBOperations.insertPlayer((Player) participant);
+            }
+
+
+            WinnerScreenView winnerScreenView = new WinnerScreenView();
+            boardView.getScene().setRoot(winnerScreenView);
+            WinnerScreenPresenter winnerScreenPresenter = new WinnerScreenPresenter(winnerScreenView,gameSession);
+            winnerScreenView.getScene().getWindow();
+        }
     }
 
     private Timeline getTimeline() {
