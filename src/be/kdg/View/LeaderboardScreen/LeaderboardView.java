@@ -1,6 +1,7 @@
 package be.kdg.View.LeaderboardScreen;
 
 import be.kdg.Main;
+import be.kdg.View.PlayerHistoryScreen.PlayerHistoryView;
 import be.kdg.database.DBConnection;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -10,6 +11,8 @@ import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -21,6 +24,7 @@ public class LeaderboardView extends BorderPane {
     Button showGraphButton;
     Button showPlayerHistoryButton;
     GridPane leaderboardGrid;
+    private Stage primaryStage;
     Font font = Font.font("Arial", FontWeight.BOLD, 20);
     Font font2 = Font.font("Arial", 14);
 
@@ -37,6 +41,7 @@ public class LeaderboardView extends BorderPane {
     public LeaderboardView() throws SQLException {
         initialiseNodes();
         layoutNodes();
+
     }
 
     public void initialiseNodes() throws SQLException {
@@ -54,6 +59,11 @@ public class LeaderboardView extends BorderPane {
         showPlayerHistoryButton.setStyle(buttonStyle);
         showPlayerHistoryButton.setOnMouseEntered(e -> showPlayerHistoryButton.setEffect(new DropShadow()));
         showPlayerHistoryButton.setOnMouseExited(e -> showPlayerHistoryButton.setEffect(null));
+        showPlayerHistoryButton.setOnAction(event -> {
+            // Should navigate to PlayerHistoryView
+            Main.setScene(new PlayerHistoryView());
+        });
+
 
         leaderboardGrid = new GridPane();
         leaderboardGrid.setAlignment(Pos.CENTER);
@@ -141,6 +151,7 @@ public class LeaderboardView extends BorderPane {
         setCenter(leaderboardGrid);
         setBottom(showGraphButton);
         setAlignment(showGraphButton, Pos.BOTTOM_RIGHT);
+        setRight(showPlayerHistoryButton);
 
 
         setMargin(goBackButton, new Insets(10, 0, 10, 10));
