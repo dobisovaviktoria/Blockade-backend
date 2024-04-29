@@ -33,8 +33,6 @@ public class GameSession {
     }
 
     public void startGameLoop() {
-
-        System.out.println(board);
         Participant player = getPlayers().get(whichPlayer);
         if (player instanceof AIOpponent) {
             player.turn(dice);

@@ -8,14 +8,14 @@ import java.util.Scanner;
 public abstract class Participant {
     private int id;
     private String name;
-    private Color color;
+    private Colors colors;
     private final ArrayList<Pawn> pawns = new ArrayList<>();
     List<Coordinate> validCells;
 
     // Constructor
-    public Participant(String name, Color color) {
+    public Participant(String name, Colors colors) {
         this.name = name;
-        this.color = color;
+        this.colors = colors;
         initializePawns();
     }
 
@@ -29,8 +29,6 @@ public abstract class Participant {
         }
     }
     public void turn(Dice dice){
-        ArrayList<Coordinate> validCellToMoveTo = new ArrayList<>();
-        Scanner scanner = new Scanner(System.in);
         dice.rollDice();
     }
 
@@ -38,7 +36,7 @@ public abstract class Participant {
             if (steps == 0) {
                 validCells.add(new Coordinate(column, row));
             } else {
-                if (!board.cells[row][column].isBlocked()){
+                if (!(board.cells[row][column].getIsOccupiedBy() instanceof Block)){
                     if (row > 0 && !Objects.equals(direction, "down") && board.cells[row - 1][column].isCell())  {
                         setValidCellToMoveTo(steps - 1, row - 1, column, "up", board, validCells);
                     }
@@ -84,12 +82,12 @@ public abstract class Participant {
         this.name = name;
     }
 
-    public Color getColor() {
-        return color;
+    public Colors getColor() {
+        return colors;
     }
 
-    public void setColor(Color color) {
-        this.color = color;
+    public void setColor(Colors colors) {
+        this.colors = colors;
     }
 
     public ArrayList<Pawn> getPawns() {
@@ -104,7 +102,7 @@ public abstract class Participant {
     public String toString() {
         return
                 "name='" + name + '\'' +
-                ", color=" + color +
+                ", colors=" + colors +
                 ", pawns=" + pawns ;
     }
 }

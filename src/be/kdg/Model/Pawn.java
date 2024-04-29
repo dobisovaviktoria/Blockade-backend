@@ -1,15 +1,16 @@
 package be.kdg.Model;
 
-public class Pawn {
+public class Pawn extends Piece{
     private int x;
     private int y;
-    private Color color;
+    private Colors colors;
     private boolean selected;
 
-    public Pawn(Color color, int positionX, int positionY) {
-        this.color = color;
+    public Pawn(Colors colors, int positionX, int positionY) {
+        super(positionX, positionY ,colors);
         this.x = positionX;
         this.y = positionY;
+        this.colors = colors;
     }
 
     public int getX() {
@@ -28,12 +29,13 @@ public class Pawn {
         this.y = y;
     }
 
-    public Color getColor() {
-        return color;
+    @Override
+    public Colors getColor() {
+        return colors;
     }
 
-    public void setColor(Color color) {
-        this.color = color;
+    public void setColor(Colors colors) {
+        this.colors = colors;
     }
 
     public boolean isSelected() {
@@ -48,7 +50,7 @@ public class Pawn {
     public String toString() {
         return  "{ x=" + x +
                 ", y=" + y +
-                ", color=" + color + " }"
+                ", colors=" + colors + " }"
                 ;
     }
 

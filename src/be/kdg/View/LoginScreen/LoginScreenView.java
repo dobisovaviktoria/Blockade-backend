@@ -63,7 +63,7 @@ public class LoginScreenView extends GridPane {
         //Start button
         startButton = new Button("Start");}
     private static final String buttonStyle = """
-                -fx-background-color: #170711;
+                -fx-background-colors: #170711;
                 -fx-text-fill: white;
                 -fx-font-size: 14px;
                 -fx-padding: 8px 10px;

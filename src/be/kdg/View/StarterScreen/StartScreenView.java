@@ -30,7 +30,7 @@ public class StartScreenView extends BorderPane {
         return leaderboardButton;
     }
     private static final String buttonStyle = """
-                -fx-background-color: #170711;
+                -fx-background-colors: #170711;
                 -fx-text-fill: white;
                 -fx-font-size: 20px;
                 -fx-padding: 8px 15px;

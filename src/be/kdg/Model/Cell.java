@@ -1,20 +1,9 @@
 package be.kdg.Model;
 
 public class Cell {
-    private boolean isOccupied = false;
 
-    private Pawn isOccupiedBy = null;
+    private Piece isOccupiedBy = null;
     private boolean isCell = false;
-
-    public boolean isBlocked() {
-        return isBlocked;
-    }
-
-    public void setBlocked(boolean blocked) {
-        isBlocked = blocked;
-    }
-
-    private boolean isBlocked = false;
     private boolean possiblePosition = false;
 
     public boolean isCell() {
@@ -36,19 +25,11 @@ public class Cell {
     }
 
 
-    public void setOccupied(boolean occupied) {
-        isOccupied = occupied;
-    }
-
-    public boolean isOccupied() {
-        return isOccupied;
-    }
-
-    public Pawn getIsOccupiedBy() {
+    public Piece getIsOccupiedBy() {
         return isOccupiedBy;
     }
 
-    public void setIsOccupiedBy(Pawn isOccupiedBy) {
+    public void setIsOccupiedBy(Piece isOccupiedBy) {
         this.isOccupiedBy = isOccupiedBy;
     }
 
