@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LeaderboardView extends BorderPane {
-    private Stage primaryStage;
+
     private Button goBackButton;
     private Button showGraphButton;
     private Button showPlayerHistoryButton;
@@ -31,6 +31,7 @@ public class LeaderboardView extends BorderPane {
     private ComboBox<String> filterBox;
     private Button filterButton;
     private String selectedFilter;
+
     private final List<String> filterOptions = new ArrayList<>(List.of("Player", "Wins", "Percentage of Games Won", "Avg # of Moves", "Avg duration per move"));;
     Font font = Font.font("Arial", FontWeight.BOLD, 20);
     Font font2 = Font.font("Arial", 14);
@@ -38,10 +39,10 @@ public class LeaderboardView extends BorderPane {
     private static final String buttonStyle = """
                 -fx-background-color: #170711;
                 -fx-text-fill: white;
-                -fx-font-size: 20px;
+                -fx-font-size: 15px;
                 -fx-padding: 8px 15px;
-                -fx-border-radius: 20px;
-                -fx-background-radius: 20px;
+                -fx-border-radius: 18px;
+                -fx-background-radius: 18px;
             """;
 
 
@@ -54,36 +55,23 @@ public class LeaderboardView extends BorderPane {
     public void initialiseNodes() throws SQLException {
         goBackButton = new Button("Go back");
         goBackButton.setStyle(buttonStyle);
-        goBackButton.setOnMouseEntered(e -> goBackButton.setEffect(new DropShadow()));
-        goBackButton.setOnMouseExited(e -> goBackButton.setEffect(null));
 
         showGraphButton = new Button("Show Graph");
         showGraphButton.setStyle(buttonStyle);
-        showGraphButton.setOnMouseEntered(e -> showGraphButton.setEffect(new DropShadow()));
-        showGraphButton.setOnMouseExited(e -> showGraphButton.setEffect(null));
 
         showPlayerHistoryButton = new Button("Show Player History");
         showPlayerHistoryButton.setStyle(buttonStyle);
-        showPlayerHistoryButton.setOnMouseEntered(e -> showPlayerHistoryButton.setEffect(new DropShadow()));
-        showPlayerHistoryButton.setOnMouseExited(e -> showPlayerHistoryButton.setEffect(null));
-        showPlayerHistoryButton.setOnAction(event -> {
-            // Should navigate to PlayerHistoryView
-           // Main.setScene(new PlayerHistoryView());
-        });
-
 
         filterButton = new Button("Filter");
         filterButton.setStyle(buttonStyle);
-        filterButton.setOnMouseEntered(e -> filterButton.setEffect(new DropShadow()));
-        filterButton.setOnMouseExited(e -> filterButton.setEffect(null));
 
         filterBox = new ComboBox<>();
         filterBox.setStyle(buttonStyle);
 
         leaderboardGrid = new GridPane();
         leaderboardGrid.setAlignment(Pos.CENTER);
-        leaderboardGrid.setHgap(20);
-        leaderboardGrid.setVgap(10);
+        leaderboardGrid.setHgap(Main.screenWidth*0.005);
+        leaderboardGrid.setVgap(Main.screenHeight*0.002);
 
         leaderboardTitles(leaderboardGrid);
         filterBox.setItems(FXCollections.observableArrayList(filterOptions));
@@ -103,20 +91,23 @@ public class LeaderboardView extends BorderPane {
         HBox filter = new HBox(1);
         filter.getChildren().addAll(filterBox, filterButton);
         filter.setAlignment(Pos.CENTER_RIGHT);
-
         HBox.setHgrow(filter, Priority.ALWAYS);
 
         top.getChildren().addAll(goBackButton, filter);
         top.setPadding(new Insets(2));
-
         setTop(top);
         setCenter(leaderboardGrid);
-        setBottom(showGraphButton);
-        setAlignment(showGraphButton, Pos.BOTTOM_RIGHT);
+
+        HBox bottom = new HBox();
+        bottom.getChildren().addAll(showGraphButton,showPlayerHistoryButton);
+        setBottom(bottom);
+        bottom.setAlignment(Pos.BOTTOM_CENTER);
+        bottom.setSpacing(Main.screenWidth*0.01);
 
 
         setMargin(goBackButton, new Insets(10, 0, 10, 10));
         setMargin(showGraphButton, new Insets(10, 10, 10, 0));
+        setMargin(showPlayerHistoryButton, new Insets(10, 10, 10, 0));
     }
 
     public void fetchDatabase(String selectedFilter, List<String> filterOptions) throws SQLException {
@@ -240,5 +231,9 @@ public class LeaderboardView extends BorderPane {
 
     public void setLeaderboardGrid(GridPane leaderboardGrid) {
         this.leaderboardGrid = leaderboardGrid;
+    }
+
+    public Button getShowPlayerHistoryButton() {
+        return showPlayerHistoryButton;
     }
 }

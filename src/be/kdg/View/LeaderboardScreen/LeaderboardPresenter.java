@@ -9,6 +9,8 @@ import be.kdg.View.StarterScreen.StartScreenView;
 import be.kdg.database.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.effect.DropShadow;
+
 import java.sql.SQLException;
 import java.util.List;
 
@@ -40,7 +42,6 @@ public class LeaderboardPresenter {
             StartScreenView startScreenView = new StartScreenView();
             leaderboardView.getScene().setRoot(startScreenView);
             StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
-            startScreenView.getScene().getWindow();
         });
 
         leaderboardView.getShowGraphButton().setOnAction(e -> {
@@ -54,10 +55,11 @@ public class LeaderboardPresenter {
             graphScreenView.getScene().getWindow().sizeToScene();
         });
 
-        leaderboardView.getGoBackButton().setOnAction(actionEvent -> {
+        leaderboardView.getShowPlayerHistoryButton().setOnAction(actionEvent -> {
             PlayerHistoryView playerHistoryView = new PlayerHistoryView();
             leaderboardView.getScene().setRoot(playerHistoryView);
             PlayerHistoryPresenter playerHistoryPresenter= new PlayerHistoryPresenter(playerHistoryView);
+
 
         });
 
@@ -74,6 +76,18 @@ public class LeaderboardPresenter {
             leaderboardView.setSelectedFilter(null);
         });
 
+        //mouse entered+ exited
+        leaderboardView.getGoBackButton().setOnMouseEntered(e -> leaderboardView.getGoBackButton().setEffect(new DropShadow()));
+        leaderboardView.getGoBackButton().setOnAction(e -> leaderboardView.getGoBackButton().setEffect(null));
+
+        leaderboardView.getShowGraphButton().setOnMouseEntered(e -> leaderboardView.getShowGraphButton().setEffect(new DropShadow()));
+        leaderboardView.getShowGraphButton().setOnMouseExited(e -> leaderboardView.getShowGraphButton().setEffect(null));
+
+        leaderboardView.getShowPlayerHistoryButton().setOnMouseEntered(e -> leaderboardView.getShowPlayerHistoryButton().setEffect(new DropShadow()));
+        leaderboardView.getShowPlayerHistoryButton().setOnMouseExited(e -> leaderboardView.getShowPlayerHistoryButton().setEffect(null));
+
+        leaderboardView.getFilterButton().setOnMouseEntered(e -> leaderboardView.getFilterButton().setEffect(new DropShadow()));
+        leaderboardView.getFilterButton().setOnMouseExited(e -> leaderboardView.getFilterButton().setEffect(null));
     }
 
     public ObservableList<PlayerViewModel> getPlayers() {
