@@ -49,7 +49,6 @@ public class GameSession {
             } else {
                 whichPlayer = 0;
             }
-            System.out.println(dice.getValue());
         }
     }
 

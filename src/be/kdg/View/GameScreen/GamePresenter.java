@@ -40,7 +40,6 @@ public class GamePresenter {
         this.boardView = view;
         addEventHandlers();
     }
-
     public void addEventHandlers(){
         boardView.getGoBackButton().setOnAction(e -> {
             StartScreenView startScreenView = new StartScreenView();
@@ -61,6 +60,9 @@ public class GamePresenter {
 
 
             gameSession.clearValidCells();
+            refreshBoard();
+
+
             VBox pawnHouse;
             if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("red")){
                 pawnHouse = boardView.getRedPawns();
