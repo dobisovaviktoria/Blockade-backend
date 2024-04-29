@@ -59,6 +59,8 @@ public class GamePresenter {
             gameSession.startGameLoop();
             getTimeline();
 
+
+            gameSession.clearValidCells();
             VBox pawnHouse;
             if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("red")){
                 pawnHouse = boardView.getRedPawns();
@@ -106,12 +108,15 @@ public class GamePresenter {
                         Circle circle = (Circle) ev.getTarget();
                         int y = GridPane.getRowIndex(circle);
                         int x = GridPane.getColumnIndex(circle);
-                        cells[y][x].setIsOccupiedBy(gameSession.getCurrentPawn());
-                        gameSession.getCurrentPawn().setPosition(y, x);
+                        if (board.getCells()[y][x].isPossiblePosition()) {
+                            cells[y][x].setIsOccupiedBy(gameSession.getCurrentPawn());
+                            gameSession.getCurrentPawn().setPosition(y, x);
+                        }
+                        gameSession.clearValidCells();
                         refreshBoard();
         });
-
     }
+
     private void refreshBoard(){
         boardView.getChildren().removeIf(node -> node instanceof Circle);
         boardView.initialiseBoard();
@@ -249,4 +254,5 @@ public class GamePresenter {
     public GameSession getGameSession() {
         return gameSession;
     }
+
 }

@@ -10,7 +10,6 @@ public class GameSession {
     private Dice dice = new Dice();
     private ArrayList<Participant> players;
     private Player currentPlayer;
-    List<Coordinate> validCells;
     private int whichPlayer = 0;
     private int duration;
     private Pawn currentPawn;
@@ -40,14 +39,11 @@ public class GameSession {
             //player.movePawn();
             // let rule based system handle deciding what pawn to move where
         } else {
-            if (validCells != null) {
-                validCells.clear();
-            }
+
             currentPlayer = (Player) player;
             player.turn(dice);
             //player.movePawn(1, board, dice);
             currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves() + 1);
-            validCells = player.getValidCells();
             if (whichPlayer < getPlayers().size() - 1) {
                 whichPlayer++;
             } else {
@@ -57,10 +53,6 @@ public class GameSession {
         }
     }
 
-
-    public List<Coordinate> getValidCells() {
-        return validCells;
-    }
 
     public Dice getDice() {
         return dice;
@@ -108,5 +100,15 @@ public class GameSession {
 
     public void setCurrentPawn(Pawn currentPawn) {
         this.currentPawn = currentPawn;
+    }
+    public void clearValidCells(){
+        if (this.currentPlayer.getValidCells() != null ) {
+            for (Coordinate coordinate : this.currentPlayer.getValidCells()) {
+                int x = coordinate.getX();
+                int y = coordinate.getY();
+                board.getCells()[y][x].setPossiblePosition(false);
+            }
+            this.currentPlayer.validCells.clear();
+        }
     }
 }

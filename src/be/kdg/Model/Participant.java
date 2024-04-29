@@ -100,6 +100,10 @@ public abstract class Participant {
         return validCells;
     }
 
+    public void clearVaidCells(){
+
+    }
+
     @Override
     public String toString() {
         return
