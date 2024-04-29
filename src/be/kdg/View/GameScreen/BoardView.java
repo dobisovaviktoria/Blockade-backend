@@ -139,7 +139,6 @@ public class BoardView extends GridPane {
                         cell.setStrokeWidth(2); // Set the border width
                         cell.setStrokeType(StrokeType.INSIDE); // Set the stroke type to INSIDE;
                     } else {
-                        System.out.println( board.getCells()[row][col].getIsOccupiedBy() );
                         cell.setFill(board.getCells()[row][col].getIsOccupiedBy().getColor().getPaint());
                     }
                 } else if (board.getCells()[row][col].isCell()) {
