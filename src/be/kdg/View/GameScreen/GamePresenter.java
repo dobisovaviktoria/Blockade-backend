@@ -14,6 +14,7 @@ import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
+import javafx.scene.layout.VBox;
 import javafx.scene.shape.StrokeType;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
@@ -54,6 +55,33 @@ public class GamePresenter {
 
         });
         boardView.getRollButton().setOnAction(e ->{
+            gameSession.startGameLoop();
+            System.out.println(dice.getValue());
+            getTimeline();
+
+            VBox pawnHouse;
+            if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("red")){
+                pawnHouse = boardView.getRedPawns();
+            } else if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("yellow")) {
+                pawnHouse = boardView.getYellowPawn();
+            } else if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("green")) {
+                pawnHouse = boardView.getGreenPawn();
+            } else {
+                pawnHouse = boardView.getBluePawn();
+            }
+
+            pawnHouse.setOnMouseClicked(event -> {
+                int whichPawn = -1;
+                for (int i = 0; i < gameSession.getCurrentPlayer().getPawns().size(); i++) {
+                    if (gameSession.getCurrentPlayer().getPawns().get(i).getX() == gameSession.getCurrentPlayer().getColor().getStartX()){
+                        whichPawn = i;
+                    }
+                }
+                if (whichPawn > -1){
+                    System.out.println(dice.getValue());
+                    gameSession.getCurrentPlayer().movePawn(whichPawn, board, dice);
+                }
+            });
 
         });
     }
@@ -61,19 +89,21 @@ public class GamePresenter {
     private Timeline getTimeline() {
         Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(0.15), event -> {
             Random random = new Random();
-           int value = random.nextInt(6) + 1;
-           boardView.getDie().setImage(new Image("/img/dice/die" + value + ".jpg"));
-       }));
+            int value = random.nextInt(6) + 1;
+            boardView.getDie().setImage(new Image("/img/dice/die" + value + ".jpg"));
+        }));
         timeline.setCycleCount(Animation.INDEFINITE);
         timeline.play();
 
         // Stop automatic image switching after 5 seconds
-        Timeline stopTimeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+        Timeline stopTimeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
             timeline.stop();
-             int finalValue = gameSession.getDice().getValue();
-             boardView.getDie().setImage(new Image("/img/dice/die" + finalValue + ".jpg"));
+            int finalValue = gameSession.getDice().getValue();
+            boardView.getDie().setImage(new Image("/img/dice/die" + finalValue + ".jpg"));
         }));
-        return stopTimeline;
+        stopTimeline.play(); // Play the stop timeline immediately
+
+        return timeline; // Return the original timeline
     }
 
     public void updateView(){
