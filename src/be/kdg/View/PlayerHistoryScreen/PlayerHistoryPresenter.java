@@ -1,5 +1,4 @@
 package be.kdg.View.PlayerHistoryScreen;
-
 import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
 import be.kdg.View.LeaderboardScreen.LeaderboardView;
 import be.kdg.database.DBConnection;
@@ -24,7 +23,6 @@ public class PlayerHistoryPresenter {
         initializeViewData();
         addEventHandlers();
     }
-
     private void initializeViewData() {
         try {
             List<String> playerNames = fetchAllPlayerNames();
@@ -33,7 +31,6 @@ public class PlayerHistoryPresenter {
             e.printStackTrace();
         }
     }
-
 
     private void addEventHandlers() {
         playerHistoryView.getFilterButton().setOnAction(event -> {
@@ -101,7 +98,7 @@ public class PlayerHistoryPresenter {
                         resultSet.getString("player_name"),
                         resultSet.getString("game_id"),
                         resultSet.getString("start_time"),
-                        resultSet.getString("winner"),
+                      //  resultSet.getString("winner"),
                         String.valueOf(resultSet.getInt("duration")),
                         String.valueOf(resultSet.getInt("number_of_moves")),
                         String.format("%.2f", resultSet.getDouble("avg_move_duration"))
