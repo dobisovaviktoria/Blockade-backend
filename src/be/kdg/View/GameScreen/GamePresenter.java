@@ -75,6 +75,7 @@ public class GamePresenter {
                 for (int i = 0; i < gameSession.getCurrentPlayer().getPawns().size(); i++) {
                     if (gameSession.getCurrentPlayer().getPawns().get(i).getX() == gameSession.getCurrentPlayer().getColor().getStartX()){
                         whichPawn = i;
+                        break;
                     }
                 }
                 if (whichPawn > -1){
