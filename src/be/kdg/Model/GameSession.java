@@ -13,6 +13,7 @@ public class GameSession {
     List<Coordinate> validCells;
     private int whichPlayer = 0;
     private int duration;
+    private Pawn currentPawn;
 
     public GameSession(ArrayList<Participant> players) {
         this.players = players;
@@ -99,5 +100,13 @@ public class GameSession {
 
     public void setDuration(int duration) {
         this.duration = duration;
+    }
+
+    public Pawn getCurrentPawn() {
+        return currentPawn;
+    }
+
+    public void setCurrentPawn(Pawn currentPawn) {
+        this.currentPawn = currentPawn;
     }
 }

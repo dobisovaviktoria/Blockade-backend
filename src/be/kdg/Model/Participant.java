@@ -57,6 +57,9 @@ public abstract class Participant {
     public void movePawn(int index, Board board, Dice dice){
         validCells = new ArrayList<>();
         this.setValidCellToMoveTo(dice.getValue(), pawns.get(index).getY(), pawns.get(index).getX(), null, board, validCells);
+        for (int i = 0; i < validCells.size(); i++) {
+            board.getCells()[validCells.get(i).getY()][validCells.get(i).getX()].setPossiblePosition(true);
+        }
     }
 
     public void kickoutPlayer(Pawn pawn){

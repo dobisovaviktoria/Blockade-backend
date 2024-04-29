@@ -64,7 +64,7 @@ public class Board {
         for (int i = 0; i < COLUMNS; i++) {
             cells[11][i].setCell(true);
         }
-        cells[11][0].setIsOccupiedBy(new Pawn(Colors.GREEN, 11, 0));
+        cells[11][0].setIsOccupiedBy(new Block(11, 0));
         cells[11][4].setIsOccupiedBy(new Block(11,4));
         cells[11][8].setIsOccupiedBy(new Block(11,8));
         cells[11][12].setIsOccupiedBy(new Block(11,12));

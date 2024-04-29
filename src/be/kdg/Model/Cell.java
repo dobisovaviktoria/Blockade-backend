@@ -32,6 +32,16 @@ public class Cell {
     public void setIsOccupiedBy(Piece isOccupiedBy) {
         this.isOccupiedBy = isOccupiedBy;
     }
-
+    @Override
+    public String toString(){
+        if (isPossiblePosition()){
+            return "{}";
+        }
+        else if (isCell){
+            return "C";
+        } else {
+            return " ";
+        }
+    }
 
 }

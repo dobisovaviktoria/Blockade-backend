@@ -14,6 +14,7 @@ import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.StrokeType;
 import javafx.scene.image.Image;
@@ -56,7 +57,6 @@ public class GamePresenter {
         });
         boardView.getRollButton().setOnAction(e ->{
             gameSession.startGameLoop();
-            System.out.println(dice.getValue());
             getTimeline();
 
             VBox pawnHouse;
@@ -71,22 +71,46 @@ public class GamePresenter {
             }
 
             pawnHouse.setOnMouseClicked(event -> {
+                refreshBoard();
+
                 int whichPawn = -1;
                 for (int i = 0; i < gameSession.getCurrentPlayer().getPawns().size(); i++) {
-                    if (gameSession.getCurrentPlayer().getPawns().get(i).getX() == gameSession.getCurrentPlayer().getColor().getStartX()){
+                    if (gameSession.getCurrentPlayer().getPawns().get(i).getY() == gameSession.getCurrentPlayer().getColor().getStartY()){
+                        gameSession.setCurrentPawn(gameSession.getCurrentPlayer().getPawns().get(i));
                         whichPawn = i;
                         break;
                     }
                 }
-                if (whichPawn > -1){
-                    System.out.println(dice.getValue());
+                if (gameSession.getCurrentPawn() != null){
                     gameSession.getCurrentPlayer().movePawn(whichPawn, board, dice);
+                    refreshBoard();
+
+                movePawnOnBoard();
                 }
             });
 
         });
     }
 
+    private void movePawnOnBoard(){
+        boardView.setOnMouseClicked(ev ->{
+                        Circle circle = (Circle) ev.getTarget();
+                        int y = GridPane.getRowIndex(circle);
+                        int x = GridPane.getColumnIndex(circle);
+                        System.out.println(x + " " + y);
+
+                        cells[y][x].setIsOccupiedBy(gameSession.getCurrentPawn());
+                        gameSession.getCurrentPawn().setPosition(y, x);
+                        refreshBoard();
+        });
+
+    }
+    private void refreshBoard(){
+        boardView.getChildren().removeIf(node -> node instanceof Circle);
+        boardView.initialiseBoard();
+
+        boardView.initialisePawns();
+    }
     private Timeline getTimeline() {
         Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(0.15), event -> {
             Random random = new Random();
@@ -97,7 +121,7 @@ public class GamePresenter {
         timeline.play();
 
         // Stop automatic image switching after 5 seconds
-        Timeline stopTimeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+        Timeline stopTimeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
             timeline.stop();
             int finalValue = gameSession.getDice().getValue();
             boardView.getDie().setImage(new Image("/img/dice/die" + finalValue + ".jpg"));

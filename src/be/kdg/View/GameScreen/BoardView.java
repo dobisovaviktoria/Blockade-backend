@@ -12,6 +12,8 @@ import javafx.scene.layout.*;
 import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.StrokeType;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -125,10 +127,22 @@ public class BoardView extends GridPane {
             for (int col = 0; col < COLUMNS; col++) {
                 Circle cell = new Circle(CELL_SIZE);
                 if (board.getCells()[row][col].getIsOccupiedBy() != null){
-                    System.out.println( board.getCells()[row][col].getIsOccupiedBy() );
-                    cell.setFill(board.getCells()[row][col].getIsOccupiedBy().getColor().getPaint());
+                    if (board.getCells()[row][col].isPossiblePosition()){
+                        cell.setFill(board.getCells()[row][col].getIsOccupiedBy().getColor().getPaint());
+                        cell.setStroke(Color.BLACK); // Set the border color
+                        cell.setStrokeWidth(2); // Set the border width
+                        cell.setStrokeType(StrokeType.INSIDE); // Set the stroke type to INSIDE;
+                    } else {
+                        System.out.println( board.getCells()[row][col].getIsOccupiedBy() );
+                        cell.setFill(board.getCells()[row][col].getIsOccupiedBy().getColor().getPaint());
+                    }
                 } else if (board.getCells()[row][col].isCell()) {
-                    cell.setFill(colors);
+                    if (board.getCells()[row][col].isPossiblePosition()){
+                        cell.setFill(Constants.POSSIBLE_POSITION_CELL_COLOUR);
+
+                    } else {
+                        cell.setFill(colors);
+                    }
                 } else{
                     cell.setFill(Color.TRANSPARENT);
                 }
