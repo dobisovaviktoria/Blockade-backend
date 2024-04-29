@@ -82,12 +82,21 @@ public class GamePresenter {
                     }
                 }
                 if (gameSession.getCurrentPawn() != null){
-                    gameSession.getCurrentPlayer().movePawn(whichPawn, board, dice);
+                    gameSession.getCurrentPlayer().movePawn(gameSession.getCurrentPawn(), board, dice);
                     refreshBoard();
 
                 movePawnOnBoard();
                 }
             });
+
+/*            boardView.setOnMouseClicked(ev -> {
+                Circle circle = (Circle) ev.getTarget();
+                int y = GridPane.getRowIndex(circle);
+                int x = GridPane.getColumnIndex(circle);
+                gameSession.setCurrentPawn((Pawn)board.getCells()[y][x].getIsOccupiedBy());
+                gameSession.getCurrentPlayer().movePawn(gameSession.getCurrentPawn(), board, dice);
+                refreshBoard();
+            });*/
 
         });
     }
@@ -97,8 +106,6 @@ public class GamePresenter {
                         Circle circle = (Circle) ev.getTarget();
                         int y = GridPane.getRowIndex(circle);
                         int x = GridPane.getColumnIndex(circle);
-                        System.out.println(x + " " + y);
-
                         cells[y][x].setIsOccupiedBy(gameSession.getCurrentPawn());
                         gameSession.getCurrentPawn().setPosition(y, x);
                         refreshBoard();

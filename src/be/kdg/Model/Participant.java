@@ -54,9 +54,9 @@ public abstract class Participant {
 
     }
 
-    public void movePawn(int index, Board board, Dice dice){
+    public void movePawn(Pawn pawn, Board board, Dice dice){
         validCells = new ArrayList<>();
-        this.setValidCellToMoveTo(dice.getValue(), pawns.get(index).getY(), pawns.get(index).getX(), null, board, validCells);
+        this.setValidCellToMoveTo(dice.getValue(), pawn.getY(), pawn.getX(), null, board, validCells);
         for (int i = 0; i < validCells.size(); i++) {
             board.getCells()[validCells.get(i).getY()][validCells.get(i).getX()].setPossiblePosition(true);
         }
