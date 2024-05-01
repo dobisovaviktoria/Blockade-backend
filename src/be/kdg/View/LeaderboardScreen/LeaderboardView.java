@@ -129,7 +129,7 @@ public class LeaderboardView extends BorderPane {
         DBConnection dbConnection = new DBConnection();
         Connection conn = dbConnection.getConnection();
         try {
-            String query = "SELECT distinct player.player_name, player.number_of_wins, player.number_of_losses, number_of_wins/(number_of_wins+number_of_losses)*100, avg(moves.move_duration) as avg_move_duration, AVG(move_counts.num_moves) AS avg_moves_per_game " +
+            String query = "SELECT distinct player.player_name, player.number_of_wins, player.number_of_losses, number_of_wins/(number_of_wins+number_of_losses)*100, AVG(move_counts.num_moves) AS avg_moves_per_game, avg(moves.move_duration) as avg_move_duration " +
                     "FROM player " +
                     "JOIN moves on player.id = moves.player_id " +
                     "JOIN ("+

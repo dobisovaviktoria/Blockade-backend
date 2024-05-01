@@ -38,10 +38,11 @@ public class LeaderboardPresenter {
         }
     }
     public void addEventHandlers(){
-        leaderboardView.getGoBackButton().setOnAction(e -> {
+        leaderboardView.getGoBackButton().setOnMouseClicked(e -> {
             StartScreenView startScreenView = new StartScreenView();
             leaderboardView.getScene().setRoot(startScreenView);
             StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
+            startScreenView.getScene().getWindow();
         });
 
         leaderboardView.getShowGraphButton().setOnAction(e -> {
@@ -59,7 +60,7 @@ public class LeaderboardPresenter {
             PlayerHistoryView playerHistoryView = new PlayerHistoryView();
             leaderboardView.getScene().setRoot(playerHistoryView);
             PlayerHistoryPresenter playerHistoryPresenter= new PlayerHistoryPresenter(playerHistoryView);
-
+            playerHistoryView.getScene().getWindow();
 
         });
 

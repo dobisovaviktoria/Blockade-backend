@@ -23,6 +23,15 @@ public class InstructionsView extends BorderPane {
         Font font = Font.font("Lucida Bright", FontWeight.BOLD, 20);
         Font font2 = Font.font("Lucida Bright", 14);
 
+        private static final String buttonStyle = """
+                -fx-background-color: #170711;
+                -fx-text-fill: white;
+                -fx-font-size: 20px;
+                -fx-padding: 8px 15px;
+                -fx-border-radius: 20px;
+                -fx-background-radius: 20px;
+            """;
+
         public InstructionsView(){
             initialiseNodes();
             layoutNodes();
@@ -30,13 +39,7 @@ public class InstructionsView extends BorderPane {
 
         public void initialiseNodes(){
             goBackButton = new Button("Go back");
-            goBackButton.setStyle("""
-                    -fx-background-color: #9CC993;
-                        -fx-text-fill: black;
-                        -fx-font-size: 14px;
-                        -fx-padding: 8px 15px;
-                        -fx-border-radius: 20px;
-                        -fx-background-radius: 20px;\s""");
+            goBackButton.setStyle(buttonStyle);
 
             objectiveTitle = new Text("OBJECTIVE");
             objectiveTitle.setFont(font);
@@ -62,7 +65,7 @@ public class InstructionsView extends BorderPane {
             textBox.getChildren().addAll(gameEndText);
 
             setBackground(new Background(new BackgroundImage(
-                    new Image("/img/background.jpg"),
+                    new Image("/img/BG.png"),
                     BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
                     BackgroundPosition.CENTER, new BackgroundSize(Main.screenWidth,Main.screenHeight, false, false,
                     false, false))));
