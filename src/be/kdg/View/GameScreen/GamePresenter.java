@@ -175,28 +175,28 @@ public class GamePresenter {
             int totalPawn = 5;
             if (colour.equalsIgnoreCase("red")){
                 for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
-                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Color.RED.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Color.RED.getStartY()){
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.RED.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.RED.getStartY()){
                         totalPawn--;
                     }
                 }
                 boardView.setTotalPawnsArray(0,totalPawn);
             } else if (colour.equalsIgnoreCase("green")) {
                 for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
-                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Color.GREEN.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Color.GREEN.getStartY()){
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.GREEN.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.GREEN.getStartY()){
                         totalPawn--;
                     }
                 }
                 boardView.setTotalPawnsArray(1,totalPawn);
             } else if (colour.equalsIgnoreCase("yellow")) {
                 for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
-                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Color.YELLOW.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Color.YELLOW.getStartY()){
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.YELLOW.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.YELLOW.getStartY()){
                         totalPawn--;
                     }
                 }
                 boardView.setTotalPawnsArray(2,totalPawn);
             } else {
                 for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
-                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Color.BLUE.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Color.BLUE.getStartY()){
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.BLUE.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.BLUE.getStartY()){
                         totalPawn--;
                     }
                 }
