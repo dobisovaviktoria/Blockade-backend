@@ -68,6 +68,7 @@ public class GamePresenter {
             gameSession.clearValidCells();
             refreshBoard();
 
+            boardView.availablePawns(gameSession.getCurrentPlayer());
             getPawnsOutOFHouse();
             movePieceOnBoard();
         });
@@ -99,7 +100,6 @@ public class GamePresenter {
             if (gameSession.getCurrentPiece() != null){
                 // we keep track of last pawn clicked
                 gameSession.getCurrentPlayer().movePawn((Pawn) gameSession.getCurrentPiece(), board, dice);
-                System.out.println(board);
                 refreshBoard();
             }
 
@@ -107,6 +107,7 @@ public class GamePresenter {
             gameOver();
         });
     }
+
     private void movePieceOnBoard() {
         boardView.setOnMouseClicked(event -> {
             try{

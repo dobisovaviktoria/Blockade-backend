@@ -3,8 +3,11 @@ package be.kdg.View.GameScreen;
 import be.kdg.Main;
 import be.kdg.Model.Board;
 import be.kdg.Model.Colors;
+import be.kdg.Model.Player;
 import be.kdg.View.Constants;
 import javafx.geometry.Insets;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.effect.Glow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -151,6 +154,27 @@ public class BoardView extends GridPane {
                     cell.setFill(Color.TRANSPARENT);
                 }
                 add(cell, col, row);
+            }
+        }
+    }
+
+    public void availablePawns(Player currentPlayer){
+        if (currentPlayer.getColor().toString().equalsIgnoreCase("red")){
+            redPawns.setEffect(new DropShadow());
+        } else if (currentPlayer.getColor().toString().equalsIgnoreCase("yellow")) {
+            yellowPawn.setEffect(new DropShadow());
+        } else if (currentPlayer.getColor().toString().equalsIgnoreCase("green")) {
+            greenPawn.setEffect(new DropShadow());
+        } else {
+            redPawns.setEffect(new DropShadow());
+        }
+
+        for (int i = 0; i < currentPlayer.getPawns().size(); i++) {
+            if (currentPlayer.getPawns().get(i).getY() != currentPlayer.getPawns().get(i).getStartY()){
+                Circle cell = new Circle(CELL_SIZE);
+                cell.setFill(currentPlayer.getPawns().get(i).getColor().getPaint());
+                cell.setEffect(new DropShadow());
+                add(cell, currentPlayer.getPawns().get(i).getX(), currentPlayer.getPawns().get(i).getY());
             }
         }
     }
