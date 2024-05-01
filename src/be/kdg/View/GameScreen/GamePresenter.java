@@ -128,10 +128,11 @@ public class GamePresenter {
         refreshBoard();
     }
     private void movePawnAndHandleOccupiedPawn(Piece currentPiece, int x, int y){
-        Pawn pawn = (Pawn) currentPiece;
+        Pawn pawn = (Pawn) board.getCells()[y][x].getIsOccupiedBy();
         movePieceToEmptyCell(currentPiece, x, y);
+        // send back the occupied pawn to it's starting position
         pawn.setX(pawn.getStartX());
-        pawn.setY(pawn.getY());
+        pawn.setY(pawn.getStartY());
         refreshBoard();
     }
 
