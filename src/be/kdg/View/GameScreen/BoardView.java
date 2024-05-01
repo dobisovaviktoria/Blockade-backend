@@ -1,7 +1,6 @@
 package be.kdg.View.GameScreen;
 
 import be.kdg.Main;
-import be.kdg.Model.Block;
 import be.kdg.Model.Board;
 import be.kdg.Model.Colors;
 import be.kdg.View.Constants;
@@ -35,7 +34,7 @@ public class BoardView extends GridPane {
 
     private Board board;
     private static final String buttonStyle = """
-                -fx-background-colors: #170711;
+                -fx-background-color: #170711;
                 -fx-text-fill: white;
                 -fx-font-size: 14px;
                 -fx-border-radius: 20px;

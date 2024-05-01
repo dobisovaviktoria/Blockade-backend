@@ -1,5 +1,6 @@
 package be.kdg.View.LoginScreen;
 
+import be.kdg.Main;
 import be.kdg.View.Constants;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -63,7 +64,7 @@ public class LoginScreenView extends GridPane {
         //Start button
         startButton = new Button("Start");}
     private static final String buttonStyle = """
-                -fx-background-colors: #170711;
+                -fx-background-color: #170711;
                 -fx-text-fill: white;
                 -fx-font-size: 14px;
                 -fx-padding: 8px 10px;
@@ -110,6 +111,11 @@ public class LoginScreenView extends GridPane {
         setHgap(Constants.H_GAP_LOGIN_SCREEN);
         setVgap(Constants.V_GAP_LOGIN_SCREEN);
 
+        //setting the background
+        setBackground(new Background(new BackgroundImage(new Image("/img/BG.png"),
+                BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER, new BackgroundSize(Main.screenWidth,Main.screenHeight, false, false,
+                false, false))));
 
         Glow glow = new Glow();
         glow.setLevel(1.4); // Adjust glow intensity as needed

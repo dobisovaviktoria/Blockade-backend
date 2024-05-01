@@ -30,7 +30,7 @@ public class WinnerScreenView extends BorderPane {
     public Text getWinnerName() {return winnerName;}
     public Text getDuration(){return duration;}
     private static final String buttonStyle = """
-                -fx-background-colors: #170711;
+                -fx-background-color: #170711;
                 -fx-text-fill: white;
                 -fx-font-size: 18px;
                 -fx-padding: 10px 12px;
