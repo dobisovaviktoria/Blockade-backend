@@ -34,7 +34,19 @@ public class GameSession {
     }
 
     public void startGameLoop() {
-        Participant player = getPlayers().get(whichPlayer);
+        while (!gameOver)   {
+            for (Participant participant : players)   {
+                if (participant instanceof AIOpponent)  {
+                    System.out.println("AI making a move");
+                    // TODO determine the facts & fire rule -> end of turn
+                } else {
+                    participant.turn(dice);
+                    currentPlayer = (Player) participant;
+                    currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves() + 1);
+                }
+            }
+        }
+        /*Participant player = getPlayers().get(whichPlayer);
         if (player instanceof AIOpponent) {
             player.turn(dice);
             //player.movePawn();
@@ -50,7 +62,7 @@ public class GameSession {
             } else {
                 whichPlayer = 0;
             }
-        }
+        }*/
     }
 
 
@@ -113,5 +125,32 @@ public class GameSession {
         if (this.currentPlayer.validCells != null){
             this.currentPlayer.validCells.clear();
         }
+    }
+
+    public boolean endMoveAIPossible() {
+        // TODO how do I know which player's turn it is
+        return false;
+    }
+
+    public boolean endMovePlayerPossible() {
+        return false;
+    }
+
+    public boolean otherFactPossible() {
+        return false;
+    }
+
+    public boolean endWinningPositionAIPossible() {
+        return false;
+    }
+
+    public boolean endWinningPositionPlayerPossible() {
+        return false;
+    }
+
+    public void determineRandomMove(Move move) {
+    }
+
+    public void determineEndMove(Move move) {
     }
 }
