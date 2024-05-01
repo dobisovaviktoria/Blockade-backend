@@ -110,6 +110,8 @@ public class GamePresenter {
                 movePieceToEmptyCell(currentPiece, x, y);
             } else if (clickedCell.getIsOccupiedBy() instanceof Block && clickedCell.isPossiblePosition()) {
                 movePawnAndHandleBlock(currentPiece, x, y);
+            } else if (clickedCell.getIsOccupiedBy() instanceof Pawn && clickedCell.isPossiblePosition()) {
+                movePawnAndHandleOccupiedPawn(currentPiece, x, y);
             } else if (clickedCell.getIsOccupiedBy() instanceof Pawn) {
                 setCurrentPawnAndRefreshBoard(clickedCell);
             }
@@ -123,6 +125,13 @@ public class GamePresenter {
         cells[y][x].setIsOccupiedBy(currentPiece);
         currentPiece.setPosition(x, y);
         gameSession.clearValidCells();
+        refreshBoard();
+    }
+    private void movePawnAndHandleOccupiedPawn(Piece currentPiece, int x, int y){
+        Pawn pawn = (Pawn) currentPiece;
+        movePieceToEmptyCell(currentPiece, x, y);
+        pawn.setX(pawn.getStartX());
+        pawn.setY(pawn.getY());
         refreshBoard();
     }
 
