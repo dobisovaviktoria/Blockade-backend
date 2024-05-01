@@ -54,6 +54,7 @@ public class Pawn extends Piece{
                 ;
     }
 
+    @Override
     public void setPosition(int column, int row) {
         this.x = column;
         this.y = row;

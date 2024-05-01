@@ -61,12 +61,6 @@ public abstract class Participant {
             board.getCells()[validCells.get(i).getY()][validCells.get(i).getX()].setPossiblePosition(true);
         }
     }
-
-    public void kickoutPlayer(Pawn pawn){
-        pawn.setPosition(pawn.getColor().getStartX(), pawn.getColor().getStartY());
-    }
-
-
     // Getters and setters
     public int getId() {
         return id;

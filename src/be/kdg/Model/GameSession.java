@@ -12,7 +12,7 @@ public class GameSession {
     private Player currentPlayer;
     private int whichPlayer = 0;
     private int duration;
-    private Pawn currentPawn;
+    private Piece currentPiece;
 
     public GameSession(ArrayList<Participant> players) {
         this.players = players;
@@ -22,6 +22,7 @@ public class GameSession {
         this.id = id;
         this.duration = duration;
         this.winner = winner;
+        this.currentPiece = null;
     }
 
     public ArrayList<Participant> getPlayers() {
@@ -93,20 +94,23 @@ public class GameSession {
         this.duration = duration;
     }
 
-    public Pawn getCurrentPawn() {
-        return currentPawn;
+    public Piece getCurrentPiece() {
+        return currentPiece;
     }
 
-    public void setCurrentPawn(Pawn currentPawn) {
-        this.currentPawn = currentPawn;
+    public void setCurrentPiece(Piece currentPiece) {
+        this.currentPiece = currentPiece;
     }
     public void clearValidCells(){
-        if (this.currentPlayer.getValidCells() != null ) {
-            for (Coordinate coordinate : this.currentPlayer.getValidCells()) {
-                int x = coordinate.getX();
-                int y = coordinate.getY();
-                board.getCells()[y][x].setPossiblePosition(false);
+        for (int row = 0; row < 14; row++) {
+            for (int col = 0; col < 17; col++) {
+                Cell cell = board.getCells()[row][col];
+                if (cell.isPossiblePosition()){
+                    cell.setPossiblePosition(false);
+                }
             }
+        }
+        if (this.currentPlayer.validCells != null){
             this.currentPlayer.validCells.clear();
         }
     }

@@ -62,7 +62,7 @@ public class GamePresenter {
             refreshBoard();
 
             getPawnsOutOFHouse();
-            movePawnOnBoard();
+            movePieceOnBoard();
         });
     }
 
@@ -84,45 +84,70 @@ public class GamePresenter {
             int whichPawn = -1;
             for (int i = 0; i < gameSession.getCurrentPlayer().getPawns().size(); i++) {
                 if (gameSession.getCurrentPlayer().getPawns().get(i).getY() == gameSession.getCurrentPlayer().getColor().getStartY()){
-                    gameSession.setCurrentPawn(gameSession.getCurrentPlayer().getPawns().get(i));
+                    gameSession.setCurrentPiece(gameSession.getCurrentPlayer().getPawns().get(i));
                     whichPawn = i;
                     break;
                 }
             }
-            if (gameSession.getCurrentPawn() != null){
+            if (gameSession.getCurrentPiece() != null){
                 // we keep track of last pawn clicked
-                gameSession.getCurrentPlayer().movePawn(gameSession.getCurrentPawn(), board, dice);
+                gameSession.getCurrentPlayer().movePawn((Pawn) gameSession.getCurrentPiece(), board, dice);
                 System.out.println(board);
                 refreshBoard();
             }
         });
     }
-    private void movePawnOnBoard(){
-        boardView.setOnMouseClicked(ev ->{
-                        Circle circle = (Circle) ev.getTarget();
-                        int y = GridPane.getRowIndex(circle);
-                        int x = GridPane.getColumnIndex(circle);
-                        // a cell is a possible position and not occupied
+    private void movePieceOnBoard() {
+        boardView.setOnMouseClicked(event -> {
+            Circle circle = (Circle) event.getTarget();
+            int y = GridPane.getRowIndex(circle);
+            int x = GridPane.getColumnIndex(circle);
 
-                        // the cell is occupied (we will look for possible positions to move it to)
-                        if (board.getCells()[y][x].getIsOccupiedBy() != null){
-                            // set it as current pawn to track it later
-                            gameSession.setCurrentPawn((Pawn) board.getCells()[y][x].getIsOccupiedBy());
-                            // check any possible position and put it in model
-                            gameSession.getCurrentPlayer().movePawn(gameSession.getCurrentPawn(), board, dice);
-                            // refresh the bordView to apply the changes
-                            refreshBoard();
+            Cell clickedCell = board.getCells()[y][x];
+            Piece currentPiece = gameSession.getCurrentPiece();
 
-                        }else if (board.getCells()[y][x].isPossiblePosition() && board.getCells()[y][x].getIsOccupiedBy() == null ) {
-                            int oldY = gameSession.getCurrentPawn().getY();
-                            int oldX = gameSession.getCurrentPawn().getX();
-                            cells[oldY][oldX].setIsOccupiedBy(null);
-                            cells[y][x].setIsOccupiedBy(gameSession.getCurrentPawn());
-                            gameSession.getCurrentPawn().setPosition(x, y);
-                            gameSession.clearValidCells();
-                            refreshBoard();
-                        }});
+            if (clickedCell.getIsOccupiedBy() == null && clickedCell.isPossiblePosition()) {
+                movePieceToEmptyCell(currentPiece, x, y);
+            } else if (clickedCell.getIsOccupiedBy() instanceof Block && clickedCell.isPossiblePosition()) {
+                movePawnAndHandleBlock(currentPiece, x, y);
+            } else if (clickedCell.getIsOccupiedBy() instanceof Pawn) {
+                setCurrentPawnAndRefreshBoard(clickedCell);
+            }
+        });
     }
+
+    private void movePieceToEmptyCell(Piece currentPiece, int x, int y) {
+        int oldY = currentPiece.getY();
+        int oldX = currentPiece.getX();
+        cells[oldY][oldX].setIsOccupiedBy(null);
+        cells[y][x].setIsOccupiedBy(currentPiece);
+        currentPiece.setPosition(x, y);
+        gameSession.clearValidCells();
+        refreshBoard();
+    }
+
+    private void movePawnAndHandleBlock(Piece currentPiece, int x, int y) {
+        Block block = (Block) board.getCells()[y][x].getIsOccupiedBy();
+        movePieceToEmptyCell(currentPiece, x, y);
+        gameSession.setCurrentPiece(block);
+        for (int row = 0; row < 13; row++) {
+            for (int col = 0; col< 17; col++) {
+                Cell cell = board.getCells()[row][col];
+                if (cell.getIsOccupiedBy() == null) {
+                    cell.setPossiblePosition(true);
+                }
+            }
+        }
+        System.out.println(board);
+        refreshBoard();
+    }
+
+    private void setCurrentPawnAndRefreshBoard(Cell clickedCell) {
+        gameSession.setCurrentPiece(clickedCell.getIsOccupiedBy());
+        gameSession.getCurrentPlayer().movePawn((Pawn) gameSession.getCurrentPiece(), board, dice);
+        refreshBoard();
+    }
+
 
     private void refreshBoard(){
         boardView.getChildren().removeIf(node -> node instanceof Circle);

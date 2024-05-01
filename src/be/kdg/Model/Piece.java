@@ -33,4 +33,6 @@ public class Piece {
     public void setColor(Colors color) {
         this.color = color;
     }
+
+    public void setPosition(int x, int y) {}
 }
