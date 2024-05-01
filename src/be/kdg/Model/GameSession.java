@@ -11,9 +11,9 @@ public class GameSession {
     private Dice dice = new Dice();
     private ArrayList<Participant> players;
     private Player currentPlayer;
-    List<Coordinate> validCells;
     private int whichPlayer = 0;
     private int duration;
+    private Piece currentPiece;
 
     public GameSession(ArrayList<Participant> players) {
         this.players = players;
@@ -23,6 +23,7 @@ public class GameSession {
         this.id = id;
         this.duration = duration;
         this.winner = winner;
+        this.currentPiece = null;
     }
 
     public ArrayList<Participant> getPlayers() {
@@ -34,22 +35,17 @@ public class GameSession {
     }
 
     public void startGameLoop() {
-
-        System.out.println(board);
         Participant player = getPlayers().get(whichPlayer);
         if (player instanceof AIOpponent) {
             player.turn(dice);
             //player.movePawn();
             // let rule based system handle deciding what pawn to move where
         } else {
-            if (validCells != null) {
-                validCells.clear();
-            }
+
             currentPlayer = (Player) player;
             player.turn(dice);
-            player.movePawn(1, board, dice);
+            //player.movePawn(1, board, dice);
             currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves() + 1);
-            validCells = player.getValidCells();
             if (whichPlayer < getPlayers().size() - 1) {
                 whichPlayer++;
             } else {
@@ -58,10 +54,6 @@ public class GameSession {
         }
     }
 
-
-    public List<Coordinate> getValidCells() {
-        return validCells;
-    }
 
     public Dice getDice() {
         return dice;
@@ -101,5 +93,26 @@ public class GameSession {
 
     public void setDuration(int duration) {
         this.duration = duration;
+    }
+
+    public Piece getCurrentPiece() {
+        return currentPiece;
+    }
+
+    public void setCurrentPiece(Piece currentPiece) {
+        this.currentPiece = currentPiece;
+    }
+    public void clearValidCells(){
+        for (int row = 0; row < 14; row++) {
+            for (int col = 0; col < 17; col++) {
+                Cell cell = board.getCells()[row][col];
+                if (cell.isPossiblePosition()){
+                    cell.setPossiblePosition(false);
+                }
+            }
+        }
+        if (this.currentPlayer.validCells != null){
+            this.currentPlayer.validCells.clear();
+        }
     }
 }

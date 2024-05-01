@@ -6,8 +6,8 @@ public class Player extends Participant {
     private int losses;
     private float numberOfMoves;
 
-    public Player(String name, Color color) {
-        super(name, color);
+    public Player(String name, Colors colors) {
+        super(name, colors);
     }
 
     public Player(String name){super(name);}
