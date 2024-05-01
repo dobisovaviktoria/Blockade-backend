@@ -36,10 +36,10 @@ public class Main extends Application {
         Connection connection = dbConnection.getConnection();
 
 
-//        StartScreenView startScreenView = new StartScreenView();
-//        Scene scene = new Scene (startScreenView);
-//        primaryStage.setScene(scene);
-//        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
+        StartScreenView startScreenView = new StartScreenView();
+        Scene scene = new Scene (startScreenView);
+        primaryStage.setScene(scene);
+        StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
 
 
 
@@ -49,14 +49,14 @@ public class Main extends Application {
 //        PlayerHistoryPresenter playerHistoryPresenter = new PlayerHistoryPresenter(playerHistoryView);
 //        primaryStage.setScene(scene);
 //        primaryStage.setResizable(true);
+//
 
+//        ////Outliers graph
 
-        ////Outliers graph
-
-        OutliersGraphView outliersGraphView = new OutliersGraphView();
-        OutliersGraphPresenter outliersGraphPresenter  = new OutliersGraphPresenter(outliersGraphView);
-        Scene scene = new Scene(outliersGraphView);
-        primaryStage.setScene(scene);
+//        OutliersGraphView outliersGraphView = new OutliersGraphView();
+//        OutliersGraphPresenter outliersGraphPresenter  = new OutliersGraphPresenter(outliersGraphView);
+//        Scene scene = new Scene(outliersGraphView);
+//        primaryStage.setScene(scene);
 
 
         primaryStage.setTitle("Blockade");

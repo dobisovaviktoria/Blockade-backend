@@ -9,18 +9,18 @@ values ('player1', 2, 1),
 returning *;
 
 insert into game(game_id, winner, duration, date_and_time)
-values (1, 'player1', 512, '2024-01-31'),
-       (2, 'player2', 771, '2024-02-02'),
-       (3, 'player3', 581, '2023-11-30'),
-       (4, 'player4', 612, '2024-01-31'),
-       (5, 'player5', 873, '2023-12-31'),
-       (6, 'player6', 331, '2023-12-31')
+values (19, 'player1', 9, '2024-01-31'),
+       (21, 'player2', 45, '2024-02-02'),
+       (31, 'player3', 581, '2023-11-30'),
+       (4, 'player4', 61, '2024-01-31'),
+       (5, 'player5', 80, '2023-12-31'),
+       (6, 'player6', 1, '2023-12-31')
 returning *;
 
 insert into moves(player_id, game_id, move_duration)
-values (1, 3, 120),
+values (1, 3, 12),
        (5, 2, 160),
-       (4, 1, 170),
-       (2, 4, 133),
-       (3, 5, 127)
+       (4, 1, 1000),
+       (2, 4, 13),
+       (3, 5, 12)
 returning *;

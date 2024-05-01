@@ -28,7 +28,7 @@ public class PlayerHistoryPresenter {
             List<String> playerNames = fetchAllPlayerNames();
             playerHistoryView.setPlayerNames(FXCollections.observableArrayList(playerNames));
         } catch (SQLException e) {
-            e.printStackTrace();
+            e.printStackTrace();  // Consider replacing with a logger
         }
     }
 
@@ -39,14 +39,14 @@ public class PlayerHistoryPresenter {
         });
 
         playerHistoryView.getGoBackButton().setOnAction(actionEvent -> {
-            LeaderboardView leaderboardView = null;
+            LeaderboardView leaderboardView;
             try {
                 leaderboardView = new LeaderboardView();
+                LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter(leaderboardView);
+                playerHistoryView.getScene().setRoot(leaderboardView);
             } catch (SQLException e) {
-                throw new RuntimeException(e);
+                throw new RuntimeException(e);  // Consider more specific error handling or logging
             }
-            LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter(leaderboardView);
-            playerHistoryView.getScene().setRoot(leaderboardView);
         });
     }
 
@@ -58,17 +58,16 @@ public class PlayerHistoryPresenter {
             histories.forEach(history -> formattedHistories.add(Arrays.asList(history)));
             playerHistoryView.displayHistory(formattedHistories);
         } catch (SQLException e) {
-            e.printStackTrace();
+            e.printStackTrace();  // Consider replacing with a logger
         }
     }
 
     private List<String[]> fetchPlayerHistory(String playerName) throws SQLException {
         String query = """
         SELECT 
-            p.player_name,
             g.game_id,
             g.date_and_time AS start_time,
-            g.winner,
+            (g.date_and_time + INTERVAL '1 minute' * g.duration) AS end_time,
             g.duration,
             COUNT(m.move_id) AS number_of_moves,
             AVG(m.move_duration) AS avg_move_duration
@@ -81,7 +80,7 @@ public class PlayerHistoryPresenter {
         WHERE
             p.player_name = ?
         GROUP BY 
-            p.player_name, g.game_id
+            g.game_id, g.date_and_time, g.duration  -- Corrected GROUP BY clause
         ORDER BY 
             g.date_and_time DESC;
         """;
@@ -89,16 +88,15 @@ public class PlayerHistoryPresenter {
         List<String[]> historyData = new ArrayList<>();
         try (Connection connection = DBConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(query)) {
-            statement.setString(1, playerName);
+            statement.setString(1, playerName);  // Set playerName to filter results
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
                 DecimalFormat playTime = new DecimalFormat("#.##");
                 DecimalFormat moveDuration = new DecimalFormat("#.##");
                 String[] data = {
-                        resultSet.getString("player_name"),
                         resultSet.getString("game_id"),
                         resultSet.getString("start_time"),
-                      //  resultSet.getString("winner"),
+                        resultSet.getString("end_time"),
                         String.valueOf(resultSet.getInt("duration")),
                         String.valueOf(resultSet.getInt("number_of_moves")),
                         String.format("%.2f", resultSet.getDouble("avg_move_duration"))

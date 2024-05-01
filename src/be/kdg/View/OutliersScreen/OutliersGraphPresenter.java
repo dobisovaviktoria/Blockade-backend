@@ -1,13 +1,10 @@
 package be.kdg.View.OutliersScreen;
-
-import be.kdg.database.DBConnection;
 import javafx.application.Platform;
 import javafx.scene.chart.XYChart;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collections;
+import java.util.List;
 
 public class OutliersGraphPresenter {
     private OutliersGraphView outliersGraphView;
@@ -29,7 +26,8 @@ public class OutliersGraphPresenter {
         Platform.runLater(() -> {
             outliersGraphView.getDataSeries1().getData().clear();
             outliersGraphView.getDataSeries1().getData().addAll(series.getData());
-            outliersGraphView.addDataPointTooltips();
+            //outliersGraphView.addDataPointTooltips();
+
         });
     }
 
@@ -38,7 +36,8 @@ public class OutliersGraphPresenter {
     }
 
 
-    public XYChart.Series<Number, Number> getDataSeries1() {
-        return outliersGraphView.getDataSeries1();
-    }
+
+
+
+
 }
