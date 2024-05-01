@@ -1,5 +1,7 @@
 package be.kdg.Model;
 
+import be.kdg.Model.RuleBasedSystem.InferenceEngine;
+
 import java.util.*;
 
 public class GameSession {
@@ -10,7 +12,6 @@ public class GameSession {
     private Dice dice = new Dice();
     private ArrayList<Participant> players;
     private Player currentPlayer;
-    private int whichPlayer = 0;
     private int duration;
     private Piece currentPiece;
 
@@ -34,35 +35,25 @@ public class GameSession {
     }
 
     public void startGameLoop() {
-        while (!gameOver)   {
-            for (Participant participant : players)   {
-                if (participant instanceof AIOpponent)  {
-                    System.out.println("AI making a move");
-                    // TODO determine the facts & fire rule -> end of turn
+        InferenceEngine engine = new InferenceEngine();
+
+        while (!gameOver) {
+            System.out.println("game loop running...");
+            for (Participant participant : players) {
+                if (participant instanceof AIOpponent) {
+                    System.out.println("AI turn");
+                    /*engine.determineFacts(this);
+                    Pawn pawn = participant.getPawns().get(0);
+                    Move move = new Move(participant, pawn, pawn.getPosition(), new Coordinate(0, 12));
+                    engine.applyRules(this, move);*/
                 } else {
+                    System.out.println("player turn");
                     participant.turn(dice);
                     currentPlayer = (Player) participant;
                     currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves() + 1);
                 }
             }
         }
-        /*Participant player = getPlayers().get(whichPlayer);
-        if (player instanceof AIOpponent) {
-            player.turn(dice);
-            //player.movePawn();
-            // let rule based system handle deciding what pawn to move where
-        } else {
-
-            currentPlayer = (Player) player;
-            player.turn(dice);
-            //player.movePawn(1, board, dice);
-            currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves() + 1);
-            if (whichPlayer < getPlayers().size() - 1) {
-                whichPlayer++;
-            } else {
-                whichPlayer = 0;
-            }
-        }*/
     }
 
 
@@ -113,16 +104,17 @@ public class GameSession {
     public void setCurrentPiece(Piece currentPiece) {
         this.currentPiece = currentPiece;
     }
-    public void clearValidCells(){
+
+    public void clearValidCells() {
         for (int row = 0; row < 14; row++) {
             for (int col = 0; col < 17; col++) {
                 Cell cell = board.getCells()[row][col];
-                if (cell.isPossiblePosition()){
+                if (cell.isPossiblePosition()) {
                     cell.setPossiblePosition(false);
                 }
             }
         }
-        if (this.currentPlayer.validCells != null){
+        if (this.currentPlayer.validCells != null) {
             this.currentPlayer.validCells.clear();
         }
     }

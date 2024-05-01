@@ -8,6 +8,7 @@ public class Board {
 
     public static Cell[][] cells = new Cell[ROWS][COLUMNS];
     private int activePawn;
+    private final ArrayList<Block> blockades = new ArrayList<>();
 
 
     private void initialize() { // hardcoded until JavaFX
@@ -22,7 +23,7 @@ public class Board {
         for (int i = 0; i < COLUMNS; i++) {
             cells[1][i].setCell(true);
         }
-        cells[1][8].setIsOccupiedBy(new Block(1,8));
+        cells[1][8].setIsOccupiedBy(new Block(1, 8));
         // 2nd row
         cells[2][0].setCell(true);
         cells[2][16].setCell(true);
@@ -30,15 +31,15 @@ public class Board {
         for (int i = 0; i < COLUMNS; i++) {
             cells[3][i].setCell(true);
         }
-        cells[3][8].setIsOccupiedBy(new Block(3,8));
+        cells[3][8].setIsOccupiedBy(new Block(3, 8));
         // 4th row
-        cells[4][8].setIsOccupiedBy(new Block(4,8));
+        cells[4][8].setIsOccupiedBy(new Block(4, 8));
         cells[4][8].setCell(true);
         // 5th row
         for (int i = 6; i < 11; i++) {
             cells[5][i].setCell(true);
         }
-        cells[5][8].setIsOccupiedBy(new Block(5,8));
+        cells[5][8].setIsOccupiedBy(new Block(5, 8));
         // row 6
         cells[6][6].setCell(true);
         cells[6][10].setCell(true);
@@ -46,8 +47,8 @@ public class Board {
         for (int i = 4; i < 13; i++) {
             cells[7][i].setCell(true);
         }
-        cells[7][6].setIsOccupiedBy(new Block(7,6));
-        cells[7][10].setIsOccupiedBy(new Block(7,10));
+        cells[7][6].setIsOccupiedBy(new Block(7, 6));
+        cells[7][10].setIsOccupiedBy(new Block(7, 10));
         // row 8
         cells[8][4].setCell(true);
         cells[8][12].setCell(true);
@@ -65,10 +66,10 @@ public class Board {
             cells[11][i].setCell(true);
         }
         cells[11][0].setIsOccupiedBy(new Block(11, 0));
-        cells[11][4].setIsOccupiedBy(new Block(11,4));
-        cells[11][8].setIsOccupiedBy(new Block(11,8));
-        cells[11][12].setIsOccupiedBy(new Block(11,12));
-        cells[11][16].setIsOccupiedBy(new Block(11,16));
+        cells[11][4].setIsOccupiedBy(new Block(11, 4));
+        cells[11][8].setIsOccupiedBy(new Block(11, 8));
+        cells[11][12].setIsOccupiedBy(new Block(11, 12));
+        cells[11][16].setIsOccupiedBy(new Block(11, 16));
 
         // row 12
         cells[12][0].setCell(true);
@@ -89,6 +90,7 @@ public class Board {
 
     public Board() {
         initialize();
+        collectBlocks();
     }
 
 
@@ -109,6 +111,19 @@ public class Board {
     }
 
     // Other methods for managing barriers
+    public void collectBlocks() {
+        if (!blockades.isEmpty()) {
+            blockades.clear();
+        }
+        for (int i = 0; i < ROWS; i++) {
+            for (int j = 0; j < COLUMNS; j++) {
+                Piece piece = cells[i][j].getIsOccupiedBy();
+                if (piece instanceof Block) { // Check if the piece is an instance of Block
+                    blockades.add((Block) piece); // Cast and add to blockades
+                }
+            }
+        }
+    }
 
     @Override
     public String toString() {
@@ -126,7 +141,7 @@ public class Board {
         // Add grid rows with row numbers
         for (int i = 0; i < 15; i++) {
             // Add row number (1, 2, 3, ...) with padding
-            builder.append(String.format("%-" + cellPadding + "d", i )); // Add 1 to row index for 1-based numbering
+            builder.append(String.format("%-" + cellPadding + "d", i)); // Add 1 to row index for 1-based numbering
 
             // Add grid cells with padding
             for (int j = 0; j < 17; j++) {

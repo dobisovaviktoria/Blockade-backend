@@ -34,7 +34,6 @@ public class InferenceEngine {
         if (gameSession.endWinningPositionPlayerPossible()) {
             currentFacts.addFact(FactValues.WINNINGPOSITIONPLAYER);
         }
-        // Test code - examples - to be removed :
         currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
         currentFacts.addFact(FactValues.OTHERFACT);
     }
@@ -57,8 +56,6 @@ public class InferenceEngine {
                 }
             } while (i < currentRules.numberOfRules() && !ruleFired);
             if (!ruleFired) {
-                // Test code - to be removed!
-                System.out.println("No rules were fired!!");
                 gameSession.determineRandomMove(move);
             }
         } else {

@@ -7,9 +7,11 @@ import be.kdg.View.GameScreen.GamePresenter;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
 import be.kdg.database.DBOperations;
+import javafx.scene.control.Button;
 import javafx.scene.input.KeyCode;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Objects;
 
 public class LoginScreenPresenter {
@@ -80,10 +82,9 @@ public class LoginScreenPresenter {
                 loginScreenView.getName4().clear();
             }
         });
-        loginScreenView.getToggleAI1().setOnAction(actionEvent -> toggleAI());
-        loginScreenView.getToggleAI2().setOnAction(actionEvent -> toggleAI());
-        loginScreenView.getToggleAI3().setOnAction(actionEvent -> toggleAI());
-        loginScreenView.getToggleAI4().setOnAction(actionEvent -> toggleAI());
+        for (Button button : Arrays.asList(loginScreenView.getToggleAI1(), loginScreenView.getToggleAI2(), loginScreenView.getToggleAI3(), loginScreenView.getToggleAI4())) {
+            button.setOnAction(actionEvent -> toggleAI());
+        }
 
         loginScreenView.getStartButton().setOnAction(actionEvent -> {
             if (!participants.isEmpty()){
