@@ -43,6 +43,7 @@ public class Main extends Application {
 
 
 
+
 /////       Player History tester
 //        PlayerHistoryView playerHistoryView = new PlayerHistoryView();
 //        Scene scene = new Scene(playerHistoryView);
@@ -51,7 +52,7 @@ public class Main extends Application {
 //        primaryStage.setResizable(true);
 //
 
-//        ////Outliers graph
+
 
 //        OutliersGraphView outliersGraphView = new OutliersGraphView();
 //        OutliersGraphPresenter outliersGraphPresenter  = new OutliersGraphPresenter(outliersGraphView);

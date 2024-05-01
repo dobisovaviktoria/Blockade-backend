@@ -4,11 +4,10 @@ import java.util.ArrayList;
 
 public class Board {
     static final int COLUMNS = 17;
-    static final int ROWS = 16; // TODO: refactor the rest of the code to use this
+    static final int ROWS = 16;
 
     public static Cell[][] cells = new Cell[ROWS][COLUMNS];
     private int activePawn;
-    private int duration;
 
 
     private void initialize() { // hardcoded until JavaFX
@@ -23,7 +22,7 @@ public class Board {
         for (int i = 0; i < COLUMNS; i++) {
             cells[1][i].setCell(true);
         }
-        cells[1][8].setBlocked(true);
+        cells[1][8].setIsOccupiedBy(new Block(1,8));
         // 2nd row
         cells[2][0].setCell(true);
         cells[2][16].setCell(true);
@@ -31,15 +30,15 @@ public class Board {
         for (int i = 0; i < COLUMNS; i++) {
             cells[3][i].setCell(true);
         }
-        cells[3][8].setBlocked(true);
+        cells[3][8].setIsOccupiedBy(new Block(3,8));
         // 4th row
-        cells[4][8].setBlocked(true);
+        cells[4][8].setIsOccupiedBy(new Block(4,8));
         cells[4][8].setCell(true);
         // 5th row
         for (int i = 6; i < 11; i++) {
             cells[5][i].setCell(true);
         }
-        cells[5][8].setBlocked(true);
+        cells[5][8].setIsOccupiedBy(new Block(5,8));
         // row 6
         cells[6][6].setCell(true);
         cells[6][10].setCell(true);
@@ -47,8 +46,8 @@ public class Board {
         for (int i = 4; i < 13; i++) {
             cells[7][i].setCell(true);
         }
-        cells[7][6].setBlocked(true);
-        cells[7][10].setBlocked(true);
+        cells[7][6].setIsOccupiedBy(new Block(7,6));
+        cells[7][10].setIsOccupiedBy(new Block(7,10));
         // row 8
         cells[8][4].setCell(true);
         cells[8][12].setCell(true);
@@ -65,11 +64,11 @@ public class Board {
         for (int i = 0; i < COLUMNS; i++) {
             cells[11][i].setCell(true);
         }
-        cells[11][0].setBlocked(true);
-        cells[11][4].setBlocked(true);
-        cells[11][8].setBlocked(true);
-        cells[11][12].setBlocked(true);
-        cells[11][16].setBlocked(true);
+        cells[11][0].setIsOccupiedBy(new Block(11, 0));
+        cells[11][4].setIsOccupiedBy(new Block(11,4));
+        cells[11][8].setIsOccupiedBy(new Block(11,8));
+        cells[11][12].setIsOccupiedBy(new Block(11,12));
+        cells[11][16].setIsOccupiedBy(new Block(11,16));
 
         // row 12
         cells[12][0].setCell(true);
@@ -89,7 +88,6 @@ public class Board {
     }
 
     public Board() {
-        //blockades = new ArrayList<>();
         initialize();
     }
 
@@ -108,14 +106,6 @@ public class Board {
 
     public void setActivePawn(int activePawn) {
         this.activePawn = activePawn;
-    }
-
-    public int getDuration() {
-        return duration;
-    }
-
-    public void setDuration(int duration) {
-        this.duration = duration;
     }
 
     // Other methods for managing barriers
