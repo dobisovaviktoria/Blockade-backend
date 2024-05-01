@@ -5,6 +5,9 @@ import be.kdg.View.InstructionsScreen.InstructionsPresenter;
 import be.kdg.View.InstructionsScreen.InstructionsView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
+import be.kdg.View.WinnerScreen.WinnerScreenPresenter;
+import be.kdg.View.WinnerScreen.WinnerScreenView;
+import be.kdg.database.DBOperations;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -25,6 +28,7 @@ public class GamePresenter {
     private GameSession gameSession;
     private Timer gametimer;
     private boolean clickedTwice = false;
+    private Timer oneMoveTimer;
 
     public GamePresenter(BoardView view, GameSession gameSession, Dice dice, Board board) {
         this.gameSession = gameSession;
@@ -51,7 +55,14 @@ public class GamePresenter {
 
         });
         boardView.getRollButton().setOnAction(e ->{
+            oneMoveTimer = new Timer();
+            oneMoveTimer.start();
+
+
             gameSession.startGameLoop();
+            Timeline stopTimeline = getTimeline();
+            stopTimeline.play();
+
             getTimeline();
 
             gameSession.clearValidCells();
@@ -91,6 +102,9 @@ public class GamePresenter {
                 System.out.println(board);
                 refreshBoard();
             }
+
+            DBOperations.insertMove(gameSession.getCurrentPlayer(), gameSession, oneMoveTimer.capture());
+            gameOver();
         });
     }
     private void movePieceOnBoard() {
@@ -112,6 +126,9 @@ public class GamePresenter {
                 } else if (clickedCell.getIsOccupiedBy() instanceof Pawn) {
                     setCurrentPawnAndRefreshBoard(clickedCell);
                 }
+
+                DBOperations.insertMove(gameSession.getCurrentPlayer(), gameSession, oneMoveTimer.capture());
+                gameOver();
             } catch (Exception ignored){
 
             }
@@ -149,7 +166,6 @@ public class GamePresenter {
                 }
             }
         }
-        System.out.println(board);
         refreshBoard();
     }
 
@@ -225,6 +241,43 @@ public class GamePresenter {
 
         return timeline; // Return the original timeline
     }
+
+    private void gameOver(){
+        if (cells[0][8].getIsOccupiedBy() != null) {
+            gameSession.setDuration((int) gametimer.capture());
+            gameSession.setGameOver(true);
+            gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
+
+            for (Participant participant: gameSession.getPlayers()) {
+                Player player = (Player) participant;
+                if (!player.getColor().toString().equalsIgnoreCase(gameSession.getWinner())){
+                    player.setLosses(player.getLosses()+1);
+                } else {
+                    player.setWins(player.getWins()+1);
+                }
+            }
+
+            for (be.kdg.Model.Colors color: be.kdg.Model.Colors.values()) {
+                if (color.toString().equalsIgnoreCase(gameSession.getWinner())){
+                    for (Participant participant:gameSession.getPlayers()) {
+                        if (participant.getColor().equals(color)){
+                            DBOperations.insertGame((Player) participant, gameSession);
+                        }
+                    }
+                }
+            }
+            for (Participant participant: gameSession.getPlayers()) {
+                DBOperations.insertPlayer((Player) participant);
+            }
+
+
+            WinnerScreenView winnerScreenView = new WinnerScreenView();
+            boardView.getScene().setRoot(winnerScreenView);
+            WinnerScreenPresenter winnerScreenPresenter = new WinnerScreenPresenter(winnerScreenView,gameSession);
+            winnerScreenView.getScene().getWindow();
+        }
+    }
+
 
     BoardView getBoardView() {
         return boardView;

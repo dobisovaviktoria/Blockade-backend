@@ -44,7 +44,6 @@ public class GameSession {
 
             currentPlayer = (Player) player;
             player.turn(dice);
-            //player.movePawn(1, board, dice);
             currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves() + 1);
             if (whichPlayer < getPlayers().size() - 1) {
                 whichPlayer++;
