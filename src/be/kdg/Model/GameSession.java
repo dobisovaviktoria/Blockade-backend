@@ -241,12 +241,45 @@ public class GameSession {
         /* For this method take the Pawn of currentParticant with the highest getY() and move take the valid move that will bring it closest to the goal.
         or just any move that will increase the Y coordinate.
          */
+        Pawn pawn = null;
+        Coordinate highestMove = null;
+        int maxYValue = Integer.MIN_VALUE;
+
+
+        Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
+        for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
+            List<Coordinate> list = entry.getValue();
+            for (Coordinate coordinate : list) {
+                if (coordinate.getY() > maxYValue) {
+                    maxYValue = coordinate.getY();
+                    pawn = entry.getKey();
+                    highestMove = coordinate;
+                }
+            }
+        }
+        // make the move
+        board.getCells()[pawn.getY()][pawn.getX()].setIsOccupiedBy(null);
+        board.getCells()[highestMove.getY()][highestMove.getX()].setIsOccupiedBy(pawn);
+        pawn.setPosition(highestMove.getX(), highestMove.getY());
+
     }
 
     public void determineEndMove(Move move) {
-        /* take the pawn with where validMove contains the goal cell: Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
+        /* take the pawn  where validMove contains the goal cell: Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
         and just move it in goal.
          */
+        Coordinate goalCoordinate = new Coordinate(0, 8);
+        Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
+        for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
+            List<Coordinate> list = entry.getValue();
+            if (list.contains(goalCoordinate)){
+                // make move to goad coordinate
+                board.getCells()[goalCoordinate.getY()][goalCoordinate.getX()].setIsOccupiedBy(entry.getKey());
+                board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
+                entry.getKey().setPosition(goalCoordinate.getX(), goalCoordinate.getY());
+                break;
+            }
+        }
     }
 
     //TODO: IMPORTANT these moves need to return booleans for applyRules() of InferenceEngine class to work properly.
@@ -256,17 +289,66 @@ public class GameSession {
         /* For this method take one of currenParticipants pawns with a blockade in it's validMoves. capture that pawn and place it
         in front of the winning players' pawn. May not always work. Normally inferenceEngine should then fire a randomMove()
         */
+        Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
+        for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
+            List<Coordinate> list = entry.getValue();
+            for (Coordinate coordinate : list) {
+                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof  Block){
+                    board.getCells()[coordinate.getY()][coordinate.getX()].setIsOccupiedBy(entry.getKey());
+                    board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
+                    entry.getKey().setPosition(coordinate.getX(), coordinate.getY());
+                    // reposition the block
+                    // set the cell returned from  { possibleBlockingCell() } to blocked
+                    return true;
+                }
+            }
+        }
         return false;
     }
+
+    // function to return a cell that when we put a block in it , we should block other player winning pawn.
+    /* public Cell possibleBlockingCell(){
+            return board.getCells()[y][x];
+    }*/
 
     public boolean capturePlayerPawn(Move move) {
         /* For this method if currentParticipant can capture another player's pawn. then capture it.
         */
+        Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
+        for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
+            List<Coordinate> list = entry.getValue();
+            for (Coordinate coordinate: list){
+                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof Pawn){
+                    board.getCells()[coordinate.getY()][coordinate.getX()].setIsOccupiedBy(entry.getKey());
+                    board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
+                    entry.getKey().setPosition(coordinate.getX(), coordinate.getY());
+
+                    // send occupied pawn back to base
+                    Pawn occupiedPawn = (Pawn) board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy();
+                    occupiedPawn.setPosition(occupiedPawn.getStartX(), occupiedPawn.getStartY());
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
     public boolean captureBlockade(Move move) {
         /* very similar to blockPlayerWinningMove() any random spot is fine actually */
+        Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
+        for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
+            List<Coordinate> list = entry.getValue();
+            for (Coordinate coordinate : list) {
+                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof  Block){
+                    board.getCells()[coordinate.getY()][coordinate.getX()].setIsOccupiedBy(entry.getKey());
+                    board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
+                    entry.getKey().setPosition(coordinate.getX(), coordinate.getY());
+                    // reposition the block
+                    // set random cell to blocked here
+                    return true;
+                }
+            }
+        }
         return false;
     }
 }
