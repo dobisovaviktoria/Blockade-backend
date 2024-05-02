@@ -27,14 +27,12 @@ public class InferenceEngine {
         if (gameSession.endMovePlayerPossible()) {
             currentFacts.addFact(FactValues.ENDMOVEPLAYER);
         }
-        if (gameSession.otherFactPossible()) {
+        if (gameSession.canCapturePlayerPawn()) {
             currentFacts.addFact(FactValues.OTHERFACT);
         }
-        if (gameSession.endWinningPositionAIPossible()) {
+        if (gameSession.winningPositionAI()) {
             currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
-        }
-        if (gameSession.endWinningPositionPlayerPossible()) {
-            currentFacts.addFact(FactValues.WINNINGPOSITIONPLAYER);
+
         }
         currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
         currentFacts.addFact(FactValues.OTHERFACT);

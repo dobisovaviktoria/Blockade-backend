@@ -1,6 +1,7 @@
 package be.kdg.Model;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class GameSession {
     private int id;
@@ -143,22 +144,24 @@ public class GameSession {
         return false;
     }
 
-    public boolean otherFactPossible() {
+    public boolean canCapturePlayerPawn() {
         return false;
     }
 
     public boolean winningPositionAI() {
-        Participant winning;
+        AtomicBoolean bool = new AtomicBoolean(true);
+        currentParticipant.getPawns().sort((p1, p2) -> Integer.compare(p1.getY(), p2.getY()));
+        int highestY = currentParticipant.getPawns().getFirst().getY();
         for (Participant participant : participants) {
             if (participant instanceof Player) {
-                participant.getPawns().forEach(Pawn::getY);
+                participant.getPawns().forEach(p -> {
+                    if (p.getY() < highestY) {
+                        bool.set(false);
+                    }
+                });
             }
         }
-        return false;
-    }
-
-    public boolean winningPositionPlayer() {
-        return false;
+        return bool.get();
     }
 
     public void determineRandomMove(Move move) {
