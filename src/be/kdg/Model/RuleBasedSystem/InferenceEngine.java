@@ -19,11 +19,9 @@ public class InferenceEngine {
 
     public void determineFacts(GameSession gameSession) {
         currentFacts.resetFacts();
-        currentFacts.setFactsEvolved(false);
         // Determine which FactValues are currently present on the given board
         if (gameSession.endMoveAIPossible()) {
             currentFacts.addFact(FactValues.ENDMOVEAI);
-            System.out.println("end move possible"); // delete later
         }
         if (gameSession.endMovePlayerPossible()) {
             currentFacts.addFact(FactValues.ENDMOVEPLAYER);
@@ -34,33 +32,25 @@ public class InferenceEngine {
         if (gameSession.winningPositionAI()) {
             currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
         }
-        currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
-        currentFacts.addFact(FactValues.OTHERFACT);
-    }
-
-    /**
-     * rules are ordered - stops when a rule has been fired and starts re-evaluating the rules when the facts have been changed.
-     */
-    public void applyRules(GameSession gameSession, Move move) {
-        if (currentFacts.factsObserved()) {
-            ruleFired = false;
-            int i;
-            do {
-                currentFacts.setFactsEvolved(false);
-                i = 0;
-                while (i < currentRules.numberOfRules() && !ruleFired && !currentFacts.factsChanged()) {
-                    if (currentRules.checkConditionRule(i, currentFacts)) {
-                        ruleFired = currentRules.fireActionRule(i, currentFacts, gameSession, move);
-                    }
-                    i++;
-                }
-            } while (i < currentRules.numberOfRules() && !ruleFired);
-            if (!ruleFired) {
-                gameSession.determineRandomMove(move);
-            }
-        } else {
-            gameSession.determineRandomMove(move);
+        if (gameSession.canCaptureBlockade()) {
+            currentFacts.addFact(FactValues.AICANCAPTUREBLOCK);
         }
     }
 
+    /**
+     * rules are ordered - stops when a rule has been fired.
+     */
+    public void applyRules(GameSession gameSession, Move move) {
+        ruleFired = false;
+        for (int i = 0; i < currentRules.numberOfRules() && !ruleFired; i++) {
+            if (currentRules.checkConditionRule(i, currentFacts)) {
+                ruleFired = currentRules.fireActionRule(i, currentFacts, gameSession, move);
+                break;  // Exit the loop as soon as a rule fires
+            }
+        }
+
+        if (!ruleFired) {
+            gameSession.determineRandomMove(move);
+        }
+    }
 }
