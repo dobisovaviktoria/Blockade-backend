@@ -238,20 +238,35 @@ public class GameSession {
     }
 
     public void determineRandomMove(Move move) {
+        /* For this method take the Pawn of currentParticant with the highest getY() and move take the valid move that will bring it closest to the goal.
+        or just any move that will increase the Y coordinate.
+         */
     }
 
     public void determineEndMove(Move move) {
+        /* take the pawn with where validMove contains the goal cell: Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
+        and just move it in goal.
+         */
     }
 
+    //TODO: IMPORTANT these moves need to return booleans for applyRules() of InferenceEngine class to work properly.
+    // If it worked return true otherwise false.
+
     public boolean blockPlayerWinningMove(Move move) {
+        /* For this method take one of currenParticipants pawns with a blockade in it's validMoves. capture that pawn and place it
+        in front of the winning players' pawn. May not always work. Normally inferenceEngine should then fire a randomMove()
+        */
         return false;
     }
 
     public boolean capturePlayerPawn(Move move) {
+        /* For this method if currentParticipant can capture another player's pawn. then capture it.
+        */
         return false;
     }
 
     public boolean captureBlockade(Move move) {
+        /* very similar to blockPlayerWinningMove() any random spot is fine actually */
         return false;
     }
 }
