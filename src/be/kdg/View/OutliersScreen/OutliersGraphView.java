@@ -3,12 +3,18 @@ package be.kdg.View.OutliersScreen;
 import be.kdg.Main;
 import be.kdg.database.DBConnection;
 import javafx.application.Platform;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.ScatterChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
-
+import javafx.scene.layout.HBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Polygon;
+import javafx.scene.shape.Circle;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -20,6 +26,8 @@ import java.util.List;
 public class OutliersGraphView extends BorderPane {
     NumberAxis xAxis;
     NumberAxis yAxis;
+    HBox label;
+    private Button goBackButton;
     ScatterChart<Number, Number> scatterChart;
     XYChart.Series<Number, Number> dataSeries1;
 
@@ -27,14 +35,30 @@ public class OutliersGraphView extends BorderPane {
         initialiseNodes();
         layoutNodes();
         Platform.runLater(this::highlightOutliers);
-        System.out.println("data retrieved");
     }
 
     private void initialiseNodes() {
+        goBackButton = new Button("Go Back");
         xAxis = new NumberAxis();
         xAxis.setLabel("Total Moves");
+
         yAxis = new NumberAxis();
         yAxis.setLabel("Average Duration");
+
+        label = new HBox(1);
+
+        Circle circle = new Circle(5); // Set the radius of the circle
+        circle.setFill(Color.TOMATO);
+
+        Polygon triangle = new Polygon();
+        triangle.getPoints().addAll(0.0, 10.0, 10.0, 10.0, 5.0, 0.0);
+        triangle.setFill(Color.GREEN);
+
+        Label outliers = new Label("Outliers");
+        Label normal = new Label("Normal Data");
+        Label spacing = new Label("          ");
+        label.getChildren().addAll(circle, normal, spacing, triangle, outliers);
+
         scatterChart = new ScatterChart<>(xAxis, yAxis);
         dataSeries1 = fetchData();
         scatterChart.getData().add(dataSeries1);
@@ -42,7 +66,10 @@ public class OutliersGraphView extends BorderPane {
     }
 
     private void layoutNodes() {
+        setTop(goBackButton);
         setCenter(scatterChart);
+        setBottom(label);
+        label.setAlignment(Pos.CENTER);
         scatterChart.setPrefSize(Main.screenWidth * 0.7, Main.screenHeight * 0.7);  // Adjusted to a proportion of screen size
     }
 
@@ -84,16 +111,13 @@ public class OutliersGraphView extends BorderPane {
         double iqr = q3-q1;
         double lowerBound = q1 - 1.5 * iqr;
         double upperBound = q3 + 1.5 * iqr;
-        System.out.println(lowerBound + upperBound);
         List<XYChart.Data<Number, Number>> outliers = new ArrayList<>();
         for (XYChart.Data<Number, Number> data : series.getData()) {
             double y = data.getYValue().doubleValue();
             if (y < lowerBound || y > upperBound) {
                 outliers.add(data);
-                System.out.println("outliers added");
             }
             else{
-                System.out.println("no outliers");
             }
         }
         return outliers;
@@ -105,25 +129,26 @@ public class OutliersGraphView extends BorderPane {
             outlier.nodeProperty().addListener((obs, oldNode, newNode) -> {
                 if (newNode != null) {
                     applyOutlierStyle(newNode);
-               //     System.out.println(" applied new node");
                 }
             });
             if (outlier.getNode() != null) {
                 applyOutlierStyle(outlier.getNode());
-           //     System.out.println(" applied  node");
             }
         }
     }
 
     private void applyOutlierStyle(Node node) {
-        node.setStyle("-fx-shape: 'M0 -5 L5 10 L-5 10 Z'; -fx-fill: black;");
+        node.setStyle("-fx-shape: 'M0 -5 L5 10 L-5 10 Z'; -fx-background-color: green");
         node.setScaleX(1.5);
         node.setScaleY(1.5);
-       // System.out.println("Style Applied: " + node.getStyle());
     }
 
 
     public XYChart.Series<Number, Number> getDataSeries1() {
         return dataSeries1;
+    }
+
+    public Button getGoBackButton() {
+        return goBackButton;
     }
 }

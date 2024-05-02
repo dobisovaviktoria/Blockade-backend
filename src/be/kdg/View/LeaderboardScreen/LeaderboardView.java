@@ -27,6 +27,7 @@ public class LeaderboardView extends BorderPane {
     private Button goBackButton;
     private Button showGraphButton;
     private Button showPlayerHistoryButton;
+    private Button showOutlierGraph;
     private GridPane leaderboardGrid;
     private ComboBox<String> filterBox;
     private Button filterButton;
@@ -56,8 +57,11 @@ public class LeaderboardView extends BorderPane {
         goBackButton = new Button("Go back");
         goBackButton.setStyle(buttonStyle);
 
-        showGraphButton = new Button("Show Graph");
+        showGraphButton = new Button("Show Winner Graph");
         showGraphButton.setStyle(buttonStyle);
+
+        showOutlierGraph = new Button("Show Outlier Graph");
+        showOutlierGraph.setStyle(buttonStyle);
 
         showPlayerHistoryButton = new Button("Show Player History");
         showPlayerHistoryButton.setStyle(buttonStyle);
@@ -99,7 +103,7 @@ public class LeaderboardView extends BorderPane {
         setCenter(leaderboardGrid);
 
         HBox bottom = new HBox();
-        bottom.getChildren().addAll(showGraphButton,showPlayerHistoryButton);
+        bottom.getChildren().addAll(showOutlierGraph, showGraphButton,showPlayerHistoryButton);
         setBottom(bottom);
         bottom.setAlignment(Pos.BOTTOM_CENTER);
         bottom.setSpacing(Main.screenWidth*0.01);
@@ -235,5 +239,9 @@ public class LeaderboardView extends BorderPane {
 
     public Button getShowPlayerHistoryButton() {
         return showPlayerHistoryButton;
+    }
+
+    public Button getShowOutlierGraph() {
+        return showOutlierGraph;
     }
 }

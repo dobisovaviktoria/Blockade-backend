@@ -2,6 +2,8 @@ package be.kdg.View.LeaderboardScreen;
 
 import be.kdg.View.GraphScreen.GraphScreenPresenter;
 import be.kdg.View.GraphScreen.GraphScreenView;
+import be.kdg.View.OutliersScreen.OutliersGraphPresenter;
+import be.kdg.View.OutliersScreen.OutliersGraphView;
 import be.kdg.View.PlayerHistoryScreen.PlayerHistoryPresenter;
 import be.kdg.View.PlayerHistoryScreen.PlayerHistoryView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
@@ -54,6 +56,13 @@ public class LeaderboardPresenter {
                 throw new RuntimeException(ex);
             }
             graphScreenView.getScene().getWindow().sizeToScene();
+        });
+
+        leaderboardView.getShowOutlierGraph().setOnAction(e -> {
+            OutliersGraphView outliersGraphView = new OutliersGraphView();
+            leaderboardView.getScene().setRoot(outliersGraphView);
+            OutliersGraphPresenter outliersGraphPresenter = new OutliersGraphPresenter(outliersGraphView);
+            outliersGraphView.getScene().getWindow().sizeToScene();
         });
 
         leaderboardView.getShowPlayerHistoryButton().setOnAction(actionEvent -> {

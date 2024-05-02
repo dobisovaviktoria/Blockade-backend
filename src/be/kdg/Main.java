@@ -2,11 +2,6 @@ package be.kdg;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-
-import be.kdg.View.OutliersScreen.OutliersGraphPresenter;
-import be.kdg.View.OutliersScreen.OutliersGraphView;
-import be.kdg.View.PlayerHistoryScreen.PlayerHistoryPresenter;
-import be.kdg.View.PlayerHistoryScreen.PlayerHistoryView;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
@@ -40,24 +35,6 @@ public class Main extends Application {
         Scene scene = new Scene (startScreenView);
         primaryStage.setScene(scene);
         StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
-
-
-
-
-/////       Player History tester
-//        PlayerHistoryView playerHistoryView = new PlayerHistoryView();
-//        Scene scene = new Scene(playerHistoryView);
-//        PlayerHistoryPresenter playerHistoryPresenter = new PlayerHistoryPresenter(playerHistoryView);
-//        primaryStage.setScene(scene);
-//        primaryStage.setResizable(true);
-//
-
-
-
-//        OutliersGraphView outliersGraphView = new OutliersGraphView();
-//        OutliersGraphPresenter outliersGraphPresenter  = new OutliersGraphPresenter(outliersGraphView);
-//        Scene scene = new Scene(outliersGraphView);
-//        primaryStage.setScene(scene);
 
 
         primaryStage.setTitle("Blockade");

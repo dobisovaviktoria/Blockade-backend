@@ -75,7 +75,7 @@ public class GraphScreenPresenter {
             graphScreenView.getScene().setRoot(leaderboardView);
             LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter(leaderboardView);
             leaderboardView.getScene().getWindow().setHeight(Main.screenHeight);
-            leaderboardView.getScene().getWindow().setWidth(Main.screenWidth);
+            leaderboardView.getScene().getWindow().setWidth(Main.screenWidth-180);
         });
     }
 }

@@ -1,43 +1,34 @@
 package be.kdg.View.OutliersScreen;
-import javafx.application.Platform;
-import javafx.scene.chart.XYChart;
+
+
+import be.kdg.Main;
+import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
+import be.kdg.View.LeaderboardScreen.LeaderboardView;
 
 import java.sql.SQLException;
-import java.util.Collections;
-import java.util.List;
 
 public class OutliersGraphPresenter {
     private OutliersGraphView outliersGraphView;
 
     public OutliersGraphPresenter(OutliersGraphView outliersGraphView) {
         this.outliersGraphView = outliersGraphView;
-        try {
-            updateView();
             addEventHandlers();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            // Handle exceptions, possibly update the view with an error message
-        }
-    }
-
-    private void updateView() throws SQLException {
-
-        XYChart.Series<Number, Number> series = outliersGraphView.fetchData();
-        Platform.runLater(() -> {
-            outliersGraphView.getDataSeries1().getData().clear();
-            outliersGraphView.getDataSeries1().getData().addAll(series.getData());
-            //outliersGraphView.addDataPointTooltips();
-
-        });
     }
 
     private void addEventHandlers() {
+        outliersGraphView.getGoBackButton().setOnAction(e -> {
+            LeaderboardView leaderboardView = null;
+            try {
+                leaderboardView = new LeaderboardView();
+            } catch (SQLException ex) {
+                throw new RuntimeException(ex);
+            }
+            outliersGraphView.getScene().setRoot(leaderboardView);
+            LeaderboardPresenter leaderboardPresenter = new LeaderboardPresenter(leaderboardView);
+            leaderboardView.getScene().getWindow().setHeight(Main.screenHeight);
+            leaderboardView.getScene().getWindow().setWidth(Main.screenWidth-180);
+        });
 
     }
-
-
-
-
-
 
 }
