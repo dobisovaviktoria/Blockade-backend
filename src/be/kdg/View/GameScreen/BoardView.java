@@ -166,7 +166,7 @@ public class BoardView extends GridPane {
         } else if (currentPlayer.getColor().toString().equalsIgnoreCase("green")) {
             greenPawn.setEffect(new DropShadow());
         } else {
-            redPawns.setEffect(new DropShadow());
+            bluePawn.setEffect(new DropShadow());
         }
 
         for (int i = 0; i < currentPlayer.getPawns().size(); i++) {
