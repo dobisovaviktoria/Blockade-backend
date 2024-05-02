@@ -1,6 +1,7 @@
 package be.kdg.View.GameScreen;
 
 import be.kdg.Model.*;
+import be.kdg.Model.RuleBasedSystem.InferenceEngine;
 import be.kdg.View.InstructionsScreen.InstructionsPresenter;
 import be.kdg.View.InstructionsScreen.InstructionsView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
@@ -23,6 +24,7 @@ public class GamePresenter {
     private Dice dice;
     private Board board;
     private GameSession gameSession;
+    private InferenceEngine inferenceEngine;
     private boolean clickedTwice = false;
 
     public GamePresenter(BoardView view, GameSession gameSession, Dice dice, Board board) {
@@ -30,6 +32,7 @@ public class GamePresenter {
         this.dice = dice;
         this.board = board;
         this.boardView = view;
+        inferenceEngine = new InferenceEngine();
         addEventHandlers();
     }
     public void addEventHandlers() {
@@ -60,7 +63,7 @@ public class GamePresenter {
         getPawnsOutOFHouse();
         movePieceOnBoard();
 
-        System.out.println("NExt participant is AI : " +  (gameSession.getNextParticipant() instanceof AIOpponent));
+        System.out.println("Next participant is AI : " +  (gameSession.getNextParticipant() instanceof AIOpponent));
         // Check if the next participant is an AI and trigger their turn
 
     }
@@ -75,6 +78,8 @@ public class GamePresenter {
         gameSession.currentParticipant.turn(dice);
         getTimeline();
         System.out.println(gameSession.currentParticipant + " rolled " + dice.getValue());
+        inferenceEngine.determineFacts(gameSession);
+        //inferenceEngine.applyRules(gameSession);
         gameSession.setNextParticipant();
     }
 

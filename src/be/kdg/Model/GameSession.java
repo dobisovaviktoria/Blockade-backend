@@ -8,19 +8,7 @@ public class GameSession {
     public String winner;
     private Board board = new Board();
     private Dice dice = new Dice();
-
-    public boolean isMoveMade() {
-        return moveMade;
-    }
-
-    public void setMoveMade(boolean moveMade) {
-        this.moveMade = moveMade;
-    }
-
     private boolean moveMade;
-
-
-
     private ArrayList<Participant> participants;
     public Participant currentParticipant;
     private int duration;
@@ -28,7 +16,7 @@ public class GameSession {
 
     public GameSession(ArrayList<Participant> participants) {
         this.participants = participants;
-        this.currentParticipant =  this.participants.getFirst();
+        this.currentParticipant = this.participants.getFirst();
         this.moveMade = false;
     }
 
@@ -47,19 +35,20 @@ public class GameSession {
         this.participants = players;
     }
 
-    public void setNextParticipant(){
+    public void setNextParticipant() {
         int indexOfPreviousParticipant = participants.indexOf(this.currentParticipant);
-        if (indexOfPreviousParticipant < participants.size() - 1 ){
+        if (indexOfPreviousParticipant < participants.size() - 1) {
             this.currentParticipant = participants.get(indexOfPreviousParticipant + 1);
-        }else {
+        } else {
             this.currentParticipant = participants.getFirst();
         }
     }
-    public Participant getNextParticipant(){
+
+    public Participant getNextParticipant() {
         int indexOfPreviousParticipant = participants.indexOf(this.currentParticipant);
-        if (indexOfPreviousParticipant < participants.size() - 1 ){
+        if (indexOfPreviousParticipant < participants.size() - 1) {
             return participants.get(indexOfPreviousParticipant + 1);
-        }else {
+        } else {
             return participants.getFirst();
         }
     }
@@ -67,9 +56,6 @@ public class GameSession {
     public ArrayList<Participant> getParticipants() {
         return participants;
     }
-
-
-
 
     public Dice getDice() {
         return dice;
@@ -119,6 +105,14 @@ public class GameSession {
         this.currentPiece = currentPiece;
     }
 
+    public boolean isMoveMade() {
+        return moveMade;
+    }
+
+    public void setMoveMade(boolean moveMade) {
+        this.moveMade = moveMade;
+    }
+
     public void clearValidCells() {
         for (int row = 0; row < 14; row++) {
             for (int col = 0; col < 17; col++) {
@@ -133,9 +127,9 @@ public class GameSession {
         }
     }
 
+    // if AI can finish the game
     public boolean endMoveAIPossible() {
-        // TODO how do I know which player's turn it is
-        return false;
+        return this.currentParticipant.getValidCells().contains(new Coordinate(0, 8));
     }
 
     public boolean endMovePlayerPossible() {

@@ -35,7 +35,7 @@ public abstract class Participant {
         dice.rollDice();
     }
 
-    private void setValidCellToMoveTo(int steps, int row, int column, String direction, Board board, List<Coordinate> validCells) {
+    protected void setValidCellToMoveTo(int steps, int row, int column, String direction, Board board, List<Coordinate> validCells) {
             if (steps == 0) {
                 validCells.add(new Coordinate(column, row));
             } else {
@@ -97,7 +97,7 @@ public abstract class Participant {
         return validCells;
     }
 
-    public void clearVaidCells(){
+    public void clearValidCells(){
 
     }
 

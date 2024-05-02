@@ -10,12 +10,14 @@ public class InferenceEngine {
     private FactsHandler currentFacts;
     private RulesHandler currentRules;
     private boolean ruleFired;
+
     public InferenceEngine() {
         currentFacts = new FactsHandler();
         currentRules = new RulesHandler();
         ruleFired = false;
     }
-    public void determineFacts (GameSession gameSession) {
+
+    public void determineFacts(GameSession gameSession) {
         currentFacts.resetFacts();
         currentFacts.setFactsEvolved(false);
         // Determine which FactValues are currently present on the given board
@@ -39,9 +41,9 @@ public class InferenceEngine {
     }
 
     /**
-     *   rules are ordered - stops when a rule has been fired and starts re-evaluating the rules when the facts have been changed.
+     * rules are ordered - stops when a rule has been fired and starts re-evaluating the rules when the facts have been changed.
      */
-    public void applyRules (GameSession gameSession, Move move) {
+    public void applyRules(GameSession gameSession, Move move) {
         if (currentFacts.factsObserved()) {
             ruleFired = false;
             int i;
