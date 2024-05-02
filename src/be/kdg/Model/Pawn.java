@@ -70,7 +70,7 @@ public class Pawn extends Piece {
     public String toString() {
         return "{ x=" + x +
                 ", y=" + y +
-                ", colors=" + colors + " }"
+                ", colors=" + getColor() + " }"
                 ;
     }
 

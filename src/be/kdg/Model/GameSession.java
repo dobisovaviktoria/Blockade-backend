@@ -1,7 +1,5 @@
 package be.kdg.Model;
 
-import be.kdg.Model.RuleBasedSystem.InferenceEngine;
-
 import java.util.*;
 
 public class GameSession {
@@ -10,13 +8,17 @@ public class GameSession {
     public String winner;
     private Board board = new Board();
     private Dice dice = new Dice();
-    private ArrayList<Participant> players;
-    private Player currentPlayer;
+
+
+
+    private ArrayList<Participant> participants;
+    public Participant currentParticipant;
     private int duration;
     private Piece currentPiece;
 
-    public GameSession(ArrayList<Participant> players) {
-        this.players = players;
+    public GameSession(ArrayList<Participant> participants) {
+        this.participants = participants;
+        this.currentParticipant =  this.participants.getFirst();
     }
 
     public GameSession(int id, int duration, String winner) {
@@ -27,42 +29,35 @@ public class GameSession {
     }
 
     public ArrayList<Participant> getPlayers() {
-        return players;
+        return participants;
     }
 
     public void setPlayers(ArrayList<Participant> players) {
-        this.players = players;
+        this.participants = players;
     }
 
-    public void startGameLoop() {
-        InferenceEngine engine = new InferenceEngine();
-
-        while (!gameOver) {
-            System.out.println("game loop running...");
-            for (Participant participant : players) {
-                if (participant instanceof AIOpponent) {
-                    System.out.println("AI turn");
-                    /*engine.determineFacts(this);
-                    Pawn pawn = participant.getPawns().get(0);
-                    Move move = new Move(participant, pawn, pawn.getPosition(), new Coordinate(0, 12));
-                    engine.applyRules(this, move);*/
-                } else {
-                    System.out.println("player turn");
-                    participant.turn(dice);
-                    currentPlayer = (Player) participant;
-                    currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves() + 1);
-                }
-            }
+    public void setNextParticipant(){
+        int indexOfPreviousParticipant = participants.indexOf(this.currentParticipant);
+        if (indexOfPreviousParticipant < participants.size() - 1 ){
+            this.currentParticipant = participants.get(indexOfPreviousParticipant + 1);
+        }else {
+            this.currentParticipant = participants.getFirst();
         }
     }
+
+    public ArrayList<Participant> getParticipants() {
+        return participants;
+    }
+
+
 
 
     public Dice getDice() {
         return dice;
     }
 
-    public Player getCurrentPlayer() {
-        return currentPlayer;
+    public Participant getCurrentParticipant() {
+        return currentParticipant;
     }
 
     public boolean isGameOver() {
@@ -114,8 +109,8 @@ public class GameSession {
                 }
             }
         }
-        if (this.currentPlayer.validCells != null) {
-            this.currentPlayer.validCells.clear();
+        if (this.currentParticipant.validCells != null) {
+            this.currentParticipant.validCells.clear();
         }
     }
 

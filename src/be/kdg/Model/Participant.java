@@ -22,6 +22,9 @@ public abstract class Participant {
     public Participant(String name){
         this.name = name;
     }
+    public boolean hasPawn(Pawn pawn){
+        return pawns.contains(pawn);
+    }
 
     private void initializePawns() {
         for (int i = 0; i < 5; i++) {
@@ -102,7 +105,6 @@ public abstract class Participant {
     public String toString() {
         return
                 "name='" + name + '\'' +
-                ", colors=" + colors +
-                ", pawns=" + pawns ;
+                ", colors=" + colors ;
     }
 }

@@ -32,40 +32,54 @@ public class GamePresenter {
         this.boardView = view;
         addEventHandlers();
     }
-    public void addEventHandlers(){
+    public void addEventHandlers() {
         boardView.getGoBackButton().setOnAction(e -> {
-            StartScreenView startScreenView = new StartScreenView();
-            boardView.getScene().setRoot(startScreenView);
-            StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
-            startScreenView.getScene().getWindow();
+            // Handle Go Back button action
         });
+
         boardView.getRules().setOnAction(e -> {
-            InstructionsView instructionsView= new InstructionsView();
-            boardView.getScene().setRoot(instructionsView);
-            InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView,gameSession, boardView);
-            instructionsView.getScene().getWindow();
-
+            // Handle Rules button action
         });
-        boardView.getRollButton().setOnAction(e ->{
-            gameSession.startGameLoop();
-            getTimeline();
 
-            gameSession.clearValidCells();
-            refreshBoard();
-
-            getPawnsOutOFHouse();
-            movePieceOnBoard();
+        // Set up the event handler for the Roll button
+        boardView.getRollButton().setOnAction(e -> {
+            handleRollButtonClick();
         });
+
+        handleCurrentAIParticipant();
     }
+
+    public void handleRollButtonClick() {
+        System.out.println("Current Participant is " + gameSession.getCurrentParticipant());
+        // Handle the "Roll" button click event for human player
+        gameSession.currentParticipant.turn(dice);
+        gameSession.getDice().setRolled(true);
+        getTimeline();
+        getPawnsOutOFHouse();
+        movePieceOnBoard();
+        // Check if the next participant is an AI and trigger their turn
+        handleCurrentAIParticipant();
+    }
+
+    public void handleCurrentAIParticipant() {
+        if (gameSession.getCurrentParticipant() instanceof AIOpponent) {
+            System.out.println("AI's turn. Automatically rolling the dice...");
+            gameSession.currentParticipant.turn(dice);
+            getTimeline();
+            System.out.println(gameSession.currentParticipant + "rolled " + dice.getValue());
+            gameSession.setNextParticipant();
+        }
+    }
+
 
     private void getPawnsOutOFHouse(){
 
         VBox pawnHouse;
-        if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("red")){
+        if (gameSession.getCurrentParticipant().getColor().toString().equalsIgnoreCase("red")){
             pawnHouse = boardView.getRedPawns();
-        } else if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("yellow")) {
+        } else if (gameSession.getCurrentParticipant().getColor().toString().equalsIgnoreCase("yellow")) {
             pawnHouse = boardView.getYellowPawn();
-        } else if (gameSession.getCurrentPlayer().getColor().toString().equalsIgnoreCase("green")) {
+        } else if (gameSession.getCurrentParticipant().getColor().toString().equalsIgnoreCase("green")) {
             pawnHouse = boardView.getGreenPawn();
         } else {
             pawnHouse = boardView.getBluePawn();
@@ -74,16 +88,16 @@ public class GamePresenter {
         pawnHouse.setOnMouseClicked(event -> {
             refreshBoard();
             int whichPawn = -1;
-            for (int i = 0; i < gameSession.getCurrentPlayer().getPawns().size(); i++) {
-                if (gameSession.getCurrentPlayer().getPawns().get(i).getY() == gameSession.getCurrentPlayer().getColor().getStartY()){
-                    gameSession.setCurrentPiece(gameSession.getCurrentPlayer().getPawns().get(i));
+            for (int i = 0; i < gameSession.getCurrentParticipant().getPawns().size(); i++) {
+                if (gameSession.getCurrentParticipant().getPawns().get(i).getY() == gameSession.getCurrentParticipant().getColor().getStartY()){
+                    gameSession.setCurrentPiece(gameSession.getCurrentParticipant().getPawns().get(i));
                     whichPawn = i;
                     break;
                 }
             }
             if (gameSession.getCurrentPiece() != null){
                 // we keep track of last pawn clicked
-                gameSession.getCurrentPlayer().movePawn((Pawn) gameSession.getCurrentPiece(), board, dice);
+                gameSession.getCurrentParticipant().movePawn((Pawn) gameSession.getCurrentPiece(), board, dice);
                 System.out.println(board);
                 refreshBoard();
             }
@@ -105,7 +119,10 @@ public class GamePresenter {
                     movePawnAndHandleBlock(currentPiece, x, y);
                 } else if (clickedCell.getIsOccupiedBy() instanceof Pawn && clickedCell.isPossiblePosition()) {
                     movePawnAndHandleOccupiedPawn(currentPiece, x, y);
-                } else if (clickedCell.getIsOccupiedBy() instanceof Pawn) {
+                } else if (clickedCell.getIsOccupiedBy() instanceof Pawn &&
+                        gameSession.currentParticipant.hasPawn((Pawn) clickedCell.getIsOccupiedBy()) &&
+                        gameSession.getDice().isRolled()
+                ) {
                     setCurrentPawnAndRefreshBoard(clickedCell);
                 }
             } catch (Exception ignored){
@@ -123,6 +140,8 @@ public class GamePresenter {
         currentPiece.setPosition(x, y);
         gameSession.clearValidCells();
         refreshBoard();
+        gameSession.setNextParticipant();
+        gameSession.getDice().setRolled(false);
     }
     private void movePawnAndHandleOccupiedPawn(Piece currentPiece, int x, int y){
         Pawn pawn = (Pawn) board.getCells()[y][x].getIsOccupiedBy();
@@ -131,6 +150,8 @@ public class GamePresenter {
         pawn.setX(pawn.getStartX());
         pawn.setY(pawn.getStartY());
         refreshBoard();
+        gameSession.setNextParticipant();
+        gameSession.getDice().setRolled(false);
     }
 
     private void movePawnAndHandleBlock(Piece currentPiece, int x, int y) {
@@ -145,13 +166,12 @@ public class GamePresenter {
                 }
             }
         }
-        System.out.println(board);
         refreshBoard();
     }
 
     private void setCurrentPawnAndRefreshBoard(Cell clickedCell) {
         gameSession.setCurrentPiece(clickedCell.getIsOccupiedBy());
-        gameSession.getCurrentPlayer().movePawn((Pawn) gameSession.getCurrentPiece(), board, dice);
+        gameSession.getCurrentParticipant().movePawn((Pawn) gameSession.getCurrentPiece(), board, dice);
         refreshBoard();
     }
 
