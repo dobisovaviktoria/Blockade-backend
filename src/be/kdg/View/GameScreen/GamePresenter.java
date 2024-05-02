@@ -48,7 +48,7 @@ public class GamePresenter {
         });
 
         // Check if the current participant is an AI and trigger their turn
-        handleCurrentAIParticipant();
+        handleNextAIParticipant();
     }
 
     public void handleRollButtonClick() {
