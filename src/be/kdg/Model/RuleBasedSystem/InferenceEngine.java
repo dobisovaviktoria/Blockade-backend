@@ -29,9 +29,9 @@ public class InferenceEngine {
         if (gameSession.canCapturePlayerPawn()) {
             currentFacts.addFact(FactValues.AICANCAPTUREPAWN);
         }
-        if (gameSession.winningPositionAI()) {
+        /*if (gameSession.winningPositionAI()) {
             currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
-        }
+        }*/
         if (gameSession.canCaptureBlockade()) {
             currentFacts.addFact(FactValues.AICANCAPTUREBLOCK);
         }

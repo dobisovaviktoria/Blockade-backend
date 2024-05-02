@@ -242,4 +242,16 @@ public class GameSession {
 
     public void determineEndMove(Move move) {
     }
+
+    public boolean blockPlayerWinningMove(Move move) {
+        return false;
+    }
+
+    public boolean capturePlayerPawn(Move move) {
+        return false;
+    }
+
+    public boolean captureBlockade(Move move) {
+        return false;
+    }
 }
