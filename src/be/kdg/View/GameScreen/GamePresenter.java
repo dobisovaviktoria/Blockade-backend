@@ -65,11 +65,6 @@ public class GamePresenter {
 
     }
 
-    public void handleCurrentAIParticipant() {
-        if (gameSession.getCurrentParticipant() instanceof AIOpponent) {
-            AIMakeMove();
-        }
-    }
     public void handleNextAIParticipant() {
         if (gameSession.getCurrentParticipant() instanceof AIOpponent) {
             AIMakeMove();
