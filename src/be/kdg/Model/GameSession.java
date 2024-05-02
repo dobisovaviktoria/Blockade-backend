@@ -9,6 +9,16 @@ public class GameSession {
     private Board board = new Board();
     private Dice dice = new Dice();
 
+    public boolean isMoveMade() {
+        return moveMade;
+    }
+
+    public void setMoveMade(boolean moveMade) {
+        this.moveMade = moveMade;
+    }
+
+    private boolean moveMade;
+
 
 
     private ArrayList<Participant> participants;
@@ -19,6 +29,7 @@ public class GameSession {
     public GameSession(ArrayList<Participant> participants) {
         this.participants = participants;
         this.currentParticipant =  this.participants.getFirst();
+        this.moveMade = false;
     }
 
     public GameSession(int id, int duration, String winner) {
@@ -42,6 +53,14 @@ public class GameSession {
             this.currentParticipant = participants.get(indexOfPreviousParticipant + 1);
         }else {
             this.currentParticipant = participants.getFirst();
+        }
+    }
+    public Participant getNextParticipant(){
+        int indexOfPreviousParticipant = participants.indexOf(this.currentParticipant);
+        if (indexOfPreviousParticipant < participants.size() - 1 ){
+            return participants.get(indexOfPreviousParticipant + 1);
+        }else {
+            return participants.getFirst();
         }
     }
 
