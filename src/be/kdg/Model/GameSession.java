@@ -128,24 +128,80 @@ public class GameSession {
         }
     }
 
+    /**
+     * Helper function to get all possible moves of all other players in the game
+     */
+    public Map<Participant, Map<Integer, List<Coordinate>>> getAllOtherParticipantsMoves() {
+        Map<Participant, Map<Integer, List<Coordinate>>> allMoves = new HashMap<>();
+
+        for (Participant participant : participants) {
+            if (participant != currentParticipant) {  // Ensure not to include the current participant
+                Map<Integer, List<Coordinate>> movesByDice = new HashMap<>();
+                // Calculate all valid moves for dice values from 1 to 6
+                for (int diceValue = 1; diceValue <= 6; diceValue++) {
+                    Dice dice = new Dice(); // Create a new Dice instance for each value
+                    dice.setValue(diceValue);
+                    Map<Pawn, List<Coordinate>> participantMoves = participant.retrieveAllValidMoves(board, dice);
+                    List<Coordinate> combinedMoves = new ArrayList<>();
+                    for (Map.Entry<Pawn, List<Coordinate>> entry : participantMoves.entrySet()) {
+                        combinedMoves.addAll(entry.getValue()); // Combine moves from all pawns
+                    }
+                    movesByDice.put(diceValue, new ArrayList<>(combinedMoves)); // Store combined moves for this dice value
+                }
+                allMoves.put(participant, movesByDice); // Store moves by participant
+            }
+        }
+        return allMoves;
+    }
+
     // if AI can finish the game
     public boolean endMoveAIPossible() {
-        System.out.println(this.currentParticipant.retrieveAllValidMoves(board, dice));
-        return true;
-    }
-
-    public boolean endMovePlayerPossible() {
-        /*for (Participant participant : participants) {
-            if (participant instanceof Player) {
-                participant.retrieveAllValidMoves(board, dice);
-                participant.getPawns()
+        Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
+        Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
+        for (List<Coordinate> moves : possibleMoves.values()) {
+            if (moves.contains(goalCell)) {
+                return true;
             }
-        }*/
+        }
         return false;
     }
 
-    public boolean canCapturePlayerPawn() {
+    // can another player finish the game in his next throw
+    public boolean endMovePlayerPossible() {
+        Map<Participant, Map<Integer, List<Coordinate>>> otherParticipantsMoves = getAllOtherParticipantsMoves();
+        Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
+        // Check if any participant can reach the goal with any dice roll
+        for (Map.Entry<Participant, Map<Integer, List<Coordinate>>> participantEntry : otherParticipantsMoves.entrySet()) {
+            for (Map.Entry<Integer, List<Coordinate>> diceEntry : participantEntry.getValue().entrySet()) {
+                if (diceEntry.getValue().contains(goalCell)) {
+                    return true;
+                }
+            }
+        }
         return false;
+    }
+
+    /* move possibleMoves so all methods can access it. Instead of calling it multiple times. low priority right now though */
+    public boolean canCapturePlayerPawn() {
+        Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
+        // Create a HashSet to store the positions of all opponent pawns
+        Set<Coordinate> opponentPawnsPositions = new HashSet<>();
+        for (Participant participant : participants) {
+            if (participant != currentParticipant) { // Ensure we're only looking at opponents
+                for (Pawn pawn : participant.getPawns()) {
+                    opponentPawnsPositions.add(pawn.getPosition());
+                }
+            }
+        }
+        // Check if any possible move intersects with any opponent pawn position
+        for (List<Coordinate> moves : possibleMoves.values()) {
+            for (Coordinate move : moves) {
+                if (opponentPawnsPositions.contains(move)) {
+                    return true; // Return true immediately if a capturing move is found
+                }
+            }
+        }
+        return false; // Return false if no capturing moves are found
     }
 
     public boolean winningPositionAI() {

@@ -72,8 +72,8 @@ public abstract class Participant {
 
     public Map<Pawn, List<Coordinate>> retrieveAllValidMoves(Board board, Dice dice) {
         Map<Pawn, List<Coordinate>> allPossibleValidMoves = new HashMap<>();
-        List<Coordinate> coordinates = new ArrayList<>();
         for (Pawn pawn : this.getPawns()) {
+            List<Coordinate> coordinates = new ArrayList<>();
             this.setValidCellToMoveTo(dice.getValue(), pawn.getY(), pawn.getX(), null, board, coordinates);
             allPossibleValidMoves.put(pawn, coordinates);
         }

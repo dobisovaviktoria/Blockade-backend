@@ -5,7 +5,7 @@ import be.kdg.Model.Move;
 import be.kdg.Model.RuleBasedSystem.Facts.FactValues;
 import be.kdg.Model.RuleBasedSystem.Facts.FactsHandler;
 
-public class RuleEndMoveAI extends Rule{
+public class RuleEndMoveAI extends Rule {
     public RuleEndMoveAI() {
     }
 

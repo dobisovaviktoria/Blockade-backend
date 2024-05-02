@@ -23,12 +23,13 @@ public class InferenceEngine {
         // Determine which FactValues are currently present on the given board
         if (gameSession.endMoveAIPossible()) {
             currentFacts.addFact(FactValues.ENDMOVEAI);
+            System.out.println("end move possible"); // delete later
         }
         if (gameSession.endMovePlayerPossible()) {
             currentFacts.addFact(FactValues.ENDMOVEPLAYER);
         }
         if (gameSession.canCapturePlayerPawn()) {
-            currentFacts.addFact(FactValues.OTHERFACT);
+            currentFacts.addFact(FactValues.AICANCAPTUREPAWN);
         }
         if (gameSession.winningPositionAI()) {
             currentFacts.addFact(FactValues.WINNINGPOSITIONAI);

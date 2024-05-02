@@ -10,7 +10,6 @@ public class Board {
     private int activePawn;
     private final ArrayList<Block> blockades = new ArrayList<>();
 
-
     private void initialize() { // hardcoded until JavaFX
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLUMNS; j++) {
@@ -118,8 +117,8 @@ public class Board {
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLUMNS; j++) {
                 Piece piece = cells[i][j].getIsOccupiedBy();
-                if (piece instanceof Block) { // Check if the piece is an instance of Block
-                    blockades.add((Block) piece); // Cast and add to blockades
+                if (piece instanceof Block) {
+                    blockades.add((Block) piece); // Cast and add to blockades arraylist
                 }
             }
         }
