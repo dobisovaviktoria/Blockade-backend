@@ -33,7 +33,6 @@ public class InferenceEngine {
         }
         if (gameSession.winningPositionAI()) {
             currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
-
         }
         currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
         currentFacts.addFact(FactValues.OTHERFACT);

@@ -184,7 +184,6 @@ public class GameSession {
     /* move possibleMoves so all methods can access it. Instead of calling it multiple times. low priority right now though */
     public boolean canCapturePlayerPawn() {
         Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
-        // Create a HashSet to store the positions of all opponent pawns
         Set<Coordinate> opponentPawnsPositions = new HashSet<>();
         for (Participant participant : participants) {
             if (participant != currentParticipant) { // Ensure we're only looking at opponents
@@ -203,6 +202,24 @@ public class GameSession {
         }
         return false; // Return false if no capturing moves are found
     }
+
+    // check if possible moves intersect with the coordinates of the blockades' coordinates
+    public boolean canCaptureBlockade() {
+        Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
+        Set<Coordinate> blockadePositions = new HashSet<>();
+        for (Block blockade : board.getBlockades()) {
+            blockadePositions.add(new Coordinate(blockade.getX(), blockade.getY()));
+        }
+        for (List<Coordinate> moves : possibleMoves.values()) {
+            for (Coordinate move : moves) {
+                if (blockadePositions.contains(move)) {
+                    return true; // Return true if a move can capture a blockade
+                }
+            }
+        }
+        return false; // Return false if no capturing moves are found
+    }
+
 
     public boolean winningPositionAI() {
         AtomicBoolean bool = new AtomicBoolean(true);

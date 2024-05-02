@@ -92,7 +92,6 @@ public class Board {
         collectBlocks();
     }
 
-
     public Cell[][] getCells() {
         return cells;
     }
@@ -107,6 +106,10 @@ public class Board {
 
     public void setActivePawn(int activePawn) {
         this.activePawn = activePawn;
+    }
+
+    public ArrayList<Block> getBlockades() {
+        return blockades;
     }
 
     // Other methods for managing barriers
