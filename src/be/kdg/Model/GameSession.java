@@ -129,10 +129,17 @@ public class GameSession {
 
     // if AI can finish the game
     public boolean endMoveAIPossible() {
-        return this.currentParticipant.getValidCells().contains(new Coordinate(0, 8));
+        System.out.println(this.currentParticipant.retrieveAllValidMoves(board, dice));
+        return true;
     }
 
     public boolean endMovePlayerPossible() {
+        /*for (Participant participant : participants) {
+            if (participant instanceof Player) {
+                participant.retrieveAllValidMoves(board, dice);
+                participant.getPawns()
+            }
+        }*/
         return false;
     }
 
@@ -140,11 +147,17 @@ public class GameSession {
         return false;
     }
 
-    public boolean endWinningPositionAIPossible() {
+    public boolean winningPositionAI() {
+        Participant winning;
+        for (Participant participant : participants) {
+            if (participant instanceof Player) {
+                participant.getPawns().forEach(Pawn::getY);
+            }
+        }
         return false;
     }
 
-    public boolean endWinningPositionPlayerPossible() {
+    public boolean winningPositionPlayer() {
         return false;
     }
 

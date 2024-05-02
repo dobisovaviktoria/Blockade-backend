@@ -1,9 +1,6 @@
 package be.kdg.Model;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Scanner;
+import java.util.*;
 
 public abstract class Participant {
     private int id;
@@ -11,6 +8,7 @@ public abstract class Participant {
     private Colors colors;
     private final ArrayList<Pawn> pawns = new ArrayList<>();
     List<Coordinate> validCells;
+    private final Map<Pawn, List<Coordinate>> allValidMoves = new HashMap<>();
 
     // Constructor
     public Participant(String name, Colors colors) {
@@ -19,10 +17,11 @@ public abstract class Participant {
         initializePawns();
     }
 
-    public Participant(String name){
+    public Participant(String name) {
         this.name = name;
     }
-    public boolean hasPawn(Pawn pawn){
+
+    public boolean hasPawn(Pawn pawn) {
         return pawns.contains(pawn);
     }
 
@@ -31,39 +30,56 @@ public abstract class Participant {
             pawns.add(new Pawn(getColor(), getColor().getStartX(), getColor().getStartY()));
         }
     }
-    public void turn(Dice dice){
+
+    public void turn(Dice dice) {
         dice.rollDice();
     }
 
     protected void setValidCellToMoveTo(int steps, int row, int column, String direction, Board board, List<Coordinate> validCells) {
-            if (steps == 0) {
-                validCells.add(new Coordinate(column, row));
-            } else {
-                if (!(board.cells[row][column].getIsOccupiedBy() instanceof Block)){
-                    if (row > 0 && !Objects.equals(direction, "down") && board.cells[row - 1][column].isCell())  {
-                        setValidCellToMoveTo(steps - 1, row - 1, column, "up", board, validCells);
-                    }
-                    if (row < board.cells.length - 1 && !Objects.equals(direction, "up") && board.cells[row + 1][column].isCell()) {
-                        setValidCellToMoveTo(steps - 1, row + 1, column, "down", board, validCells);
-                    }
-                    if (column > 0 && !Objects.equals(direction, "left") && board.cells[row][column - 1].isCell()) {
-                        setValidCellToMoveTo(steps - 1, row, column - 1, "right", board, validCells);
-                    }
-                    if (column < board.cells[row].length - 1 && !Objects.equals(direction, "right") && board.cells[row][column + 1].isCell()) {
-                        setValidCellToMoveTo(steps - 1, row, column + 1, "left", board, validCells);
-                    }
+        if (steps == 0) {
+            validCells.add(new Coordinate(column, row));
+        } else {
+            if (!(board.cells[row][column].getIsOccupiedBy() instanceof Block)) {
+                if (row > 0 && !Objects.equals(direction, "down") && board.cells[row - 1][column].isCell()) {
+                    setValidCellToMoveTo(steps - 1, row - 1, column, "up", board, validCells);
+                }
+                if (row < board.cells.length - 1 && !Objects.equals(direction, "up") && board.cells[row + 1][column].isCell()) {
+                    setValidCellToMoveTo(steps - 1, row + 1, column, "down", board, validCells);
+                }
+                if (column > 0 && !Objects.equals(direction, "left") && board.cells[row][column - 1].isCell()) {
+                    setValidCellToMoveTo(steps - 1, row, column - 1, "right", board, validCells);
+                }
+                if (column < board.cells[row].length - 1 && !Objects.equals(direction, "right") && board.cells[row][column + 1].isCell()) {
+                    setValidCellToMoveTo(steps - 1, row, column + 1, "left", board, validCells);
                 }
             }
+        }
 
     }
 
-    public void movePawn(Pawn pawn, Board board, Dice dice){
+    public void movePawn(Pawn pawn, Board board, Dice dice) {
         validCells = new ArrayList<>();
         this.setValidCellToMoveTo(dice.getValue(), pawn.getY(), pawn.getX(), null, board, validCells);
         for (int i = 0; i < validCells.size(); i++) {
             board.getCells()[validCells.get(i).getY()][validCells.get(i).getX()].setPossiblePosition(true);
         }
     }
+
+
+    public Map<Pawn, List<Coordinate>> getAllValidMoves() {
+        return allValidMoves;
+    }
+
+    public Map<Pawn, List<Coordinate>> retrieveAllValidMoves(Board board, Dice dice) {
+        Map<Pawn, List<Coordinate>> allPossibleValidMoves = new HashMap<>();
+        List<Coordinate> coordinates = new ArrayList<>();
+        for (Pawn pawn : this.getPawns()) {
+            this.setValidCellToMoveTo(dice.getValue(), pawn.getY(), pawn.getX(), null, board, coordinates);
+            allPossibleValidMoves.put(pawn, coordinates);
+        }
+        return allPossibleValidMoves;
+    }
+
     // Getters and setters
     public int getId() {
         return id;
@@ -97,7 +113,7 @@ public abstract class Participant {
         return validCells;
     }
 
-    public void clearValidCells(){
+    public void clearValidCells() {
 
     }
 
@@ -105,6 +121,6 @@ public abstract class Participant {
     public String toString() {
         return
                 "name='" + name + '\'' +
-                ", colors=" + colors ;
+                        ", colors=" + colors;
     }
 }
