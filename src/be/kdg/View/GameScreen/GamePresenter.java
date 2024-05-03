@@ -257,6 +257,7 @@ public class GamePresenter {
                 }
             }
         }
+        gameSession.setNextParticipant();
         refreshBoard();
     }
 
