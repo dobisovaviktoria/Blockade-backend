@@ -11,23 +11,14 @@ public class RuleEndMoveAI extends Rule {
 
     @Override
     public boolean conditionRule(FactsHandler facts) {
-        // Test code - to be removed!
-        System.out.println("Condition RuleEndMoveAI executed");
-        return !facts.factAvailable(FactValues.OTHERFACT)
-                || facts.factAvailable(FactValues.ENDMOVEAI);
+        return facts.factAvailable(FactValues.ENDMOVEAI);
     }
 
     @Override
     public boolean actionRule(FactsHandler facts, GameSession gameSession) {
-        // Test code - to be removed!
-        System.out.println("Action RuleEndMoveAI executed");
-        // Code to be added is this rule could initiate a new fact
-        // example:
-        if (!facts.factAvailable(FactValues.OTHERFACT)) {
-            facts.addFact(FactValues.OTHERFACT);
-            return false; // returns true if the new move was determined, returns false if only the facts have been modified
+        if (facts.factAvailable(FactValues.ENDMOVEAI)) {
+            gameSession.determineEndMove();
         }
-        gameSession.determineEndMove();
-        return true;     // returns true if the new move was determined, returns false if only the facts have been modified
+        return true;
     }
 }

@@ -77,6 +77,7 @@ public class GamePresenter {
     public void handleNextAIParticipant() {
         if (gameSession.getCurrentParticipant() instanceof AIOpponent) {
             AIMakeMove();
+            refreshBoard();
         }
     }
 
@@ -87,7 +88,6 @@ public class GamePresenter {
         System.out.println(gameSession.currentParticipant + " rolled " + dice.getValue());
         inferenceEngine.determineFacts(gameSession);
         inferenceEngine.applyRules(gameSession);
-        refreshBoard();
         gameSession.setNextParticipant();
     }
 

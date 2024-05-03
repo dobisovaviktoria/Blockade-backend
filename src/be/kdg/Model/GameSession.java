@@ -157,6 +157,7 @@ public class GameSession {
     // if AI can finish the game
     public boolean endMoveAIPossible() {
         Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
+        System.out.println(possibleMoves);
         Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
         for (List<Coordinate> moves : possibleMoves.values()) {
             if (moves.contains(goalCell)) {
