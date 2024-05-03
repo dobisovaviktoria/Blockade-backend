@@ -1,0 +1,5 @@
+package be.kdg.Model.RuleBasedSystem.Facts;
+
+public enum FactValues {
+    ENDMOVEPLAYER, ENDMOVEAI, WINNINGPOSITIONAI, AICANCAPTUREPAWN, AICANCAPTUREBLOCK, OTHERFACT;
+}

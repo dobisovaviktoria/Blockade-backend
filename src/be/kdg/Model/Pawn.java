@@ -1,18 +1,15 @@
 package be.kdg.Model;
 
-public class Pawn extends Piece{
+public class Pawn extends Piece {
     private int x;
     private int y;
     private int startX;
-
-
-
     private int startY;
     private Colors colors;
     private boolean selected;
 
     public Pawn(Colors colors, int positionX, int positionY) {
-        super(positionX, positionY ,colors);
+        super(positionX, positionY, colors);
         this.startX = positionX;
         this.x = positionX;
         this.y = positionY;
@@ -68,12 +65,18 @@ public class Pawn extends Piece{
     public void setStartY(int startY) {
         this.startY = startY;
     }
+
     @Override
     public String toString() {
-        return  "{ x=" + x +
+        return "{ x=" + x +
                 ", y=" + y +
-                ", colors=" + colors + " }"
+                ", colors=" + getColor() + " }"
                 ;
+    }
+
+    @Override
+    public Coordinate getPosition() {
+        return new Coordinate(this.getX(), this.getY());
     }
 
     @Override

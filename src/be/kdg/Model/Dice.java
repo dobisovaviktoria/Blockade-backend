@@ -6,7 +6,19 @@ public class Dice {
     private static final Random random = new Random();
     private int value;
 
-    public Dice() { }
+    public boolean isRolled() {
+        return isRolled;
+    }
+
+    public void setRolled(boolean rolled) {
+        isRolled = rolled;
+    }
+
+    private boolean isRolled;
+
+    public Dice() {
+        this.isRolled = false;
+    }
 
     public int getValue() {
         return value;

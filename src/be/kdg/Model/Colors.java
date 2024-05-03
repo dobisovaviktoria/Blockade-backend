@@ -29,4 +29,8 @@ public enum Colors {
     public Color getPaint() {
         return color;
     }
+    @Override
+    public String toString(){
+        return name();
+    }
 }

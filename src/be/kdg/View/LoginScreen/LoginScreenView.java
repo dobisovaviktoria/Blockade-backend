@@ -51,16 +51,16 @@ public class LoginScreenView extends GridPane {
         goBackButton = new Button("Go Back");
         //PLAYER1
         name1 = new TextField("Name");
-        toggleAI1 = new Button("Toggle AI");
+        toggleAI1 = new Button("Player");
         //PLAYER2
         name2 = new TextField("Name");
-        toggleAI2 = new Button("Toggle AI");
+        toggleAI2 = new Button("Player");
         //PLAYER3
         name3 = new TextField("Name");
-        toggleAI3 = new Button("Toggle AI");
+        toggleAI3 = new Button("Player");
         //PLAYER4
         name4 = new TextField("Name");
-        toggleAI4 = new Button("Toggle AI");
+        toggleAI4 = new Button("Player");
         //Start button
         startButton = new Button("Start");}
     private static final String buttonStyle = """

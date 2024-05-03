@@ -1,9 +1,10 @@
 package be.kdg.Model;
 
-public class Piece {
+public abstract class Piece {
     private int x;
     private int y;
-    private Colors color ;
+    private Colors color;
+
     public Piece(int x, int y, Colors color) {
         this.x = x;
         this.y = y;
@@ -34,5 +35,10 @@ public class Piece {
         this.color = color;
     }
 
-    public void setPosition(int x, int y) {}
+    public Coordinate getPosition() {
+        return new Coordinate(this.getX(), this.getY());
+    }
+
+    public void setPosition(int x, int y) {
+    }
 }
