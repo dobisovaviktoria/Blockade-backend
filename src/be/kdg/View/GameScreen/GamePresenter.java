@@ -239,6 +239,7 @@ public class GamePresenter {
         gameSession.setNextParticipant();
         gameSession.getDice().setRolled(false);
         gameSession.setMoveMade(true);
+        gameSession.setNextParticipant();
         if (gameSession.isMoveMade()) {
             handleNextAIParticipant();
         }

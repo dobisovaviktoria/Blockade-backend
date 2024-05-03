@@ -244,14 +244,14 @@ public class GameSession {
          */
         Pawn pawn = null;
         Coordinate highestMove = null;
-        int maxYValue = Integer.MIN_VALUE;
+        int maxYValue = 13;
 
 
         Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
         for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
             List<Coordinate> list = entry.getValue();
             for (Coordinate coordinate : list) {
-                if (coordinate.getY() > maxYValue) {
+                if (coordinate.getY() <= maxYValue) {
                     maxYValue = coordinate.getY();
                     pawn = entry.getKey();
                     highestMove = coordinate;
