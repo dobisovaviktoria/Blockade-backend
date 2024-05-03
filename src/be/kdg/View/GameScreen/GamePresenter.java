@@ -35,14 +35,20 @@ public class GamePresenter {
         inferenceEngine = new InferenceEngine();
         addEventHandlers();
     }
+
     public void addEventHandlers() {
         System.out.println(gameSession.getParticipants());
         boardView.getGoBackButton().setOnAction(e -> {
-            // Handle Go Back button action
+            StartScreenView startScreenView = new StartScreenView();
+            boardView.getScene().setRoot(startScreenView);
+            StartScreenPresenter startScreenPresenter = new StartScreenPresenter(startScreenView);
+            startScreenView.getScene().getWindow();
         });
-
         boardView.getRules().setOnAction(e -> {
-            // Handle Rules button action
+            InstructionsView instructionsView = new InstructionsView();
+            boardView.getScene().setRoot(instructionsView);
+            InstructionsPresenter instructionsPresenter = new InstructionsPresenter(instructionsView, gameSession, boardView);
+            instructionsView.getScene().getWindow();
         });
 
         // Set up the event handler for the Roll button
@@ -63,7 +69,7 @@ public class GamePresenter {
         getPawnsOutOFHouse();
         movePieceOnBoard();
 
-        System.out.println("Next participant is AI : " +  (gameSession.getNextParticipant() instanceof AIOpponent));
+        System.out.println("Next participant is AI : " + (gameSession.getNextParticipant() instanceof AIOpponent));
         // Check if the next participant is an AI and trigger their turn
 
     }
@@ -73,7 +79,8 @@ public class GamePresenter {
             AIMakeMove();
         }
     }
-    public void AIMakeMove(){
+
+    public void AIMakeMove() {
         System.out.println("AI's turn. Automatically rolling the dice...");
         gameSession.currentParticipant.turn(dice);
         getTimeline();
@@ -84,10 +91,10 @@ public class GamePresenter {
     }
 
 
-    private void getPawnsOutOFHouse(){
+    private void getPawnsOutOFHouse() {
 
         VBox pawnHouse;
-        if (gameSession.getCurrentParticipant().getColor().toString().equalsIgnoreCase("red")){
+        if (gameSession.getCurrentParticipant().getColor().toString().equalsIgnoreCase("red")) {
             pawnHouse = boardView.getRedPawns();
         } else if (gameSession.getCurrentParticipant().getColor().toString().equalsIgnoreCase("yellow")) {
             pawnHouse = boardView.getYellowPawn();
@@ -101,13 +108,13 @@ public class GamePresenter {
             refreshBoard();
             int whichPawn = -1;
             for (int i = 0; i < gameSession.getCurrentParticipant().getPawns().size(); i++) {
-                if (gameSession.getCurrentParticipant().getPawns().get(i).getY() == gameSession.getCurrentParticipant().getColor().getStartY()){
+                if (gameSession.getCurrentParticipant().getPawns().get(i).getY() == gameSession.getCurrentParticipant().getColor().getStartY()) {
                     gameSession.setCurrentPiece(gameSession.getCurrentParticipant().getPawns().get(i));
                     whichPawn = i;
                     break;
                 }
             }
-            if (gameSession.getCurrentPiece() != null){
+            if (gameSession.getCurrentPiece() != null) {
                 // we keep track of last pawn clicked
                 gameSession.getCurrentParticipant().movePawn((Pawn) gameSession.getCurrentPiece(), board, dice);
                 System.out.println(board);
@@ -115,9 +122,10 @@ public class GamePresenter {
             }
         });
     }
+
     private void movePieceOnBoard() {
         boardView.setOnMouseClicked(event -> {
-            try{
+            try {
                 Circle circle = (Circle) event.getTarget();
                 int y = GridPane.getRowIndex(circle);
                 int x = GridPane.getColumnIndex(circle);
@@ -137,7 +145,7 @@ public class GamePresenter {
                 ) {
                     setCurrentPawnAndRefreshBoard(clickedCell);
                 }
-            } catch (Exception ignored){
+            } catch (Exception ignored) {
 
             }
 
@@ -155,11 +163,12 @@ public class GamePresenter {
         gameSession.setNextParticipant();
         gameSession.getDice().setRolled(false);
         gameSession.setMoveMade(true);
-        if (gameSession.isMoveMade()){
+        if (gameSession.isMoveMade()) {
             handleNextAIParticipant();
         }
     }
-    private void movePawnAndHandleOccupiedPawn(Piece currentPiece, int x, int y){
+
+    private void movePawnAndHandleOccupiedPawn(Piece currentPiece, int x, int y) {
         Pawn pawn = (Pawn) board.getCells()[y][x].getIsOccupiedBy();
         movePieceToEmptyCell(currentPiece, x, y);
         // send back the occupied pawn to it's starting position
@@ -169,7 +178,7 @@ public class GamePresenter {
         gameSession.setNextParticipant();
         gameSession.getDice().setRolled(false);
         gameSession.setMoveMade(true);
-        if (gameSession.isMoveMade()){
+        if (gameSession.isMoveMade()) {
             handleNextAIParticipant();
         }
     }
@@ -179,7 +188,7 @@ public class GamePresenter {
         movePieceToEmptyCell(currentPiece, x, y);
         gameSession.setCurrentPiece(block);
         for (int row = 0; row < 13; row++) {
-            for (int col = 0; col< 17; col++) {
+            for (int col = 0; col < 17; col++) {
                 Cell cell = board.getCells()[row][col];
                 if (cell.getIsOccupiedBy() == null) {
                     cell.setPossiblePosition(true);
@@ -196,7 +205,7 @@ public class GamePresenter {
     }
 
 
-    private void refreshBoard(){
+    private void refreshBoard() {
         boardView.getChildren().removeIf(node -> node instanceof Circle);
         boardView.initialiseBoard();
         boardView.getChildren().removeIf(node -> node instanceof VBox);
@@ -205,38 +214,38 @@ public class GamePresenter {
         boardView.intialiseButtonBox();
     }
 
-    private void calculatingPawns(){
+    private void calculatingPawns() {
         for (int i = 0; i < gameSession.getPlayers().size(); i++) {
             String colour = gameSession.getPlayers().get(i).getColor().toString();
             int totalPawn = 5;
-            if (colour.equalsIgnoreCase("red")){
+            if (colour.equalsIgnoreCase("red")) {
                 for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
-                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.RED.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.RED.getStartY()){
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.RED.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.RED.getStartY()) {
                         totalPawn--;
                     }
                 }
-                boardView.setTotalPawnsArray(0,totalPawn);
+                boardView.setTotalPawnsArray(0, totalPawn);
             } else if (colour.equalsIgnoreCase("green")) {
                 for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
-                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.GREEN.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.GREEN.getStartY()){
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.GREEN.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.GREEN.getStartY()) {
                         totalPawn--;
                     }
                 }
-                boardView.setTotalPawnsArray(1,totalPawn);
+                boardView.setTotalPawnsArray(1, totalPawn);
             } else if (colour.equalsIgnoreCase("yellow")) {
                 for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
-                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.YELLOW.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.YELLOW.getStartY()){
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.YELLOW.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.YELLOW.getStartY()) {
                         totalPawn--;
                     }
                 }
-                boardView.setTotalPawnsArray(2,totalPawn);
+                boardView.setTotalPawnsArray(2, totalPawn);
             } else {
                 for (int j = 0; j < gameSession.getPlayers().get(i).getPawns().size(); j++) {
-                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.BLUE.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.BLUE.getStartY()){
+                    if (gameSession.getPlayers().get(i).getPawns().get(j).getX() != be.kdg.Model.Colors.BLUE.getStartX() || gameSession.getPlayers().get(i).getPawns().get(j).getY() != be.kdg.Model.Colors.BLUE.getStartY()) {
                         totalPawn--;
                     }
                 }
-                boardView.setTotalPawnsArray(3,totalPawn);
+                boardView.setTotalPawnsArray(3, totalPawn);
             }
         }
 
