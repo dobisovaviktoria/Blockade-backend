@@ -36,8 +36,15 @@ public class GameSession {
         this.participants = players;
     }
 
+    /**
+     * Sets the next participant in the list of participants.
+     * If the current participant is not the last in the list, the next participant is the one after the current participant.
+     * If the current participant is the last in the list, the next participant is the first participant in the list.
+     */
     public void setNextParticipant() {
+        // Get the index of the current participant in the list
         int indexOfPreviousParticipant = participants.indexOf(this.currentParticipant);
+        // If the current participant is not the last in the list, set the next participant to the one after the current participant
         if (indexOfPreviousParticipant < participants.size() - 1) {
             this.currentParticipant = participants.get(indexOfPreviousParticipant + 1);
         } else {
@@ -45,11 +52,21 @@ public class GameSession {
         }
     }
 
+    /**
+     * Retrieves the next participant in the list of participants.
+     * If the current participant is not the last in the list, the next participant is the one after the current participant.
+     * If the current participant is the last in the list, the next participant is the first participant in the list.
+     *
+     * @return The next participant in the list.
+     */
     public Participant getNextParticipant() {
+        // Get the index of the current participant in the list
         int indexOfPreviousParticipant = participants.indexOf(this.currentParticipant);
+        // If the current participant is not the last in the list, set the next participant to the one after the current participant
         if (indexOfPreviousParticipant < participants.size() - 1) {
             return participants.get(indexOfPreviousParticipant + 1);
         } else {
+            // If the current participant is the last in the list, set the next participant to the first participant in the list
             return participants.getFirst();
         }
     }
@@ -114,15 +131,22 @@ public class GameSession {
         this.moveMade = moveMade;
     }
 
+    /**
+     * Clears all valid cells by setting their possible position to false and clearing the list of valid cells.
+     */
     public void clearValidCells() {
+        // Iterate over all cells on the board
         for (int row = 0; row < 14; row++) {
             for (int col = 0; col < 17; col++) {
                 Cell cell = board.getCells()[row][col];
+                // If the cell is a possible position, mark it as not possible
                 if (cell.isPossiblePosition()) {
                     cell.setPossiblePosition(false);
                 }
             }
         }
+
+        // Clear the list of valid cells if it exists
         if (this.currentParticipant.validCells != null) {
             this.currentParticipant.validCells.clear();
         }
@@ -154,23 +178,44 @@ public class GameSession {
         return allMoves;
     }
 
-    // if AI can finish the game
+    /**
+     * Checks if there is a possible move for the AI to reach the goal cell.
+     *
+     * @return true if there is a possible move to the goal cell, false otherwise
+     */
     public boolean endMoveAIPossible() {
+        // Retrieve all valid moves for the current AI participant
         Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
+
+        // Display all possible moves for debugging purposes
         System.out.println(possibleMoves);
+
+        // Define the goal cell location
         Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
+
+        // Check if any of the possible moves contains the goal cell
         for (List<Coordinate> moves : possibleMoves.values()) {
             if (moves.contains(goalCell)) {
                 return true;
             }
         }
+
+        // No possible move to the goal cell
         return false;
     }
 
-    // can another player finish the game in his next throw
+    /**
+     * Checks if there is a possible move for any participant to reach the goal cell.
+     *
+     * @return true if there is a possible move to the goal cell, false otherwise
+     */
     public boolean endMovePlayerPossible() {
+        // Retrieve all possible moves for all other participants
         Map<Participant, Map<Integer, List<Coordinate>>> otherParticipantsMoves = getAllOtherParticipantsMoves();
+
+        // Define the goal cell location
         Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
+
         // Check if any participant can reach the goal with any dice roll
         for (Map.Entry<Participant, Map<Integer, List<Coordinate>>> participantEntry : otherParticipantsMoves.entrySet()) {
             for (Map.Entry<Integer, List<Coordinate>> diceEntry : participantEntry.getValue().entrySet()) {
@@ -179,12 +224,21 @@ public class GameSession {
                 }
             }
         }
+
+        // No possible move to the goal cell
         return false;
     }
 
-    /* move possibleMoves so all methods can access it. Instead of calling it multiple times. low priority right now though */
+    /**
+     * Checks if the current participant can capture any opponent's pawn by making a valid move.
+     *
+     * @return true if there is a capturing move, false otherwise
+     */
     public boolean canCapturePlayerPawn() {
+        // Retrieve all possible moves for the current participant
         Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
+
+        // Collect the positions of opponent's pawns
         Set<Coordinate> opponentPawnsPositions = new HashSet<>();
         for (Participant participant : participants) {
             if (participant != currentParticipant) { // Ensure we're only looking at opponents
@@ -193,6 +247,7 @@ public class GameSession {
                 }
             }
         }
+
         // Check if any possible move intersects with any opponent pawn position
         for (List<Coordinate> moves : possibleMoves.values()) {
             for (Coordinate move : moves) {
@@ -201,16 +256,26 @@ public class GameSession {
                 }
             }
         }
+
         return false; // Return false if no capturing moves are found
     }
 
-    // check if possible moves intersect with the coordinates of the blockades' coordinates
+    /**
+     * Checks if the current participant can capture a blockade in the current game session.
+     *
+     * @return true if a move can capture a blockade, false otherwise
+     */
     public boolean canCaptureBlockade() {
+        // Get all possible moves for the current participant
         Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
+
+        // Create a set of blockade positions
         Set<Coordinate> blockadePositions = new HashSet<>();
         for (Block blockade : board.getBlockades()) {
             blockadePositions.add(new Coordinate(blockade.getX(), blockade.getY()));
         }
+
+        // Check if any move can capture a blockade
         for (List<Coordinate> moves : possibleMoves.values()) {
             for (Coordinate move : moves) {
                 if (blockadePositions.contains(move)) {
@@ -218,36 +283,60 @@ public class GameSession {
                 }
             }
         }
+
         return false; // Return false if no capturing moves are found
     }
 
 
+    /**
+     * Determines if the AI has a winning position.
+     *
+     * @return true if the AI has a winning position, false otherwise.
+     */
     public boolean winningPositionAI() {
+        // Initialize a boolean to keep track of the winning position
         AtomicBoolean bool = new AtomicBoolean(true);
+
+        // Sort the pawns of the current participant by their y-coordinate
         currentParticipant.getPawns().sort((p1, p2) -> Integer.compare(p1.getY(), p2.getY()));
+
+        // Get the y-coordinate of the pawn with the highest y-coordinate
         int highestY = currentParticipant.getPawns().getFirst().getY();
+
+        // Iterate over all participants
         for (Participant participant : participants) {
+            // Check if the participant is a player
             if (participant instanceof Player) {
+                // Iterate over all pawns of the player
                 participant.getPawns().forEach(p -> {
+                    // Check if the y-coordinate of the pawn is less than the highest y-coordinate
                     if (p.getY() < highestY) {
+                        // Set the boolean to false if a pawn is not in a winning position
                         bool.set(false);
                     }
                 });
             }
         }
+
+        // Return the value of the boolean
         return bool.get();
     }
 
+    /**
+     * Determines a random move for the current participant's Pawn.
+     * It selects the Pawn with the highest Y coordinate and makes a valid move to get closer to the goal.
+     * If no such move is possible, it will make any move that increases the Y coordinate.
+     */
     public void determineRandomMove() {
-        /* For this method take the Pawn of currentParticant with the highest getY() and move take the valid move that will bring it closest to the goal.
-        or just any move that will increase the Y coordinate.
-         */
+        // Initialize variables to keep track of the Pawn and the valid move
         Pawn pawn = null;
         Coordinate highestMove = null;
         int maxYValue = 13;
 
-
+        // Retrieve all valid moves for the current participant
         Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
+
+        // Iterate through the valid moves to find the Pawn with the highest Y coordinate
         for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
             List<Coordinate> list = entry.getValue();
             for (Coordinate coordinate : list) {
@@ -258,11 +347,11 @@ public class GameSession {
                 }
             }
         }
-        // make the move
+
+        // Make the move
         board.getCells()[pawn.getY()][pawn.getX()].setIsOccupiedBy(null);
         board.getCells()[highestMove.getY()][highestMove.getX()].setIsOccupiedBy(pawn);
         pawn.setPosition(highestMove.getX(), highestMove.getY());
-
     }
 
     public void determineEndMove() {
@@ -286,24 +375,37 @@ public class GameSession {
     //TODO: IMPORTANT these moves need to return booleans for applyRules() of InferenceEngine class to work properly.
     // If it worked return true otherwise false.
 
+    /**
+     * Blocks the player's winning move by capturing one of the current participant's pawns with a blockade
+     * and placing it in front of the winning player's pawn.
+     * If successful, returns true. Otherwise, returns false.
+     * @return boolean indicating whether the player's winning move was blocked
+     */
     public boolean blockPlayerWinningMove() {
-        /* For this method take one of currenParticipants pawns with a blockade in it's validMoves. capture that pawn and place it
-        in front of the winning players' pawn. May not always work. Normally inferenceEngine should then fire a randomMove()
-        */
+        // Retrieve all valid moves for the current participant's pawns
         Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
+
+        // Iterate through each pawn and their valid moves
         for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
             List<Coordinate> list = entry.getValue();
+
+            // Check if any of the valid moves contain a block
             for (Coordinate coordinate : list) {
-                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof  Block){
+                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof Block) {
+                    // Capture the pawn by moving it to the block's position
                     board.getCells()[coordinate.getY()][coordinate.getX()].setIsOccupiedBy(entry.getKey());
                     board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
                     entry.getKey().setPosition(coordinate.getX(), coordinate.getY());
-                    // reposition the block
-                    // set the cell returned from  { possibleBlockingCell() } to blocked
+
+                    // Reposition the block
+                    // Set the cell returned from possibleBlockingCell() to blocked
+                    // Return true to indicate that the player's winning move was blocked
                     return true;
                 }
             }
         }
+
+        // Return false if no blockade was found to block the player's winning move
         return false;
     }
 
@@ -312,44 +414,75 @@ public class GameSession {
             return board.getCells()[y][x];
     }*/
 
+    /**
+     * This method captures a pawn of another player if the current participant can capture it.
+     * It iterates over the valid moves of the current participant and checks if any of the moves
+     * capture an opponent's pawn. If a capture is found, it updates the board and returns true.
+     *
+     * @return true if a pawn is captured, false otherwise
+     */
     public boolean capturePlayerPawn() {
-        /* For this method if currentParticipant can capture another player's pawn. then capture it.
-        */
+        // Get all valid moves for the current participant
         Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
+
+        // Iterate over the valid moves
         for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
             List<Coordinate> list = entry.getValue();
-            for (Coordinate coordinate: list){
-                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof Pawn){
+
+            // Iterate over the coordinates of the valid moves
+            for (Coordinate coordinate : list) {
+                // Check if the cell at the coordinate is occupied by a pawn
+                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof Pawn) {
+                    // Capture the pawn by updating the board
                     board.getCells()[coordinate.getY()][coordinate.getX()].setIsOccupiedBy(entry.getKey());
                     board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
                     entry.getKey().setPosition(coordinate.getX(), coordinate.getY());
 
-                    // send occupied pawn back to base
+                    // Send the captured pawn back to base
                     Pawn occupiedPawn = (Pawn) board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy();
                     occupiedPawn.setPosition(occupiedPawn.getStartX(), occupiedPawn.getStartY());
+
+                    // Return true to indicate that a pawn was captured
                     return true;
                 }
             }
         }
+
+        // Return false if no pawn was captured
         return false;
     }
 
+    /**
+     * Captures a blockade by moving a pawn to the position of a block.
+     * If successful, returns true. Otherwise, returns false.
+     *
+     * @return boolean indicating whether a blockade was captured
+     */
     public boolean captureBlockade() {
-        /* very similar to blockPlayerWinningMove() any random spot is fine actually */
+        // Retrieve all valid moves for the current participant's pawns
         Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
+
+        // Iterate through each pawn and their valid moves
         for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
             List<Coordinate> list = entry.getValue();
+
+            // Check if any of the valid moves contain a block
             for (Coordinate coordinate : list) {
-                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof  Block){
+                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof Block) {
+                    // Capture the pawn by moving it to the block's position
                     board.getCells()[coordinate.getY()][coordinate.getX()].setIsOccupiedBy(entry.getKey());
                     board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
                     entry.getKey().setPosition(coordinate.getX(), coordinate.getY());
-                    // reposition the block
-                    // set random cell to blocked here
+
+                    // Reposition the block
+                    // Set the cell returned from possibleBlockingCell() to blocked
+                    // Return true to indicate that the player's winning move was blocked
                     return true;
                 }
             }
         }
+
+        // Return false if no blockade was found to capture
         return false;
     }
 }
