@@ -18,7 +18,7 @@ public class RuleEndMoveAI extends Rule {
     }
 
     @Override
-    public boolean actionRule(FactsHandler facts, GameSession gameSession, Move move) {
+    public boolean actionRule(FactsHandler facts, GameSession gameSession) {
         // Test code - to be removed!
         System.out.println("Action RuleEndMoveAI executed");
         // Code to be added is this rule could initiate a new fact
@@ -27,7 +27,7 @@ public class RuleEndMoveAI extends Rule {
             facts.addFact(FactValues.OTHERFACT);
             return false; // returns true if the new move was determined, returns false if only the facts have been modified
         }
-        gameSession.determineEndMove(move);
+        gameSession.determineEndMove();
         return true;     // returns true if the new move was determined, returns false if only the facts have been modified
     }
 }

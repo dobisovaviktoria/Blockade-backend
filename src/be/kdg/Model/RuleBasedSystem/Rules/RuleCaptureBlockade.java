@@ -12,8 +12,8 @@ public class RuleCaptureBlockade extends Rule {
     }
 
     @Override
-    public boolean actionRule(FactsHandler facts, GameSession gameSession, Move move) {
+    public boolean actionRule(FactsHandler facts, GameSession gameSession) {
         System.out.println("Capturing blockade");
-        return gameSession.captureBlockade(move);
+        return gameSession.captureBlockade();
     }
 }

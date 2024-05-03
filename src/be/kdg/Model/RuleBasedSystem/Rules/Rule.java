@@ -7,5 +7,5 @@ import be.kdg.Model.RuleBasedSystem.Facts.FactsHandler;
 public abstract class Rule {
     public abstract boolean conditionRule(FactsHandler facts);
 
-    public abstract boolean actionRule(FactsHandler facts, GameSession board, Move move);  // returns true if the new move was determined, returns false if only the facts have been modified
+    public abstract boolean actionRule(FactsHandler facts, GameSession board);  // returns true if the new move was determined, returns false if only the facts have been modified
 }

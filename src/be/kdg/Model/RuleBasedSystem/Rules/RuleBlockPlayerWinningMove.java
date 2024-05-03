@@ -12,8 +12,8 @@ public class RuleBlockPlayerWinningMove extends Rule {
     }
 
     @Override
-    public boolean actionRule(FactsHandler facts, GameSession gameSession, Move move) {
+    public boolean actionRule(FactsHandler facts, GameSession gameSession) {
         System.out.println("Blocking player's potential winning move");
-        return gameSession.blockPlayerWinningMove(move);
+        return gameSession.blockPlayerWinningMove();
     }
 }

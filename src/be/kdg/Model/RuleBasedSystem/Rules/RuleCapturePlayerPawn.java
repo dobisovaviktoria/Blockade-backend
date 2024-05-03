@@ -12,8 +12,8 @@ public class RuleCapturePlayerPawn extends Rule {
     }
 
     @Override
-    public boolean actionRule(FactsHandler facts, GameSession gameSession, Move move) {
+    public boolean actionRule(FactsHandler facts, GameSession gameSession) {
         System.out.println("Capturing player pawn");
-        return gameSession.capturePlayerPawn(move);
+        return gameSession.capturePlayerPawn();
     }
 }

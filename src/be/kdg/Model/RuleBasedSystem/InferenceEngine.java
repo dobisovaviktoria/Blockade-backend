@@ -1,7 +1,6 @@
 package be.kdg.Model.RuleBasedSystem;
 
 import be.kdg.Model.GameSession;
-import be.kdg.Model.Move;
 import be.kdg.Model.RuleBasedSystem.Facts.FactValues;
 import be.kdg.Model.RuleBasedSystem.Facts.FactsHandler;
 import be.kdg.Model.RuleBasedSystem.Rules.RulesHandler;
@@ -40,17 +39,17 @@ public class InferenceEngine {
     /**
      * rules are ordered - stops when a rule has been fired.
      */
-    public void applyRules(GameSession gameSession, Move move) {
+    public void applyRules(GameSession gameSession) {
         ruleFired = false;
         for (int i = 0; i < currentRules.numberOfRules() && !ruleFired; i++) {
             if (currentRules.checkConditionRule(i, currentFacts)) {
-                ruleFired = currentRules.fireActionRule(i, currentFacts, gameSession, move);
+                ruleFired = currentRules.fireActionRule(i, currentFacts, gameSession);
                 break;  // Exit the loop as soon as a rule fires
             }
         }
 
         if (!ruleFired) {
-            gameSession.determineRandomMove(move);
+            gameSession.determineRandomMove();
         }
     }
 }

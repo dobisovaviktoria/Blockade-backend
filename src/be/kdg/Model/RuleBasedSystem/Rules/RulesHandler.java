@@ -43,8 +43,8 @@ public class RulesHandler {
         return rules.get(index).conditionRule(facts);
     }
 
-    public boolean fireActionRule(int index, FactsHandler facts, GameSession gameSession, Move move) {
-        return rules.get(index).actionRule(facts, gameSession, move);
+    public boolean fireActionRule(int index, FactsHandler facts, GameSession gameSession) {
+        return rules.get(index).actionRule(facts, gameSession);
     }
 
     public int numberOfRules() {

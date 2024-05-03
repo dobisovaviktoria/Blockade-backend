@@ -86,7 +86,7 @@ public class GamePresenter {
         getTimeline();
         System.out.println(gameSession.currentParticipant + " rolled " + dice.getValue());
         inferenceEngine.determineFacts(gameSession);
-        //inferenceEngine.applyRules(gameSession);
+        inferenceEngine.applyRules(gameSession);
         gameSession.setNextParticipant();
     }
 
