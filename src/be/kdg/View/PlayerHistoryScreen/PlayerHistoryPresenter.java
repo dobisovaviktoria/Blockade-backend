@@ -50,6 +50,11 @@ public class PlayerHistoryPresenter {
         });
     }
 
+    /**
+     * Loads the player history for the given player name.
+     *
+     * @param playerName The name of the player.
+     */
     public void loadHistory(String playerName) {
         if (playerName == null || playerName.isEmpty()) return;
         try {
@@ -62,6 +67,13 @@ public class PlayerHistoryPresenter {
         }
     }
 
+    /**
+     * Fetches the player history for a given player name.
+     *
+     * @param playerName The name of the player.
+     * @return A list of arrays representing the player's history.
+     * @throws SQLException If there's an error with the SQL query.
+     */
     private List<String[]> fetchPlayerHistory(String playerName) throws SQLException {
         String query = """
         SELECT 
@@ -107,6 +119,12 @@ public class PlayerHistoryPresenter {
         return historyData;
     }
 
+    /**
+     * This method fetches all distinct player names from the database.
+     *
+     * @return A list of strings containing all distinct player names.
+     * @throws SQLException If there's an error with the SQL query.
+     */
     private List<String> fetchAllPlayerNames() throws SQLException {
         List<String> playerNames = new ArrayList<>();
         String query = "SELECT DISTINCT player_name FROM player ORDER BY player_name ASC;";

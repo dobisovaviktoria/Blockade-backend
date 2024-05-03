@@ -55,6 +55,11 @@ public class StartScreenPresenter {
 
     }
 
+    /**
+     * Handles the event when the application window is closed.
+     *
+     * @param event The WindowEvent triggered by the window close action.
+     */
     private void closeApplication(WindowEvent event ) {
             alert = new Alert(Alert.AlertType.WARNING);
             alert.setHeaderText("Opps! ");

@@ -21,6 +21,12 @@ public class GraphScreenPresenter {
         updateView();
     }
 
+    /**
+     * Updates the view with the top 10 players with the most wins from the database.
+     * The data is displayed in a bar chart.
+     *
+     * @throws SQLException if there is an error fetching data from the database
+     */
     private void updateView() throws SQLException {
         Map<String, Integer> playerPlusWin = new LinkedHashMap<>();
 
@@ -64,6 +70,12 @@ public class GraphScreenPresenter {
         graphScreenView.getBarChart().getYAxis().setLabel("Wins");
     }
 
+    /**
+     * This method adds event handlers to the goBackButton.
+     * When the button is clicked, it changes the scene root to the leaderboardView,
+     * sets the height and width of the leaderboardView's scene window,
+     * and creates a new LeaderboardPresenter.
+     */
     private void addEventHandlers() {
         graphScreenView.getGoBackButton().setOnAction(e -> {
             LeaderboardView leaderboardView = null;

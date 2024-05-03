@@ -10,6 +10,10 @@ public class Board {
     private int activePawn;
     private final ArrayList<Block> blockades = new ArrayList<>();
 
+    /**
+     * Initializes the game board by setting up the cells and blockades.
+     * This method populates the cells with specific configurations to represent the game board layout.
+     */
     private void initialize() { // hardcoded until JavaFX
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLUMNS; j++) {
@@ -113,15 +117,24 @@ public class Board {
     }
 
     // Other methods for managing barriers
+    /**
+     * Collects all blockades from the game board and stores them in the blockades list.
+     * If the blockades list is not empty, it first clears the list.
+     */
     public void collectBlocks() {
+        // Clear the blockades list if it's not empty
         if (!blockades.isEmpty()) {
             blockades.clear();
         }
+
+        // Iterate over each cell in the game board
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLUMNS; j++) {
                 Piece piece = cells[i][j].getIsOccupiedBy();
+
+                // If the piece is an instance of Block, cast it and add it to the blockades list
                 if (piece instanceof Block) {
-                    blockades.add((Block) piece); // Cast and add to blockades arraylist
+                    blockades.add((Block) piece);
                 }
             }
         }

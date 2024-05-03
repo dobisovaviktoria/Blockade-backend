@@ -100,6 +100,11 @@ public class WinnerScreenPresenter {
         WinnerScreenView.setMargin(table, new Insets(Main.screenWidth*0.05));
     }
 
+    /**
+     * Handles the event when the application window is closed.
+     *
+     * @param event The WindowEvent triggered by the window close action.
+     */
     private void closeApplication(ActionEvent event ) {
         alert = new Alert(Alert.AlertType.WARNING);
         alert.setHeaderText("Opps! ");

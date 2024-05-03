@@ -73,6 +73,12 @@ public class OutliersGraphView extends BorderPane {
         scatterChart.setPrefSize(Main.screenWidth * 0.7, Main.screenHeight * 0.7);  // Adjusted to a proportion of screen size
     }
 
+    /**
+     * Fetches data from the database and creates a series for a scatter chart.
+     * The series contains the total number of moves and the average move duration for each player.
+     *
+     * @return XYChart.Series<Number, Number> containing the data for the scatter chart.
+     */
     public XYChart.Series<Number, Number> fetchData() {
         String sql = """
                 SELECT p.player_name,
@@ -99,6 +105,12 @@ public class OutliersGraphView extends BorderPane {
 
     }
 
+    /**
+     * Calculates the outliers in a given series of XYChart data.
+     *
+     * @param series The series of XYChart data to calculate outliers from.
+     * @return A list of XYChart data representing the outliers.
+     */
     private List<XYChart.Data<Number, Number>> calculateOutliers(XYChart.Series<Number, Number> series) {
         List<Double> yValues = new ArrayList<>();
         for (XYChart.Data<Number, Number> data : series.getData()) {
@@ -123,6 +135,10 @@ public class OutliersGraphView extends BorderPane {
         return outliers;
     }
 
+    /**
+     * This method highlights the outliers in the dataSeries1 by applying a specific style to their nodes.
+     * It uses the calculateOutliers method to identify the outliers and applies the style using applyOutlierStyle method.
+     */
     private void highlightOutliers() {
         List<XYChart.Data<Number, Number>> outliers = calculateOutliers(dataSeries1);
         for (XYChart.Data<Number, Number> outlier : outliers) {
@@ -137,6 +153,12 @@ public class OutliersGraphView extends BorderPane {
         }
     }
 
+    /**
+     * Applies a specific style to the given node to highlight it as an outlier.
+     * The style includes a custom shape and a green background color with increased scaling.
+     *
+     * @param node The node to apply the outlier style to.
+     */
     private void applyOutlierStyle(Node node) {
         node.setStyle("-fx-shape: 'M0 -5 L5 10 L-5 10 Z'; -fx-background-color: green");
         node.setScaleX(1.5);

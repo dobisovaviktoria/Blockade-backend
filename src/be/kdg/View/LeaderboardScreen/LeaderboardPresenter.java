@@ -27,15 +27,25 @@ public class LeaderboardPresenter {
         addEventHandlers();
     }
 
+    /**
+     * Fetches players from the database and populates the players ObservableList.
+     * If there's an SQLException, it prints the stack trace.
+     */
     public void fetchPlayersFromDatabase() {
         try {
+            // Fetch all players from the database
             List<DBConnection.Player> playerList = DBConnection.fetchDataFromDatabase();
-            players.clear(); // Clear existing players before adding new ones
+
+            // Clear the existing players list before adding new ones
+            players.clear();
+
+            // Iterate over the list of players and create PlayerViewModel for each
             for (DBConnection.Player player : playerList) {
+                // Create a new PlayerViewModel with the player's name and id
                 players.add(new PlayerViewModel(player.getName(), player.getId()));
             }
         } catch (SQLException e) {
-            // Handle DB exceptions
+            // If there's an SQLException, print the stack trace
             e.printStackTrace();
         }
     }

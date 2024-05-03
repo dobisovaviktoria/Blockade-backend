@@ -114,6 +114,13 @@ public class LeaderboardView extends BorderPane {
         setMargin(showPlayerHistoryButton, new Insets(10, 10, 10, 0));
     }
 
+    /**
+     * Fetches the leaderboard data from the database and populates the leaderboard grid.
+     *
+     * @param selectedFilter   The selected filter option.
+     * @param filterOptions    The list of available filter options.
+     * @throws SQLException   If there is an error executing the SQL query.
+     */
     public void fetchDatabase(String selectedFilter, List<String> filterOptions) throws SQLException {
         String orderByClause;
         if (selectedFilter == null || selectedFilter.isEmpty() || selectedFilter.isBlank()){
@@ -182,6 +189,11 @@ public class LeaderboardView extends BorderPane {
         }
     }
 
+    /**
+     * Adds column titles to the leaderboard grid.
+     *
+     * @param leaderboardGrid The GridPane to add the titles to.
+     */
     public void leaderboardTitles(GridPane leaderboardGrid){
         // Add column titles
         Text rankTitle = new Text("Rank");

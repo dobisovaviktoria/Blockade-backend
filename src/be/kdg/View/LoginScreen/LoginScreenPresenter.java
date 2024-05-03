@@ -36,6 +36,14 @@ public class LoginScreenPresenter {
         loginScreenView.getStartButton().setOnAction(event -> startGame(event));
     }
 
+    /**
+     * This method sets up a player for the game. It takes in a TextField for the player's name, a Button for toggling between player and AI, and a Colors enum for the player's color.
+     * It sets up event handlers for when the player's name is entered and when the toggle button is pressed.
+     *
+     * @param playerNameField The TextField for the player's name.
+     * @param toggleButton The Button for toggling between player and AI.
+     * @param playerColor The Colors enum for the player's color.
+     */
     private void setupPlayer(TextField playerNameField, Button toggleButton, Colors playerColor) {
         playerNameField.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
@@ -66,6 +74,11 @@ public class LoginScreenPresenter {
         });
     }
 
+    /**
+     * Transition to the start screen view when the "Go Back" button is clicked.
+     * Creates a new StartScreenView and sets it as the root of the current scene.
+     * Initializes the StartScreenPresenter for event handling on the start screen view.
+     */
     private void goBack() {
         StartScreenView startScreenView = new StartScreenView();
         loginScreenView.getScene().setRoot(startScreenView);
@@ -73,6 +86,12 @@ public class LoginScreenPresenter {
         startScreenView.getScene().getWindow();
     }
 
+    /**
+     * This method starts the game when the "Start Game" button is clicked.
+     * It creates a new game session and transitions to the game board view.
+     *
+     * @param event The action event triggered by the button click.
+     */
     private void startGame(javafx.event.ActionEvent event) {
         if (!participants.isEmpty()) {
             Board board = new Board();

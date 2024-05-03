@@ -1,0 +1,17 @@
+module:first_javafx_project
+be.kdg
+be.kdg.database
+be.kdg.Model
+be.kdg.Model.RuleBasedSystem
+be.kdg.Model.RuleBasedSystem.Facts
+be.kdg.Model.RuleBasedSystem.Rules
+be.kdg.View
+be.kdg.View.GameScreen
+be.kdg.View.GraphScreen
+be.kdg.View.InstructionsScreen
+be.kdg.View.LeaderboardScreen
+be.kdg.View.LoginScreen
+be.kdg.View.OutliersScreen
+be.kdg.View.PlayerHistoryScreen
+be.kdg.View.StarterScreen
+be.kdg.View.WinnerScreen

@@ -75,6 +75,9 @@ public class GamePresenter {
         handleNextAIParticipant();
     }
 
+    /**
+     * Check if the game is over and update the game session accordingly.
+     */
     private void gameOver(){
         if (cells[0][8].getIsOccupiedBy() != null) {
             gameSession.setDuration((int) gametimer.capture());
@@ -112,6 +115,9 @@ public class GamePresenter {
     }
 
 
+    /**
+     * Handles the click event of the "Roll" button.
+     */
     public void handleRollButtonClick() {
         System.out.println("Current Participant is " + gameSession.getCurrentParticipant());
         // Handle the "Roll" button click event for human player
@@ -126,6 +132,9 @@ public class GamePresenter {
 
     }
 
+    /**
+     * Handles the next AI participant turn if the current participant is an AI opponent.
+     */
     public void handleNextAIParticipant() {
         if (gameSession.getCurrentParticipant() instanceof AIOpponent) {
             AIMakeMove();
@@ -133,6 +142,9 @@ public class GamePresenter {
         }
     }
 
+    /**
+     * Handles the AI's turn by automatically rolling the dice and applying the rules.
+     */
     public void AIMakeMove() {
         System.out.println("AI's turn. Automatically rolling the dice...");
         gameSession.currentParticipant.turn(dice);
@@ -144,8 +156,12 @@ public class GamePresenter {
     }
 
 
+    /**
+     * Retrieves the pawn house based on the current player's color and sets a mouse click event handler.
+     * When a pawn is clicked, it moves the pawn to the next available cell on the board, refreshes the board,
+     * updates the current piece, and checks for game over.
+     */
     private void getPawnsOutOFHouse() {
-
         VBox pawnHouse;
         if (gameSession.getCurrentParticipant().getColor().toString().equalsIgnoreCase("red")) {
             pawnHouse = boardView.getRedPawns();
@@ -180,6 +196,15 @@ public class GamePresenter {
         });
     }
 
+    /**
+     * This method sets an event handler for mouse clicks on the board.
+     * When a mouse click event occurs, it checks the clicked cell and the current piece to determine the next move.
+     * If the clicked cell is empty and a possible position, the current piece is moved to the cell.
+     * If the clicked cell contains a block and is a possible position, the current piece is moved to the cell and the block is set as the new current piece.
+     * If the clicked cell contains a pawn and is a possible position, the current piece is moved to the cell and the pawn is handled accordingly.
+     * If the clicked cell contains a pawn that belongs to the current participant and the dice has been rolled, the current pawn is set and the board is refreshed.
+     * After each move, the move is inserted into the database and the game is checked for end.
+     */
     private void movePieceOnBoard() {
         boardView.setOnMouseClicked(event -> {
             try {
@@ -213,6 +238,17 @@ public class GamePresenter {
         });
     }
 
+    /**
+     * Moves the current piece to an empty cell on the board.
+     * Updates the position of the current piece and refreshes the board accordingly.
+     * Sets the next participant in the game session and handles AI participant moves if a move was made.
+     * Resets the dice roll status and marks a move as made in the game session.
+     * If a move has been made, triggers the next AI participant's turn.
+     *
+     * @param currentPiece The piece to be moved.
+     * @param x The x-coordinate of the new position.
+     * @param y The y-coordinate of the new position.
+     */
     private void movePieceToEmptyCell(Piece currentPiece, int x, int y) {
         int oldY = currentPiece.getY();
         int oldX = currentPiece.getX();
@@ -229,6 +265,14 @@ public class GamePresenter {
         }
     }
 
+    /**
+     * Moves the current piece to an empty cell on the board and handles an occupied pawn.
+     * If the cell is occupied by a pawn, the pawn is sent back to its starting position.
+     *
+     * @param currentPiece The piece to be moved.
+     * @param x The x-coordinate of the new position.
+     * @param y The y-coordinate of the new position.
+     */
     private void movePawnAndHandleOccupiedPawn(Piece currentPiece, int x, int y) {
         Pawn pawn = (Pawn) board.getCells()[y][x].getIsOccupiedBy();
         movePieceToEmptyCell(currentPiece, x, y);
@@ -245,6 +289,15 @@ public class GamePresenter {
         }
     }
 
+    /**
+     * Moves the current piece to an empty cell on the board and handles a block.
+     * If the cell is occupied by a block, the block becomes the new current piece.
+     * All empty cells are marked as possible positions.
+     *
+     * @param currentPiece The piece to be moved.
+     * @param x The x-coordinate of the new position.
+     * @param y The y-coordinate of the new position.
+     */
     private void movePawnAndHandleBlock(Piece currentPiece, int x, int y) {
         Block block = (Block) board.getCells()[y][x].getIsOccupiedBy();
         movePieceToEmptyCell(currentPiece, x, y);
@@ -268,6 +321,10 @@ public class GamePresenter {
     }
 
 
+    /**
+     * This function refreshes the game board by removing unnecessary elements,
+     * re-initializing the board and the pawns, and re-initializing the button box.
+     */
     private void refreshBoard() {
         boardView.getChildren().removeIf(node -> node instanceof Circle);
         boardView.initialiseBoard();
@@ -277,6 +334,12 @@ public class GamePresenter {
         boardView.intialiseButtonBox();
     }
 
+    /**
+     * This method calculates the total number of pawns for each player and updates the board view accordingly.
+     * It iterates over each player, checks their color, and then iterates over their pawns to count the number of pawns
+     * that are not at their starting position. The total number of pawns is then passed to the board view to update the
+     * corresponding array.
+     */
     private void calculatingPawns() {
         for (int i = 0; i < gameSession.getPlayers().size(); i++) {
             String colour = gameSession.getPlayers().get(i).getColor().toString();
@@ -315,6 +378,13 @@ public class GamePresenter {
 
     }
 
+    /**
+     * Returns a timeline that changes the image of the die on the boardView every 0.15 seconds.
+     * The timeline is infinite and starts playing immediately. After 1 second, the timeline stops
+     * and the image of the die is set to the final value of the dice.
+     *
+     * @return The timeline for changing the die image.
+     */
     private Timeline getTimeline() {
         Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(0.15), event -> {
             Random random = new Random();
