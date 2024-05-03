@@ -6,6 +6,9 @@ import be.kdg.View.InstructionsScreen.InstructionsPresenter;
 import be.kdg.View.InstructionsScreen.InstructionsView;
 import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
+import be.kdg.View.WinnerScreen.WinnerScreenPresenter;
+import be.kdg.View.WinnerScreen.WinnerScreenView;
+import be.kdg.database.DBOperations;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -25,13 +28,16 @@ public class GamePresenter {
     private Board board;
     private GameSession gameSession;
     private InferenceEngine inferenceEngine;
-    private boolean clickedTwice = false;
+    private Timer gametimer;
+    private Timer oneMoveTimer;
 
     public GamePresenter(BoardView view, GameSession gameSession, Dice dice, Board board) {
         this.gameSession = gameSession;
         this.dice = dice;
         this.board = board;
         this.boardView = view;
+        this.gametimer = new Timer();
+        gametimer.start();
         inferenceEngine = new InferenceEngine();
         addEventHandlers();
     }
@@ -53,12 +59,58 @@ public class GamePresenter {
 
         // Set up the event handler for the Roll button
         boardView.getRollButton().setOnAction(e -> {
+            Player currentPlayer = (Player) gameSession.currentParticipant;
+            currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves()+1);
+            Timeline stopTimeline = getTimeline();
+            stopTimeline.play();
+
+            oneMoveTimer = new Timer();
+            oneMoveTimer.start();
+
+            boardView.availablePawns((Player) gameSession.getCurrentParticipant());
             handleRollButtonClick();
         });
 
         // Check if the current participant is an AI and trigger their turn
         handleNextAIParticipant();
     }
+
+    private void gameOver(){
+        if (cells[0][8].getIsOccupiedBy() != null) {
+            gameSession.setDuration((int) gametimer.capture());
+            gameSession.setGameOver(true);
+            gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
+
+            for (Participant participant: gameSession.getPlayers()) {
+                Player player = (Player) participant;
+                if (!player.getColor().toString().equalsIgnoreCase(gameSession.getWinner())){
+                    player.setLosses(player.getLosses()+1);
+                } else {
+                    player.setWins(player.getWins()+1);
+                }
+            }
+
+            for (be.kdg.Model.Colors color: be.kdg.Model.Colors.values()) {
+                if (color.toString().equalsIgnoreCase(gameSession.getWinner())){
+                    for (Participant participant:gameSession.getPlayers()) {
+                        if (participant.getColor().equals(color)){
+                            DBOperations.insertGame((Player) participant, gameSession);
+                        }
+                    }
+                }
+            }
+            for (Participant participant: gameSession.getPlayers()) {
+                DBOperations.insertPlayer((Player) participant);
+            }
+
+
+            WinnerScreenView winnerScreenView = new WinnerScreenView();
+            boardView.getScene().setRoot(winnerScreenView);
+            WinnerScreenPresenter winnerScreenPresenter = new WinnerScreenPresenter(winnerScreenView,gameSession);
+            winnerScreenView.getScene().getWindow();
+        }
+    }
+
 
     public void handleRollButtonClick() {
         System.out.println("Current Participant is " + gameSession.getCurrentParticipant());
@@ -121,6 +173,10 @@ public class GamePresenter {
                 System.out.println(board);
                 refreshBoard();
             }
+
+            DBOperations.insertMove((Player) gameSession.getCurrentParticipant(), gameSession, oneMoveTimer.capture());
+            gameOver();
+
         });
     }
 
@@ -146,6 +202,10 @@ public class GamePresenter {
                 ) {
                     setCurrentPawnAndRefreshBoard(clickedCell);
                 }
+
+                DBOperations.insertMove((Player) gameSession.getCurrentParticipant(), gameSession, oneMoveTimer.capture());
+                gameOver();
+
             } catch (Exception ignored) {
 
             }

@@ -5,6 +5,7 @@ import be.kdg.View.StarterScreen.StartScreenPresenter;
 import be.kdg.View.StarterScreen.StartScreenView;
 import be.kdg.View.GameScreen.GamePresenter;
 import be.kdg.View.GameScreen.BoardView;
+import be.kdg.database.DBOperations;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
@@ -12,6 +13,7 @@ import javafx.scene.input.KeyCode;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 public class LoginScreenPresenter {
     private LoginScreenView loginScreenView;
@@ -41,6 +43,17 @@ public class LoginScreenPresenter {
                 if (!name.isEmpty()) {
                     boolean isAI = isAIToggle.getOrDefault(playerNameField, false);
                     Participant participant = isAI ? new AIOpponent(playerColor) : new Player(name, playerColor);
+                    if (!(participant instanceof AIOpponent)){
+                        Player player = (Player) participant;
+                        if (DBOperations.retrievePlayer(player.getName()) != null){
+                            player.setWins(Objects.requireNonNull(DBOperations.retrievePlayer(player.getName())).getWins());
+                            player.setLosses(Objects.requireNonNull(DBOperations.retrievePlayer(player.getName())).getLosses());
+                            player.setId(Objects.requireNonNull(DBOperations.retrievePlayer(player.getName())).getId());
+
+                        } else {
+                            player.setId(DBOperations.retrieveLastPlayerId()+1);
+                        }
+                    }
                     participants.add(participant);
                     playerNameField.clear(); // Clear the text field after adding participant
                 }
@@ -67,6 +80,7 @@ public class LoginScreenPresenter {
             loginScreenView.getScene().setRoot(boardView); // Transition to the game board view
 
             GameSession gameSession = new GameSession(participants);
+            gameSession.setId(DBOperations.retrieveLastGameId()+1);
             Dice dice = gameSession.getDice();
 
             GamePresenter gamePresenter = new GamePresenter(boardView, gameSession, dice, board);
