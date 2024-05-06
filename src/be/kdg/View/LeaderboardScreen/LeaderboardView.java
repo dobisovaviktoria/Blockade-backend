@@ -1,19 +1,17 @@
 package be.kdg.View.LeaderboardScreen;
 
 import be.kdg.Main;
-import be.kdg.View.PlayerHistoryScreen.PlayerHistoryView;
 import be.kdg.database.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -81,7 +79,7 @@ public class LeaderboardView extends BorderPane {
         filterBox.setItems(FXCollections.observableArrayList(filterOptions));
 
         // Fetch database data:
-        fetchDatabase(selectedFilter, filterOptions);
+        fetchDatabaseLeaderBoard(selectedFilter, filterOptions);
 
         setBackground(new Background(new BackgroundImage(
                 new javafx.scene.image.Image("img/leaderboard/leaderboardbg.jpg"),
@@ -121,7 +119,7 @@ public class LeaderboardView extends BorderPane {
      * @param filterOptions    The list of available filter options.
      * @throws SQLException   If there is an error executing the SQL query.
      */
-    public void fetchDatabase(String selectedFilter, List<String> filterOptions) throws SQLException {
+    public void fetchDatabaseLeaderBoard(String selectedFilter, List<String> filterOptions) throws SQLException {
         String orderByClause;
         if (selectedFilter == null || selectedFilter.isEmpty() || selectedFilter.isBlank()){
             orderByClause = "ORDER BY " + 4 + " DESC ";

@@ -89,7 +89,7 @@ public class LeaderboardPresenter {
             String selected = leaderboardView.getFilterBox().getValue();
             leaderboardView.setSelectedFilter(selected);
             try {
-                leaderboardView.fetchDatabase(leaderboardView.getSelectedFilter(), leaderboardView.getFilterOptions());
+                leaderboardView.fetchDatabaseLeaderBoard(leaderboardView.getSelectedFilter(), leaderboardView.getFilterOptions());
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }

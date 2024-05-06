@@ -3,8 +3,12 @@ package be.kdg.database;
 import be.kdg.Model.GameSession;
 import be.kdg.Model.Player;
 import be.kdg.Model.Timer;
+import javafx.scene.chart.XYChart;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class DBOperations {
     public static Player insertPlayer(Player databasePlayer) {
@@ -301,5 +305,66 @@ public class DBOperations {
         } catch (Exception ex) {
 
         }
+    }
+
+    /**
+     * Fetches data from the database and creates a series for a scatter chart.
+     * The series contains the total number of moves and the average move duration for each player.
+     *
+     * @return XYChart.Series<Number, Number> containing the data for the scatter chart.
+     */
+    public static XYChart.Series<Number, Number> fetchDataForOutliers() {
+        String sql = """
+                SELECT p.player_name,
+                       COUNT(m.move_id) AS total_moves,
+                       AVG(m.move_duration) AS avg_move_duration
+                FROM player p
+                JOIN moves m ON m.player_id = p.id
+                GROUP BY p.player_name;
+                """;
+
+        XYChart.Series<Number, Number> series = new XYChart.Series<>();
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                int totalMoves = rs.getInt("total_moves");
+                double avgMoveDuration = rs.getDouble("avg_move_duration");
+                series.getData().add(new XYChart.Data<>(totalMoves, avgMoveDuration));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return series;
+
+    }
+    /**
+     * Calculates the outliers in a given series of XYChart data.
+     *
+     * @param series The series of XYChart data to calculate outliers from.
+     * @return A list of XYChart data representing the outliers.
+     */
+    public static List<XYChart.Data<Number, Number>> calculateOutliers(XYChart.Series<Number, Number> series) {
+        List<Double> yValues = new ArrayList<>();
+        for (XYChart.Data<Number, Number> data : series.getData()) {
+            yValues.add(data.getYValue().doubleValue());
+        }
+
+        Collections.sort(yValues);
+        double q1 = yValues.get(yValues.size() / 4);
+        double q3 = yValues.get((int) (yValues.size() * 0.75));
+        double iqr = q3-q1;
+        double lowerBound = q1 - 1.5 * iqr;
+        double upperBound = q3 + 1.5 * iqr;
+        List<XYChart.Data<Number, Number>> outliers = new ArrayList<>();
+        for (XYChart.Data<Number, Number> data : series.getData()) {
+            double y = data.getYValue().doubleValue();
+            if (y < lowerBound || y > upperBound) {
+                outliers.add(data);
+            }
+            else{
+            }
+        }
+        return outliers;
     }
 }

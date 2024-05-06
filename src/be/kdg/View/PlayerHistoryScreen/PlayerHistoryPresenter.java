@@ -63,7 +63,7 @@ public class PlayerHistoryPresenter {
             histories.forEach(history -> formattedHistories.add(Arrays.asList(history)));
             playerHistoryView.displayHistory(formattedHistories);
         } catch (SQLException e) {
-            e.printStackTrace();  // Consider replacing with a logger
+            e.printStackTrace();
         }
     }
 
