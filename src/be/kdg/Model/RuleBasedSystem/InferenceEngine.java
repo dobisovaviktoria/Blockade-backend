@@ -5,6 +5,9 @@ import be.kdg.Model.RuleBasedSystem.Facts.FactValues;
 import be.kdg.Model.RuleBasedSystem.Facts.FactsHandler;
 import be.kdg.Model.RuleBasedSystem.Rules.RulesHandler;
 
+/**
+ * This class acts as a code that applies logical rules to the knowledge base to deduce new information
+ */
 public class InferenceEngine {
     private FactsHandler currentFacts;
     private RulesHandler currentRules;
@@ -16,9 +19,11 @@ public class InferenceEngine {
         ruleFired = false;
     }
 
+    /**
+     *  Determine which FactValues are currently present on the given board
+     */
     public void determineFacts(GameSession gameSession) {
         currentFacts.resetFacts();
-        // Determine which FactValues are currently present on the given board
         if (gameSession.endMoveAIPossible()) {
             currentFacts.addFact(FactValues.ENDMOVEAI);
         }
