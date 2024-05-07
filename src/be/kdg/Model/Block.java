@@ -3,7 +3,7 @@ package be.kdg.Model;
 public class Block extends Piece {
     private Colors color = Colors.WHITE;
 
-    public Block(int x, int y) {
+    public Block(int y, int x) {
         super(x, y, Colors.WHITE);
     }
 
