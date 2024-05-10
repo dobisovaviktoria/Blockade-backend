@@ -43,7 +43,6 @@ public class GamePresenter {
     }
 
     public void addEventHandlers() {
-        System.out.println(gameSession.getParticipants());
         boardView.getGoBackButton().setOnAction(e -> {
             StartScreenView startScreenView = new StartScreenView();
             boardView.getScene().setRoot(startScreenView);
@@ -60,7 +59,7 @@ public class GamePresenter {
         // Set up the event handler for the Roll button
         boardView.getRollButton().setOnAction(e -> {
             Player currentPlayer = (Player) gameSession.currentParticipant;
-            currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves()+1);
+            currentPlayer.setNumberOfMoves(currentPlayer.getNumberOfMoves() + 1);
             Timeline stopTimeline = getTimeline();
             stopTimeline.play();
 
@@ -78,38 +77,38 @@ public class GamePresenter {
     /**
      * Check if the game is over and update the game session accordingly.
      */
-    private void gameOver(){
+    private void gameOver() {
         if (cells[0][8].getIsOccupiedBy() != null) {
             gameSession.setDuration((int) gametimer.capture());
             gameSession.setGameOver(true);
             gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
 
-            for (Participant participant: gameSession.getPlayers()) {
+            for (Participant participant : gameSession.getPlayers()) {
                 Player player = (Player) participant;
-                if (!player.getColor().toString().equalsIgnoreCase(gameSession.getWinner())){
-                    player.setLosses(player.getLosses()+1);
+                if (!player.getColor().toString().equalsIgnoreCase(gameSession.getWinner())) {
+                    player.setLosses(player.getLosses() + 1);
                 } else {
-                    player.setWins(player.getWins()+1);
+                    player.setWins(player.getWins() + 1);
                 }
             }
 
-            for (be.kdg.Model.Colors color: be.kdg.Model.Colors.values()) {
-                if (color.toString().equalsIgnoreCase(gameSession.getWinner())){
-                    for (Participant participant:gameSession.getPlayers()) {
-                        if (participant.getColor().equals(color)){
+            for (be.kdg.Model.Colors color : be.kdg.Model.Colors.values()) {
+                if (color.toString().equalsIgnoreCase(gameSession.getWinner())) {
+                    for (Participant participant : gameSession.getPlayers()) {
+                        if (participant.getColor().equals(color)) {
                             DBOperations.insertGame((Player) participant, gameSession);
                         }
                     }
                 }
             }
-            for (Participant participant: gameSession.getPlayers()) {
+            for (Participant participant : gameSession.getPlayers()) {
                 DBOperations.insertPlayer((Player) participant);
             }
 
 
             WinnerScreenView winnerScreenView = new WinnerScreenView();
             boardView.getScene().setRoot(winnerScreenView);
-            WinnerScreenPresenter winnerScreenPresenter = new WinnerScreenPresenter(winnerScreenView,gameSession);
+            WinnerScreenPresenter winnerScreenPresenter = new WinnerScreenPresenter(winnerScreenView, gameSession);
             winnerScreenView.getScene().getWindow();
         }
     }
@@ -139,6 +138,7 @@ public class GamePresenter {
         if (gameSession.getCurrentParticipant() instanceof AIOpponent) {
             AIMakeMove();
             refreshBoard();
+            board.collectBlocks();
         }
     }
 
@@ -152,6 +152,7 @@ public class GamePresenter {
         System.out.println(gameSession.currentParticipant + " rolled " + dice.getValue());
         inferenceEngine.determineFacts(gameSession);
         inferenceEngine.applyRules(gameSession);
+        board.collectBlocks();
         gameSession.setNextParticipant();
     }
 
@@ -246,8 +247,8 @@ public class GamePresenter {
      * If a move has been made, triggers the next AI participant's turn.
      *
      * @param currentPiece The piece to be moved.
-     * @param x The x-coordinate of the new position.
-     * @param y The y-coordinate of the new position.
+     * @param x            The x-coordinate of the new position.
+     * @param y            The y-coordinate of the new position.
      */
     private void movePieceToEmptyCell(Piece currentPiece, int x, int y) {
         int oldY = currentPiece.getY();
@@ -270,8 +271,8 @@ public class GamePresenter {
      * If the cell is occupied by a pawn, the pawn is sent back to its starting position.
      *
      * @param currentPiece The piece to be moved.
-     * @param x The x-coordinate of the new position.
-     * @param y The y-coordinate of the new position.
+     * @param x            The x-coordinate of the new position.
+     * @param y            The y-coordinate of the new position.
      */
     private void movePawnAndHandleOccupiedPawn(Piece currentPiece, int x, int y) {
         Pawn pawn = (Pawn) board.getCells()[y][x].getIsOccupiedBy();
@@ -295,14 +296,14 @@ public class GamePresenter {
      * All empty cells are marked as possible positions.
      *
      * @param currentPiece The piece to be moved.
-     * @param x The x-coordinate of the new position.
-     * @param y The y-coordinate of the new position.
+     * @param x            The x-coordinate of the new position.
+     * @param y            The y-coordinate of the new position.
      */
     private void movePawnAndHandleBlock(Piece currentPiece, int x, int y) {
         Block block = (Block) board.getCells()[y][x].getIsOccupiedBy();
         movePieceToEmptyCell(currentPiece, x, y);
         gameSession.setCurrentPiece(block);
-        for (int row = 0; row < 13; row++) {
+        for (int row = 1; row < 13; row++) {
             for (int col = 0; col < 17; col++) {
                 Cell cell = board.getCells()[row][col];
                 if (cell.getIsOccupiedBy() == null) {
