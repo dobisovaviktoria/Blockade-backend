@@ -32,9 +32,7 @@ public class FactsHandler {
     }
 
     public void resetFacts() {
-        for (Iterator<FactValues> it = facts.iterator(); it.hasNext(); ) {
-            this.removeFact(it.next());
-        }
+        this.facts.clear();
         factsEvolved = true;
     }
 
@@ -44,5 +42,9 @@ public class FactsHandler {
 
     public void setFactsEvolved(Boolean newValue) {
         factsEvolved = newValue;
+    }
+
+    public List<FactValues> getFacts() {
+        return facts;
     }
 }

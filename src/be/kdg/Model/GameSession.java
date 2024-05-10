@@ -188,7 +188,7 @@ public class GameSession {
         Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
 
         // Define the goal cell location
-        Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
+        Coordinate goalCell = new Coordinate(8, 0); // goal always at 8, 0
 
         // Check if any of the possible moves contains the goal cell
         for (List<Coordinate> moves : possibleMoves.values()) {
