@@ -4,7 +4,10 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-
+/**
+ * This class, FactsHandler, handles the addition and removing of facts and rules for the AI
+ *
+ */
 public class FactsHandler {
 
     private List<FactValues> facts = new ArrayList<>();

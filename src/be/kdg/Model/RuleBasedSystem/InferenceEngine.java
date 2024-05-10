@@ -5,6 +5,9 @@ import be.kdg.Model.RuleBasedSystem.Facts.FactValues;
 import be.kdg.Model.RuleBasedSystem.Facts.FactsHandler;
 import be.kdg.Model.RuleBasedSystem.Rules.RulesHandler;
 
+/**
+ * This class acts as a code that applies logical rules to the knowledge base to deduce new information
+ */
 public class InferenceEngine {
     private FactsHandler currentFacts;
     private RulesHandler currentRules;
@@ -16,6 +19,9 @@ public class InferenceEngine {
         ruleFired = false;
     }
 
+    /**
+     *  Determine which FactValues are currently present on the given board
+     */
     public void determineFacts(GameSession gameSession) {
         currentFacts.resetFacts();
         currentFacts.setFactsEvolved(false);
@@ -32,6 +38,9 @@ public class InferenceEngine {
             currentFacts.addFact(FactValues.AICANCAPTUREPAWN);
             System.out.println("AI Can Capture Player Pawn");
         }
+        /*if (gameSession.winningPositionAI()) {
+            currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
+        }*/
         if (gameSession.canCaptureBlockade()) {
             currentFacts.addFact(FactValues.AICANCAPTUREBLOCK);
             System.out.println("AI Can Capture Block");
