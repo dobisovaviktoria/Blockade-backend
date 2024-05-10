@@ -370,11 +370,14 @@ public class GameSession {
         pawn.setPosition(highestMove.getX(), highestMove.getY());
     }
 
+
+    /**
+     * Determines and executes the end move for a pawn by moving it to a predetermined goal cell if it is a valid move.
+     * The goal cell is fixed at coordinate (8, 0). The method iterates through all valid moves of the current participant,
+     * checking if the goal cell is included. If found, it moves the corresponding pawn to the goal cell and updates the board accordingly.
+     */
     public void determineEndMove() {
-        /* take the pawn  where validMove contains the goal cell: Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
-        and just move it in goal.
-         */
-        Coordinate goalCoordinate = new Coordinate(0, 8);
+        Coordinate goalCoordinate = new Coordinate(8, 0);
         Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
         for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
             List<Coordinate> list = entry.getValue();
