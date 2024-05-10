@@ -433,34 +433,30 @@ public class GameSession {
      * @return true if a pawn is captured, false otherwise
      */
     public boolean capturePlayerPawn() {
-        // Get all valid moves for the current participant
         Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
 
-        // Iterate over the valid moves
         for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
             List<Coordinate> list = entry.getValue();
 
-            // Iterate over the coordinates of the valid moves
             for (Coordinate coordinate : list) {
-                // Check if the cell at the coordinate is occupied by a pawn
-                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof Pawn) {
-                    // Capture the pawn by updating the board
-                    board.getCells()[coordinate.getY()][coordinate.getX()].setIsOccupiedBy(entry.getKey());
+                Cell targetCell = board.getCells()[coordinate.getY()][coordinate.getX()];
+                if (targetCell.getIsOccupiedBy() instanceof Pawn) {
+                    Pawn capturedPawn = (Pawn) targetCell.getIsOccupiedBy();
+
+                    // Update the board cell for capturing pawn
                     board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
+                    targetCell.setIsOccupiedBy(entry.getKey());
+
+                    // Update positions
                     entry.getKey().setPosition(coordinate.getX(), coordinate.getY());
+                    capturedPawn.setPosition(capturedPawn.getStartX(), capturedPawn.getStartY());  // Send the captured pawn back to its start position
 
-                    // Send the captured pawn back to base
-                    Pawn occupiedPawn = (Pawn) board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy();
-                    occupiedPawn.setPosition(occupiedPawn.getStartX(), occupiedPawn.getStartY());
-
-                    // Return true to indicate that a pawn was captured
-                    return true;
+                    return true;  // Return true to indicate that a pawn was captured
                 }
             }
         }
 
-        // Return false if no pawn was captured
-        return false;
+        return false;  // Return false if no pawn was captured
     }
 
     /**
