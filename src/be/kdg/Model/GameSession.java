@@ -187,9 +187,6 @@ public class GameSession {
         // Retrieve all valid moves for the current AI participant
         Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
 
-        // Display all possible moves for debugging purposes
-        System.out.println(possibleMoves);
-
         // Define the goal cell location
         Coordinate goalCell = new Coordinate(0, 8); // goal always at 0, 8
 
@@ -238,12 +235,14 @@ public class GameSession {
         // Retrieve all possible moves for the current participant
         Map<Pawn, List<Coordinate>> possibleMoves = this.currentParticipant.retrieveAllValidMoves(board, dice);
 
-        // Collect the positions of opponent's pawns
+        // Collect the positions of opponent's pawns not on their starting positions
         Set<Coordinate> opponentPawnsPositions = new HashSet<>();
         for (Participant participant : participants) {
             if (participant != currentParticipant) { // Ensure we're only looking at opponents
                 for (Pawn pawn : participant.getPawns()) {
-                    opponentPawnsPositions.add(pawn.getPosition());
+                    if (!isPawnOnStartingPosition(pawn)) { // Check if the pawn is not on its starting position
+                        opponentPawnsPositions.add(pawn.getPosition());
+                    }
                 }
             }
         }
@@ -259,6 +258,23 @@ public class GameSession {
 
         return false; // Return false if no capturing moves are found
     }
+
+
+    /**
+     * Determines if a pawn is on its starting position based on its color.
+     * This method assumes that the pawn's color correlates to fixed start coordinates
+     * specified in the {@link Colors} enum, which should provide methods to retrieve
+     * these coordinates.
+     *
+     * @param pawn The pawn to check, expected to provide its current position and color.
+     * @return true if the pawn is at its starting position, false otherwise.
+     */
+    private boolean isPawnOnStartingPosition(Pawn pawn) {
+        Colors pawnColor = pawn.getColor(); // Retrieve the pawn's color as a Colors enum instance
+        Coordinate startingPosition = new Coordinate(pawnColor.getStartX(), pawnColor.getStartY()); // Assuming Colors enum has getXStart() and getYStart() methods
+        return pawn.getPosition().equals(startingPosition);
+    }
+
 
     /**
      * Checks if the current participant can capture a blockade in the current game session.
@@ -362,7 +378,7 @@ public class GameSession {
         Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
         for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
             List<Coordinate> list = entry.getValue();
-            if (list.contains(goalCoordinate)){
+            if (list.contains(goalCoordinate)) {
                 // make move to goad coordinate
                 board.getCells()[goalCoordinate.getY()][goalCoordinate.getX()].setIsOccupiedBy(entry.getKey());
                 board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
@@ -372,13 +388,12 @@ public class GameSession {
         }
     }
 
-    //TODO: IMPORTANT these moves need to return booleans for applyRules() of InferenceEngine class to work properly.
-    // If it worked return true otherwise false.
 
     /**
      * Blocks the player's winning move by capturing one of the current participant's pawns with a blockade
      * and placing it in front of the winning player's pawn.
      * If successful, returns true. Otherwise, returns false.
+     *
      * @return boolean indicating whether the player's winning move was blocked
      */
     public boolean blockPlayerWinningMove() {
@@ -409,10 +424,6 @@ public class GameSession {
         return false;
     }
 
-    // function to return a cell that when we put a block in it , we should block other player winning pawn.
-    /* public Cell possibleBlockingCell(){
-            return board.getCells()[y][x];
-    }*/
 
     /**
      * This method captures a pawn of another player if the current participant can capture it.
