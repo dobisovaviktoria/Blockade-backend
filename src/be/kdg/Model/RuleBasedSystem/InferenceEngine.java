@@ -61,6 +61,7 @@ public class InferenceEngine {
         }
 
         if (!ruleFired) {
+            System.out.println("random move");
             gameSession.determineRandomMove();
         }
     }
