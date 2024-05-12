@@ -241,7 +241,7 @@ public class GameSession {
             if (participant != currentParticipant) { // Ensure we're only looking at opponents
                 for (Pawn pawn : participant.getPawns()) {
                     if (!isPawnOnStartingPosition(pawn)) { // Check if the pawn is not on its starting position
-                        opponentPawnsPositions.add(pawn.getPosition());
+                        opponentPawnsPositions.add(new Coordinate(pawn.getX(), pawn.getY()));
                     }
                 }
             }
@@ -250,13 +250,24 @@ public class GameSession {
         // Check if any possible move intersects with any opponent pawn position
         for (List<Coordinate> moves : possibleMoves.values()) {
             for (Coordinate move : moves) {
-                if (opponentPawnsPositions.contains(move)) {
+                if (opponentPawnsPositions.contains(move) && isPawnAtCoordinate(move)) {
                     return true; // Return true immediately if a capturing move is found
                 }
             }
         }
 
         return false; // Return false if no capturing moves are found
+    }
+
+    /**
+     * Helper method to check if there is a pawn (not a block or any other piece) at a given coordinate.
+     *
+     * @param move The coordinate to check on the board.
+     * @return true if a pawn is present, false otherwise.
+     */
+    private boolean isPawnAtCoordinate(Coordinate move) {
+        Piece piece = board.getCells()[move.getY()][move.getX()].getIsOccupiedBy();
+        return piece instanceof Pawn; // Ensure the piece is actually a pawn
     }
 
 
@@ -305,40 +316,6 @@ public class GameSession {
 
 
     /**
-     * Determines if the AI has a winning position.
-     *
-     * @return true if the AI has a winning position, false otherwise.
-     */
-    public boolean winningPositionAI() {
-        // Initialize a boolean to keep track of the winning position
-        AtomicBoolean bool = new AtomicBoolean(true);
-
-        // Sort the pawns of the current participant by their y-coordinate
-        currentParticipant.getPawns().sort((p1, p2) -> Integer.compare(p1.getY(), p2.getY()));
-
-        // Get the y-coordinate of the pawn with the highest y-coordinate
-        int highestY = currentParticipant.getPawns().getFirst().getY();
-
-        // Iterate over all participants
-        for (Participant participant : participants) {
-            // Check if the participant is a player
-            if (participant instanceof Player) {
-                // Iterate over all pawns of the player
-                participant.getPawns().forEach(p -> {
-                    // Check if the y-coordinate of the pawn is less than the highest y-coordinate
-                    if (p.getY() < highestY) {
-                        // Set the boolean to false if a pawn is not in a winning position
-                        bool.set(false);
-                    }
-                });
-            }
-        }
-
-        // Return the value of the boolean
-        return bool.get();
-    }
-
-    /**
      * Determines a random move for the current participant's Pawn.
      * It selects the Pawn with the highest Y coordinate and makes a valid move to get closer to the goal.
      * If no such move is possible, it will make any move that increases the Y coordinate.
@@ -356,18 +333,27 @@ public class GameSession {
         for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
             List<Coordinate> list = entry.getValue();
             for (Coordinate coordinate : list) {
-                if (coordinate.getY() <= maxYValue) {
-                    maxYValue = coordinate.getY();
-                    pawn = entry.getKey();
-                    highestMove = coordinate;
+                // Exclude pawns within 6 steps of the goal at x:8, y:0
+                if (Math.abs(8 - coordinate.getX()) + coordinate.getY() > 6) {
+                    if (coordinate.getY() <= maxYValue) {
+                        maxYValue = coordinate.getY();
+                        pawn = entry.getKey();
+                        highestMove = coordinate;
+                    }
                 }
             }
         }
 
-        // Make the move
-        board.getCells()[pawn.getY()][pawn.getX()].setIsOccupiedBy(null);
-        board.getCells()[highestMove.getY()][highestMove.getX()].setIsOccupiedBy(pawn);
-        pawn.setPosition(highestMove.getX(), highestMove.getY());
+        // Check if a valid move was found
+        if (pawn != null && highestMove != null) {
+            // Make the move
+            board.getCells()[pawn.getY()][pawn.getX()].setIsOccupiedBy(null);
+            board.getCells()[highestMove.getY()][highestMove.getX()].setIsOccupiedBy(pawn);
+            pawn.setPosition(highestMove.getX(), highestMove.getY());
+        } else {
+            // Handle the case where no valid move meets the criteria
+            System.out.println("No valid move found outside the restricted area near the goal.");
+        }
     }
 
 
@@ -478,21 +464,85 @@ public class GameSession {
 
             // Check if any of the valid moves contain a block
             for (Coordinate coordinate : list) {
-                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof Block) {
-                    // Capture the pawn by moving it to the block's position
-                    board.getCells()[coordinate.getY()][coordinate.getX()].setIsOccupiedBy(entry.getKey());
+                Cell targetCell = board.getCells()[coordinate.getY()][coordinate.getX()];
+                if (targetCell.getIsOccupiedBy() instanceof Block) {
+                    Block capturedBlock = (Block) targetCell.getIsOccupiedBy();
+
+                    // Clear the original positions of the pawn and the block
                     board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
+                    targetCell.setIsOccupiedBy(entry.getKey());
                     entry.getKey().setPosition(coordinate.getX(), coordinate.getY());
 
-                    // Reposition the block
-                    // Set the cell returned from possibleBlockingCell() to blocked
-                    // Return true to indicate that the player's winning move was blocked
-                    return true;
+
+                    // Code to determine the optimal blocking position
+                    // Collect the positions of opponent's pawns not on their starting positions
+                    Set<Coordinate> opponentPawnsPositions = new HashSet<>();
+                    for (Participant participant : participants) {
+                        if (participant != currentParticipant) { // Ensure we're only looking at opponents
+                            for (Pawn pawn : participant.getPawns()) {
+                                opponentPawnsPositions.add(new Coordinate(pawn.getX(), pawn.getY()));
+                            }
+                        }
+                    }
+
+                    // Find valid adjacent positions
+                    List<Coordinate> validAdjacentPositions = findValidAdjacentPositions(opponentPawnsPositions, board);
+                    // Sort potential positions by Y and then X
+                    validAdjacentPositions.sort(Comparator.comparingInt(Coordinate::getY).thenComparingInt(Coordinate::getX));
+                    System.out.println("all valid adjacent positions SORTED" + validAdjacentPositions);
+
+                    // Move the blockade to the best position available
+                    if (!validAdjacentPositions.isEmpty()) {
+                        Coordinate placement = validAdjacentPositions.get(0);
+                        System.out.println("placement where we're gonna place the block" + placement);
+                        Cell placementCell = board.getCells()[placement.getY()][placement.getX()];
+                        placementCell.setIsOccupiedBy(capturedBlock);
+                        capturedBlock.setPosition(placement.getX(), placement.getY());
+                        return true;
+                    }
+
+                    return false;
                 }
             }
         }
 
-        // Return false if no blockade was found to capture
         return false;
+    }
+
+    /**
+     * Finds all valid adjacent positions to the given set of coordinates that are not currently occupied.
+     * This method is intended to help position blockades near opponent pawns to potentially block their movements.
+     * <p>
+     * Each position considered is directly adjacent to an opponent's pawn (left, right, above, or below).
+     * A position is deemed valid if it:
+     * 1. Lies within the boundaries of the board.
+     * 2. Is not occupied by another piece.
+     * 3. Is an active cell on the board (isCell is true).
+     *
+     * @param opponentPawnsPositions A set of coordinates representing the current positions of opponent's pawns.
+     * @param board                  The game board, which is used to check cell status and boundaries.
+     * @return A list of coordinates where a blockade can be legally placed. This list may be empty if no valid positions are found.
+     */
+    private List<Coordinate> findValidAdjacentPositions(Set<Coordinate> opponentPawnsPositions, Board board) {
+        System.out.println("find all adjacent positions method triggered");
+        System.out.println();
+        List<Coordinate> validPositions = new ArrayList<>();
+        int[] dx = {-1, 1, 0, 0};  // x adjustments for left, right, and same column
+        int[] dy = {0, 0, -1, 1};  // y adjustments for same row, above, and below
+
+        for (Coordinate coord : opponentPawnsPositions) {
+            for (int i = 0; i < 4; i++) {  // Check left, right, above, and below
+                int adjX = coord.getX() + dx[i];
+                int adjY = coord.getY() + dy[i];
+
+                if ((adjX >= 0) && (adjX < Board.COLUMNS) && (adjY >= 1) && (adjY < Board.ROWS)) {  // Ensure the coordinate is within board limits
+                    Cell adjacentCell = board.getCells()[adjY][adjX];
+                    if (adjacentCell.getIsOccupiedBy() == null && adjacentCell.isCell()) {
+                        validPositions.add(new Coordinate(adjX, adjY));
+                    }
+                }
+            }
+        }
+        return validPositions;
     }
 }
