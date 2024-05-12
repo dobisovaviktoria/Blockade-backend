@@ -138,7 +138,7 @@ public class GamePresenter {
         if (gameSession.getCurrentParticipant() instanceof AIOpponent) {
             AIMakeMove();
             refreshBoard();
-            board.collectBlocks();
+            gameOver();
         }
     }
 
