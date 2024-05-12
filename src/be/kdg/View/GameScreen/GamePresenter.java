@@ -227,9 +227,9 @@ public class GamePresenter {
                         gameSession.getDice().isRolled()
                 ) {
                     setCurrentPawnAndRefreshBoard(clickedCell);
+                    DBOperations.insertMove((Player) gameSession.getCurrentParticipant(), gameSession, oneMoveTimer.capture());
                 }
 
-                DBOperations.insertMove((Player) gameSession.getCurrentParticipant(), gameSession, oneMoveTimer.capture());
                 gameOver();
 
             } catch (Exception ignored) {
