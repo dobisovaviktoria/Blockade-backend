@@ -253,7 +253,9 @@ public class GamePresenter {
     private void movePieceToEmptyCell(Piece currentPiece, int x, int y) {
         int oldY = currentPiece.getY();
         int oldX = currentPiece.getX();
-        cells[oldY][oldX].setIsOccupiedBy(null);
+        if (currentPiece instanceof Pawn){
+            cells[oldY][oldX].setIsOccupiedBy(null);
+        }
         cells[y][x].setIsOccupiedBy(currentPiece);
         currentPiece.setPosition(x, y);
         gameSession.clearValidCells();

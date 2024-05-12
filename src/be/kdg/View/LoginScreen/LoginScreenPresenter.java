@@ -59,7 +59,7 @@ public class LoginScreenPresenter {
                             player.setId(Objects.requireNonNull(DBOperations.retrievePlayer(player.getName())).getId());
 
                         } else {
-                            player.setId(DBOperations.retrieveLastPlayerId()+1);
+                            player.setId(DBOperations.retrieveLastPlayerId()+player.getColor().ordinal()+1);
                         }
                     }
                     participants.add(participant);
