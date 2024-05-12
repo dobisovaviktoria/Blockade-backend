@@ -489,12 +489,10 @@ public class GameSession {
                     List<Coordinate> validAdjacentPositions = findValidAdjacentPositions(opponentPawnsPositions, board);
                     // Sort potential positions by Y and then X
                     validAdjacentPositions.sort(Comparator.comparingInt(Coordinate::getY).thenComparingInt(Coordinate::getX));
-                    System.out.println("all valid adjacent positions SORTED" + validAdjacentPositions);
 
                     // Move the blockade to the best position available
                     if (!validAdjacentPositions.isEmpty()) {
                         Coordinate placement = validAdjacentPositions.get(0);
-                        System.out.println("placement where we're gonna place the block" + placement);
                         Cell placementCell = board.getCells()[placement.getY()][placement.getX()];
                         placementCell.setIsOccupiedBy(capturedBlock);
                         capturedBlock.setPosition(placement.getX(), placement.getY());
@@ -524,8 +522,6 @@ public class GameSession {
      * @return A list of coordinates where a blockade can be legally placed. This list may be empty if no valid positions are found.
      */
     private List<Coordinate> findValidAdjacentPositions(Set<Coordinate> opponentPawnsPositions, Board board) {
-        System.out.println("find all adjacent positions method triggered");
-        System.out.println();
         List<Coordinate> validPositions = new ArrayList<>();
         int[] dx = {-1, 1, 0, 0};  // x adjustments for left, right, and same column
         int[] dy = {0, 0, -1, 1};  // y adjustments for same row, above, and below
@@ -535,7 +531,7 @@ public class GameSession {
                 int adjX = coord.getX() + dx[i];
                 int adjY = coord.getY() + dy[i];
 
-                if ((adjX >= 0) && (adjX < Board.COLUMNS) && (adjY >= 1) && (adjY < Board.ROWS)) {  // Ensure the coordinate is within board limits
+                if ((adjX >= 0) && (adjX < Board.COLUMNS) && (adjY >= 1) && (adjY < Board.ROWS - 1)) {  // Ensure the coordinate is within board limits
                     Cell adjacentCell = board.getCells()[adjY][adjX];
                     if (adjacentCell.getIsOccupiedBy() == null && adjacentCell.isCell()) {
                         validPositions.add(new Coordinate(adjX, adjY));
