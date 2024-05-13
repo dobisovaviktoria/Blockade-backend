@@ -517,10 +517,12 @@ public class GameSession {
      * 1. Lies within the boundaries of the board.
      * 2. Is not occupied by another piece.
      * 3. Is an active cell on the board (isCell is true).
+     * If no valid positions are found, a random unoccupied and active cell is chosen as a fallback to ensure at least one position is returned.
+     * <p>
      *
      * @param opponentPawnsPositions A set of coordinates representing the current positions of opponent's pawns.
      * @param board                  The game board, which is used to check cell status and boundaries.
-     * @return A list of coordinates where a blockade can be legally placed. This list may be empty if no valid positions are found.
+     * @return A list of coordinates where a blockade can be legally placed. This list will contain at least one position.
      */
     private List<Coordinate> findValidAdjacentPositions(Set<Coordinate> opponentPawnsPositions, Board board) {
         List<Coordinate> validPositions = new ArrayList<>();
@@ -540,6 +542,22 @@ public class GameSession {
                 }
             }
         }
+
+        if (validPositions.isEmpty()) {
+            // If no valid positions found, generate a random valid position
+            Random random = new Random();
+            boolean found = false;
+            while (!found) {
+                int randomX = random.nextInt(Board.COLUMNS);
+                int randomY = random.nextInt(12) + 1;  // adjust to keep within 1 to 12
+                Cell randomCell = board.getCells()[randomY][randomX];
+                if (randomCell.getIsOccupiedBy() == null && randomCell.isCell()) {
+                    validPositions.add(new Coordinate(randomX, randomY));
+                    found = true;
+                }
+            }
+        }
+
         return validPositions;
     }
 }
