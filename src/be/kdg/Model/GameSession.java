@@ -431,6 +431,7 @@ public class GameSession {
                 Cell targetCell = board.getCells()[coordinate.getY()][coordinate.getX()];
                 if (targetCell.getIsOccupiedBy() instanceof Pawn) {
                     Pawn capturedPawn = (Pawn) targetCell.getIsOccupiedBy();
+                    System.out.println("capturing player pawn " + capturedPawn.getPosition());
 
                     // Update the board cell for capturing pawn
                     board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
@@ -531,7 +532,7 @@ public class GameSession {
                 int adjX = coord.getX() + dx[i];
                 int adjY = coord.getY() + dy[i];
 
-                if ((adjX >= 0) && (adjX < Board.COLUMNS) && (adjY >= 1) && (adjY < Board.ROWS - 1)) {  // Ensure the coordinate is within board limits
+                if ((adjX >= 0) && (adjX < Board.COLUMNS) && (adjY >= 1) && (adjY < 13)) {  // Ensure the coordinate is within board limits
                     Cell adjacentCell = board.getCells()[adjY][adjX];
                     if (adjacentCell.getIsOccupiedBy() == null && adjacentCell.isCell()) {
                         validPositions.add(new Coordinate(adjX, adjY));
