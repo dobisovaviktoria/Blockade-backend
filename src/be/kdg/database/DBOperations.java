@@ -337,6 +337,7 @@ public class DBOperations {
         }
         return series;
 
+
     }
     /**
      * Calculates the outliers in a given series of XYChart data.
