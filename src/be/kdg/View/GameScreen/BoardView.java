@@ -24,7 +24,7 @@ public class BoardView extends GridPane {
     private Button goBackButton;
     private Button rollButton;
     private Button rules;
-    private Button saveAndQuit;
+
     private  VBox buttonBox;
     private ImageView die;
     private VBox redPawns;
@@ -117,7 +117,7 @@ public class BoardView extends GridPane {
 
         buttonBox.getChildren().addAll(rollButton);
         buttonBox.getChildren().addAll(rules);
-        buttonBox.getChildren().addAll(saveAndQuit);
+
         add(buttonBox, COLUMNS+5, ROWS/2-1);
         // setMargin(buttonBox, new Insets(0, Main.screenWidth*0.05,0, Main.screenWidth*0.05));
         setRowSpan(buttonBox, 5);
@@ -139,9 +139,7 @@ public class BoardView extends GridPane {
         rules = new Button("Rules");
         rules.setStyle(buttonStyle);
 
-        saveAndQuit = new Button("Save and Quit");
-        saveAndQuit.setStyle(buttonStyle);
-    }
+           }
 
     /**
      * This method initializes the game board by creating and styling the cells.

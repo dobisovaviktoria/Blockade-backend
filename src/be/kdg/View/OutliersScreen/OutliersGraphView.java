@@ -55,6 +55,7 @@ public class OutliersGraphView extends BorderPane {
 
         scatterChart = new ScatterChart<>(xAxis, yAxis);
         dataSeries1 = DBOperations.fetchDataForOutliers();
+        System.out.println("fetching data ");
         scatterChart.getData().add(dataSeries1);
 
     }
