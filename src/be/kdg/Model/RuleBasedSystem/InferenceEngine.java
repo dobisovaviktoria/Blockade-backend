@@ -38,9 +38,6 @@ public class InferenceEngine {
             currentFacts.addFact(FactValues.AICANCAPTUREPAWN);
             System.out.println("AI Can Capture Player Pawn");
         }
-        /*if (gameSession.winningPositionAI()) {
-            currentFacts.addFact(FactValues.WINNINGPOSITIONAI);
-        }*/
         if (gameSession.canCaptureBlockade()) {
             currentFacts.addFact(FactValues.AICANCAPTUREBLOCK);
             System.out.println("AI Can Capture Block");

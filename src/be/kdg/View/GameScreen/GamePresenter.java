@@ -138,7 +138,7 @@ public class GamePresenter {
         if (gameSession.getCurrentParticipant() instanceof AIOpponent) {
             AIMakeMove();
             refreshBoard();
-            board.collectBlocks();
+            gameOver();
         }
     }
 
@@ -227,9 +227,9 @@ public class GamePresenter {
                         gameSession.getDice().isRolled()
                 ) {
                     setCurrentPawnAndRefreshBoard(clickedCell);
+                    DBOperations.insertMove((Player) gameSession.getCurrentParticipant(), gameSession, oneMoveTimer.capture());
                 }
 
-                DBOperations.insertMove((Player) gameSession.getCurrentParticipant(), gameSession, oneMoveTimer.capture());
                 gameOver();
 
             } catch (Exception ignored) {
