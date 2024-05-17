@@ -379,42 +379,6 @@ public class GameSession {
 
 
     /**
-     * Blocks the player's winning move by capturing one of the current participant's pawns with a blockade
-     * and placing it in front of the winning player's pawn.
-     * If successful, returns true. Otherwise, returns false.
-     *
-     * @return boolean indicating whether the player's winning move was blocked
-     */
-    public boolean blockPlayerWinningMove() {
-        // Retrieve all valid moves for the current participant's pawns
-        Map<Pawn, List<Coordinate>> validMoves = currentParticipant.retrieveAllValidMoves(board, dice);
-
-        // Iterate through each pawn and their valid moves
-        for (Map.Entry<Pawn, List<Coordinate>> entry : validMoves.entrySet()) {
-            List<Coordinate> list = entry.getValue();
-
-            // Check if any of the valid moves contain a block
-            for (Coordinate coordinate : list) {
-                if (board.getCells()[coordinate.getY()][coordinate.getX()].getIsOccupiedBy() instanceof Block) {
-                    // Capture the pawn by moving it to the block's position
-                    board.getCells()[coordinate.getY()][coordinate.getX()].setIsOccupiedBy(entry.getKey());
-                    board.getCells()[entry.getKey().getY()][entry.getKey().getX()].setIsOccupiedBy(null);
-                    entry.getKey().setPosition(coordinate.getX(), coordinate.getY());
-
-                    // Reposition the block
-                    // Set the cell returned from possibleBlockingCell() to blocked
-                    // Return true to indicate that the player's winning move was blocked
-                    return true;
-                }
-            }
-        }
-
-        // Return false if no blockade was found to block the player's winning move
-        return false;
-    }
-
-
-    /**
      * This method captures a pawn of another player if the current participant can capture it.
      * It iterates over the valid moves of the current participant and checks if any of the moves
      * capture an opponent's pawn. If a capture is found, it updates the board and returns true.

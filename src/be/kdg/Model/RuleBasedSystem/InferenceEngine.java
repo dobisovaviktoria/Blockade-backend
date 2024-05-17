@@ -30,10 +30,6 @@ public class InferenceEngine {
             currentFacts.addFact(FactValues.ENDMOVEAI);
             System.out.println("End Move AI");
         }
-        if (gameSession.endMovePlayerPossible()) {
-            currentFacts.addFact(FactValues.ENDMOVEPLAYER);
-            System.out.println("End Move Player Possible");
-        }
         if (gameSession.canCapturePlayerPawn()) {
             currentFacts.addFact(FactValues.AICANCAPTUREPAWN);
             System.out.println("AI Can Capture Player Pawn");
