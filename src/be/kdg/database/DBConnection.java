@@ -6,7 +6,7 @@ import java.util.List;
 
 public class DBConnection {
     // Your connection details here
-    private static final String URL = "jdbc:postgresql://10.134.178.14:5432/game";
+    private static final String URL = "jdbc:postgresql://10.134.178.29:5432/game";
     private static final String USERNAME = "game";
     private static final String PASSWORD = "7sur7";
 /*
