@@ -218,10 +218,14 @@ public class GamePresenter {
 
                 if (clickedCell.getIsOccupiedBy() == null && clickedCell.isPossiblePosition()) {
                     movePieceToEmptyCell(currentPiece, x, y);
+                    finalizeMove();
+                    handleNextAIParticipant();
                 } else if (clickedCell.getIsOccupiedBy() instanceof Block && clickedCell.isPossiblePosition()) {
                     movePawnAndHandleBlock(currentPiece, x, y);
                 } else if (clickedCell.getIsOccupiedBy() instanceof Pawn && clickedCell.isPossiblePosition()) {
                     movePawnAndHandleOccupiedPawn(currentPiece, x, y);
+                    finalizeMove();
+                    handleNextAIParticipant();
                 } else if (clickedCell.getIsOccupiedBy() instanceof Pawn &&
                         gameSession.currentParticipant.hasPawn((Pawn) clickedCell.getIsOccupiedBy()) &&
                         gameSession.getDice().isRolled()
@@ -239,6 +243,13 @@ public class GamePresenter {
         });
     }
 
+    private void finalizeMove() {
+        gameSession.clearValidCells();
+        refreshBoard();
+        gameSession.setNextParticipant();
+        gameSession.getDice().setRolled(false);
+    }
+
     /**
      * Moves the current piece to an empty cell on the board.
      * Updates the position of the current piece and refreshes the board accordingly.
@@ -247,25 +258,24 @@ public class GamePresenter {
      * If a move has been made, triggers the next AI participant's turn.
      *
      * @param currentPiece The piece to be moved.
-     * @param x            The x-coordinate of the new position.
-     * @param y            The y-coordinate of the new position.
+     * @param selectedX The x-coordinate of the new position.
+     * @param selectedY The y-coordinate of the new position.
      */
-    private void movePieceToEmptyCell(Piece currentPiece, int x, int y) {
-        int oldY = currentPiece.getY();
-        int oldX = currentPiece.getX();
+
+    private void movePieceToEmptyCell(Piece currentPiece, int selectedX, int selectedY) {
+
+        int currentPieceY = currentPiece.getY();
+        int currentPieceX = currentPiece.getX();
+
         if (currentPiece instanceof Pawn){
-            cells[oldY][oldX].setIsOccupiedBy(null);
+            cells[currentPieceY][currentPieceX].setIsOccupiedBy(null);
+            cells[selectedY][selectedX].setIsOccupiedBy(currentPiece);
+            currentPiece.setPosition(selectedX, selectedY);
+        }else {
+            cells[selectedY][selectedX].setIsOccupiedBy(currentPiece);
+            currentPiece.setPosition(selectedX, selectedY);
         }
-        cells[y][x].setIsOccupiedBy(currentPiece);
-        currentPiece.setPosition(x, y);
-        gameSession.clearValidCells();
-        refreshBoard();
-        gameSession.setNextParticipant();
-        gameSession.getDice().setRolled(false);
-        gameSession.setMoveMade(true);
-        if (gameSession.isMoveMade()) {
-            handleNextAIParticipant();
-        }
+
     }
 
     /**
@@ -273,23 +283,15 @@ public class GamePresenter {
      * If the cell is occupied by a pawn, the pawn is sent back to its starting position.
      *
      * @param currentPiece The piece to be moved.
-     * @param x            The x-coordinate of the new position.
-     * @param y            The y-coordinate of the new position.
+     * @param selectedX  The x-coordinate of the new position.
+     * @param selectedY  The y-coordinate of the new position.
      */
-    private void movePawnAndHandleOccupiedPawn(Piece currentPiece, int x, int y) {
-        Pawn pawn = (Pawn) board.getCells()[y][x].getIsOccupiedBy();
-        movePieceToEmptyCell(currentPiece, x, y);
+    private void movePawnAndHandleOccupiedPawn(Piece currentPiece, int selectedX, int selectedY) {
+        Pawn occupiedPawn = (Pawn) board.getCells()[selectedY][selectedX].getIsOccupiedBy();
+        movePieceToEmptyCell(currentPiece, selectedX, selectedY);
         // send back the occupied pawn to it's starting position
-        pawn.setX(pawn.getStartX());
-        pawn.setY(pawn.getStartY());
-        refreshBoard();
-        gameSession.setNextParticipant();
-        gameSession.getDice().setRolled(false);
-        gameSession.setMoveMade(true);
-        gameSession.setNextParticipant();
-        if (gameSession.isMoveMade()) {
-            handleNextAIParticipant();
-        }
+        occupiedPawn.setX(occupiedPawn.getStartX());
+        occupiedPawn.setY(occupiedPawn.getStartY());
     }
 
     /**
@@ -298,13 +300,22 @@ public class GamePresenter {
      * All empty cells are marked as possible positions.
      *
      * @param currentPiece The piece to be moved.
-     * @param x            The x-coordinate of the new position.
-     * @param y            The y-coordinate of the new position.
+     * @param selectedX The x-coordinate of the new position.
+     * @param selectedY The y-coordinate of the new position.
      */
-    private void movePawnAndHandleBlock(Piece currentPiece, int x, int y) {
-        Block block = (Block) board.getCells()[y][x].getIsOccupiedBy();
-        movePieceToEmptyCell(currentPiece, x, y);
+    private void movePawnAndHandleBlock(Piece currentPiece, int selectedX, int selectedY) {
+
+        Block block = (Block) board.getCells()[selectedY][selectedX].getIsOccupiedBy();
+
+        int currentPieceY = currentPiece.getY();
+        int currentPieceX = currentPiece.getX();
+
+        cells[currentPieceY][currentPieceX].setIsOccupiedBy(null);
+        cells[selectedY][selectedX].setIsOccupiedBy(currentPiece);
+        currentPiece.setPosition(selectedX, selectedY);
+
         gameSession.setCurrentPiece(block);
+
         for (int row = 1; row < 13; row++) {
             for (int col = 0; col < 17; col++) {
                 Cell cell = board.getCells()[row][col];
@@ -313,7 +324,7 @@ public class GamePresenter {
                 }
             }
         }
-        gameSession.setNextParticipant();
+
         refreshBoard();
     }
 
