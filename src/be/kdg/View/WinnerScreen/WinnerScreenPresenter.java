@@ -1,6 +1,7 @@
 package be.kdg.View.WinnerScreen;
 
 import be.kdg.Main;
+import be.kdg.Model.AIOpponent;
 import be.kdg.Model.GameSession;
 import be.kdg.Model.Player;
 import be.kdg.View.LeaderboardScreen.LeaderboardPresenter;
@@ -81,20 +82,22 @@ public class WinnerScreenPresenter {
         column = new VBox(Main.screenWidth*0.05);
 
         for (int i = 0; i < gameSession.getPlayers().size(); i++) {
-            Player player = (Player) gameSession.getPlayers().get(i);
-            Text name = new Text(player.getName());
-            name.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, Main.screenWidth*0.025));
-            column.getChildren().add(name);
-            Text moves = new Text("" + (int) player.getNumberOfMoves());
-            moves.setFont(Font.font("Comic Sans MS", Main.screenWidth*0.025));
-            column.getChildren().add(moves);
-            DecimalFormat df = new DecimalFormat("#.##");
-            Text moveDuration = new Text(df.format(DBOperations.retrieveAverageDuration(gameSession, player)));
-            moveDuration.setFont(Font.font("Comic Sans MS", Main.screenWidth*0.025));
+            if (!(gameSession.getPlayers().get(i) instanceof AIOpponent)){
+                Player player = (Player) gameSession.getPlayers().get(i);
+                Text name = new Text(player.getName());
+                name.setFont(Font.font("Comic Sans MS", FontWeight.BOLD, Main.screenWidth*0.025));
+                column.getChildren().add(name);
+                Text moves = new Text("" + (int) player.getNumberOfMoves());
+                moves.setFont(Font.font("Comic Sans MS", Main.screenWidth*0.025));
+                column.getChildren().add(moves);
+                DecimalFormat df = new DecimalFormat("#.##");
+                Text moveDuration = new Text(df.format(DBOperations.retrieveAverageDuration(gameSession, player)));
+                moveDuration.setFont(Font.font("Comic Sans MS", Main.screenWidth*0.025));
 
-            column.getChildren().add(moveDuration);
-            table.getChildren().add(column);
-            column = new VBox(Main.screenWidth*0.05);
+                column.getChildren().add(moveDuration);
+                table.getChildren().add(column);
+                column = new VBox(Main.screenWidth*0.05);
+            }
         }
         winnerScreenView.setCenter(table);
         WinnerScreenView.setMargin(table, new Insets(Main.screenWidth*0.05));

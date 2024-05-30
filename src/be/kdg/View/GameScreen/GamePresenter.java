@@ -84,25 +84,29 @@ public class GamePresenter {
             gameSession.setWinner(cells[0][8].getIsOccupiedBy().getColor().toString());
 
             for (Participant participant : gameSession.getPlayers()) {
-                Player player = (Player) participant;
-                if (!player.getColor().toString().equalsIgnoreCase(gameSession.getWinner())) {
-                    player.setLosses(player.getLosses() + 1);
-                } else {
-                    player.setWins(player.getWins() + 1);
+                if (!(participant instanceof AIOpponent)){
+                    Player player = (Player) participant;
+                    if (!player.getColor().toString().equalsIgnoreCase(gameSession.getWinner())) {
+                        player.setLosses(player.getLosses() + 1);
+                    } else {
+                        player.setWins(player.getWins() + 1);
+                    }
                 }
             }
 
             for (be.kdg.Model.Colors color : be.kdg.Model.Colors.values()) {
                 if (color.toString().equalsIgnoreCase(gameSession.getWinner())) {
                     for (Participant participant : gameSession.getPlayers()) {
-                        if (participant.getColor().equals(color)) {
+                        if (participant.getColor().equals(color) && !(participant instanceof AIOpponent)) {
                             DBOperations.insertGame((Player) participant, gameSession);
                         }
                     }
                 }
             }
             for (Participant participant : gameSession.getPlayers()) {
-                DBOperations.insertPlayer((Player) participant);
+                if (!(participant instanceof AIOpponent)){
+                    DBOperations.insertPlayer((Player) participant);
+                }
             }
 
 
@@ -192,7 +196,6 @@ public class GamePresenter {
             }
 
             DBOperations.insertMove((Player) gameSession.getCurrentParticipant(), gameSession, oneMoveTimer.capture());
-            gameOver();
 
         });
     }
@@ -234,7 +237,7 @@ public class GamePresenter {
                     DBOperations.insertMove((Player) gameSession.getCurrentParticipant(), gameSession, oneMoveTimer.capture());
                 }
 
-                gameOver();
+
 
             } catch (Exception ignored) {
 
@@ -246,6 +249,7 @@ public class GamePresenter {
     private void finalizeMove() {
         gameSession.clearValidCells();
         refreshBoard();
+        gameOver();
         gameSession.setNextParticipant();
         gameSession.getDice().setRolled(false);
     }
